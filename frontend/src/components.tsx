@@ -8,6 +8,7 @@ import {
 import { discountPct, vnd, fold, FREE_SHIP, type Category, type Product } from './data'
 import { useStore, type CartLine } from './store'
 import { canHover, flyToCart, isPlainClick, transitionTo, useTheme } from './hooks'
+import ProductImage from './ProductImage'
 
 /* Chỉ import đúng các icon dùng tới (thay cho `import * as Icons`) -> bundle nhỏ hơn rất nhiều. */
 const iconMap = { Laptop, Smartphone, Tablet, Monitor, Headphones, Package, ShoppingBag, Heart, UserRound, Sun, Moon, Clock, Search, Box } as const
@@ -208,7 +209,7 @@ function MiniCart({ onClose }: { onClose: () => void }) {
           <ul className="divide-y divide-line">
             {lines.map(({ p, qty }) => (
               <li key={p.id} className="flex gap-3 py-4">
-                <Link to={`/product/${p.id}`} onClick={onClose} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-subtle"><img src={p.images[0]} alt="" className="h-full w-full object-cover" /></Link>
+                <Link to={`/product/${p.id}`} onClick={onClose} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt="" className="h-full w-full object-cover" /></Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <Link to={`/product/${p.id}`} onClick={onClose} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-brand-600">{p.name}</Link>
                   <div className="num mt-0.5 text-sm text-ink-2">{vnd(p.price)}</div>
@@ -325,6 +326,8 @@ export function Header() {
           <nav className="hidden shrink-0 items-center gap-0.5 lg:flex" aria-label="Điều hướng chính">
             <Link to="/" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Trang chủ</Link>
             <Link to="/products" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isProductsPage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Sản phẩm</Link>
+            <Link to="/dat-hang" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/dat-hang' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Đặt hàng</Link>
+            <Link to="/ban-do" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/ban-do' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Bản đồ</Link>
             <Link to="/products?sale=1" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isSalePage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Ưu đãi</Link>
           </nav>
           <nav ref={categoryNavRef} className="relative ml-1 hidden shrink-0 lg:block" aria-label="Danh mục sản phẩm"
@@ -380,6 +383,10 @@ export function Header() {
             <li><Link onClick={() => setOpen(false)} to="/" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Trang chủ<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/products" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Tất cả sản phẩm<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/products?sale=1" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Ưu đãi<ChevronRight size={16} className="text-ink-3" /></Link></li>
+            <li><Link onClick={() => setOpen(false)} to="/dat-hang" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Đặt hàng<ChevronRight size={16} className="text-ink-3" /></Link></li>
+            <li><Link onClick={() => setOpen(false)} to="/ban-do" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Bản đồ<ChevronRight size={16} className="text-ink-3" /></Link></li>
+            <li><Link onClick={() => setOpen(false)} to="/thanh-toan" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Thanh toán<ChevronRight size={16} className="text-ink-3" /></Link></li>
+            <li><Link onClick={() => setOpen(false)} to="/lien-he" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Liên hệ<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li className="px-3 pb-1 pt-3 text-xs font-semibold uppercase tracking-wider text-ink-3">Danh mục</li>
             {navItems.map((c) => (
               <li key={c.to}><Link onClick={() => setOpen(false)} to={c.to} className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">{c.label}<ChevronRight size={16} className="text-ink-3" /></Link></li>
@@ -399,16 +406,15 @@ export function Footer() {
   const { categories } = useStore()
   return (
     <footer className="relative mt-[clamp(80px,12vw,160px)] overflow-hidden border-t border-line bg-surface/70">
-      <div className="container-x grid gap-10 pt-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-x grid gap-10 pt-16 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">TECHSTORE — Technology for Life. Thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu.</p>
         </div>
         <div><h4 className="eyebrow mb-4">Sản phẩm</h4><ul className="space-y-2 text-sm text-ink-2">{categories.map((c) => <li key={c.slug}><Link className="hover:text-ink" to={`/products?cat=${c.slug}`}>{c.name}</Link></li>)}</ul></div>
-        <div><h4 className="eyebrow mb-4">Hỗ trợ</h4><ul className="space-y-2 text-sm text-ink-2"><li>Chính sách đổi trả</li><li>Chính sách bảo hành</li><li>Hướng dẫn mua hàng</li><li><Link className="hover:text-ink" to="/admin">Quản trị</Link></li></ul></div>
-        <div><h4 className="eyebrow mb-4">Liên hệ</h4><ul className="num space-y-2 text-sm text-ink-2"><li>Hotline: 1800 6868</li><li>support@techstore.vn</li><li>Thanh toán: COD</li></ul></div>
+        <div><h4 className="eyebrow mb-4">Hỗ trợ</h4><ul className="space-y-2 text-sm text-ink-2"><li><Link className="hover:text-ink" to="/dat-hang">Đặt hàng</Link></li><li><Link className="hover:text-ink" to="/ban-do">Bản đồ</Link></li><li><Link className="hover:text-ink" to="/lien-he">Liên hệ</Link></li><li><Link className="hover:text-ink" to="/thanh-toan">Thanh toán</Link></li><li>Chính sách đổi trả</li><li>Chính sách bảo hành</li><li><Link className="hover:text-ink" to="/admin">Quản trị</Link></li></ul></div>
       </div>
-      <div className="container-x mt-12 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-3">
+      <div className="container-x mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-3">
         <span>© 2026 TECHSTORE · Đồ án môn Thương mại điện tử.</span>
         <span className="hidden sm:inline">Nhấn <kbd className="kbd">/</kbd> hoặc <kbd className="kbd">Ctrl K</kbd> để tìm nhanh</span>
       </div>
@@ -486,6 +492,7 @@ export function ProductCard({ p }: { p: Product }) {
   const stage = useRef<HTMLDivElement>(null)
   const to = `/product/${p.id}`
   const n = p.images.length
+  const visibleImages = p.images.length ? p.images.slice(0, engaged ? n : 1) : ['']
 
   const heart = () => { if (!wished) { setBurst(Date.now()); setTimeout(() => setBurst(0), 800) } toggleWish(p.id) }
   const open = (e: MouseEvent<HTMLElement>) => {
@@ -502,12 +509,12 @@ export function ProductCard({ p }: { p: Product }) {
   const add = () => { if (addToCart(p.id)) flyToCart(stage.current) }
 
   return (
-    <article className="pcard flex h-full flex-col rounded-[28px] border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-brand-600/50 hover:shadow-card-hover">
-      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-2 aspect-square overflow-hidden rounded-[22px]" style={{ background: 'radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--bg-2))' }}>
+    <article className="pcard flex h-full flex-col rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-brand-600/50 hover:shadow-card-hover sm:rounded-[28px]">
+      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-2 aspect-[5/4] overflow-hidden rounded-xl sm:aspect-square sm:rounded-[22px]" style={{ background: 'radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--bg-2))' }}>
         <Link ref={imgLink} to={to} onClick={open} aria-label={p.name} className="absolute inset-0 block">
           <div className="float-img absolute inset-0" style={{ animationDelay: `${(p.id % 4) * -1.2}s` }}>
-            {p.images.slice(0, engaged ? n : 1).map((src, i) => (
-              <img key={src} src={src} alt={i === 0 ? p.name : ''} loading="lazy" decoding="async" width={600} height={600}
+            {visibleImages.map((src, i) => (
+              <ProductImage key={src} src={src} alt={i === 0 ? p.name : ''} loading="lazy" decoding="async" width={600} height={600}
                 className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${i === v ? 'opacity-100' : 'opacity-0'} ${p.stock === 0 ? 'opacity-50 grayscale' : ''}`} />
             ))}
           </div>
@@ -526,7 +533,7 @@ export function ProductCard({ p }: { p: Product }) {
           <button className="btn btn-primary btn-sm w-full" disabled={p.stock === 0} onClick={add}><ShoppingBag size={15} />{p.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ'}</button>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-2 px-5 pb-5 pt-3">
+      <div className="flex flex-1 flex-col gap-2 px-3 pb-4 pt-2 sm:px-5 sm:pb-5 sm:pt-3">
         <div className="flex items-center justify-between gap-2">
           <div className="eyebrow truncate !text-[11px] !tracking-[.08em]">{p.brand} · {catName(p.category)}</div>
           {n > 1 && <div className="-mr-1 flex shrink-0" role="group" aria-label="Chọn ảnh">{p.images.slice(0, 4).map((_, i) => <button key={i} onClick={() => { setEngaged(true); setV(i) }} aria-label={`Ảnh ${i + 1}`} aria-pressed={v === i} className="grid h-6 place-items-center px-[3px]"><span className="pager-dot block" /></button>)}</div>}
@@ -534,14 +541,14 @@ export function ProductCard({ p }: { p: Product }) {
         <Link to={to} onClick={open} className="line-clamp-2 min-h-11 font-semibold leading-snug hover:text-brand-600">{p.name}</Link>
         <ProductRating p={p} />
         <div className="mt-auto pt-1"><PriceBlock p={p} /></div>
-        <button className="btn btn-secondary btn-sm mt-1 w-full [@media(hover:hover)_and_(pointer:fine)]:hidden" disabled={p.stock === 0} onClick={add}><ShoppingBag size={15} />{p.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ'}</button>
+        <button className="btn btn-secondary btn-sm mt-1 min-h-11 w-full [@media(hover:hover)_and_(pointer:fine)]:hidden" disabled={p.stock === 0} onClick={add}><ShoppingBag size={15} />{p.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ'}</button>
       </div>
     </article>
   )
 }
 
 export function ProductCardSkeleton() {
-  return <div className="rounded-[28px] border border-line bg-surface p-2"><div className="skeleton aspect-square !rounded-[22px]" /><div className="space-y-3 p-4"><div className="skeleton h-3 w-1/2" /><div className="skeleton h-4" /><div className="skeleton h-4 w-2/3" /></div></div>
+  return <div className="rounded-2xl border border-line bg-surface p-2 sm:rounded-[28px]"><div className="skeleton aspect-[5/4] !rounded-xl sm:aspect-square sm:!rounded-[22px]" /><div className="space-y-3 p-3 sm:p-4"><div className="skeleton h-3 w-1/2" /><div className="skeleton h-4" /><div className="skeleton h-4 w-2/3" /></div></div>
 }
 
 export function EmptyState({ icon, title, action }: { icon: ReactNode; title: string; action?: ReactNode }) {

@@ -21,4 +21,6 @@ Tạo bằng `database/techstore.sql`. Tất cả bảng dùng khóa chính `BIG
 
 Quan hệ chính: `users 1—n orders 1—n order_items n—1 products`; `products n—1 categories / brands`, `products 1—n product_images / product_specs / reviews`.
 
+`product_images.image_url` là `VARCHAR(700)`. Ảnh tải mới dùng đường dẫn tương đối như `uploads/products/<uuid>.jpg`; file nằm trong thư mục gốc dự án và MySQL không chứa BLOB ảnh. Dữ liệu demo cũ có thể còn URL ảnh từ nguồn bên ngoài; các URL này không được tự chuyển thành file cục bộ vì cần có ảnh nguồn để sao chép.
+
 Dữ liệu mẫu: 5 danh mục, 7 thương hiệu, 14 sản phẩm, 7 tài khoản, 15 đơn hàng trải trong 4 tuần gần nhất (để biểu đồ có số liệu), 13 đánh giá, 3 mã giảm giá (`TECH10`, `WELCOME500`, `BLACKFRIDAY`). Thời gian mẫu tính tương đối theo lúc nhập nên luôn "mới".

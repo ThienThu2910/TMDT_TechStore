@@ -5,6 +5,7 @@ import { Breadcrumb, EmptyState, Field } from '../components'
 import { Link, useGo } from '../nav'
 import { useStore } from '../store'
 import { api, type CouponCheck } from '../api'
+import ProductImage from '../ProductImage'
 
 export function Steps({ step }: { step: number }) {
   return (
@@ -139,7 +140,7 @@ export default function Checkout() {
           <h2 className="text-lg font-bold">Đơn hàng của bạn</h2>
           <ul className="mt-4 divide-y divide-line">
             {lines.map(({ p, qty }) => (
-              <li key={p.id} className="flex gap-3 py-3"><img src={p.images[0]} alt="" className="h-14 w-14 rounded-xl object-cover" /><div className="min-w-0 flex-1"><div className="line-clamp-2 text-sm font-medium">{p.name}</div><div className="text-xs text-ink-2">SL: {qty}</div></div><div className="num text-sm font-semibold">{vnd(p.price * qty)}</div></li>
+              <li key={p.id} className="flex gap-3 py-3"><ProductImage src={p.images[0]} alt="" className="h-14 w-14 rounded-xl object-cover" /><div className="min-w-0 flex-1"><div className="line-clamp-2 text-sm font-medium">{p.name}</div><div className="text-xs text-ink-2">SL: {qty}</div></div><div className="num text-sm font-semibold">{vnd(p.price * qty)}</div></li>
             ))}
           </ul>
 

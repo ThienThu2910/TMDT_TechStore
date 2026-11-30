@@ -7,12 +7,14 @@ import { api } from '../api'
 import { CountUp, Magnetic, Reveal, canHover, onSpot, useCountdown } from '../hooks'
 import { useStore } from '../store'
 import { ProductDrawer } from './AdminSections'
+import ProductImage from '../ProductImage'
+import { storeConfig } from '../siteConfig'
 
 const trust = [
   { i: Truck, t: 'Miễn phí vận chuyển', d: 'Đơn từ 5.000.000đ' },
   { i: ShieldCheck, t: 'Bảo hành chính hãng', d: '12 tháng toàn quốc' },
   { i: CreditCard, t: 'Thanh toán COD', d: 'Nhận hàng rồi trả tiền' },
-  { i: Headphones, t: 'Hotline 1800 6868', d: 'Hỗ trợ mỗi ngày' },
+  { i: Headphones, t: `Hotline ${storeConfig.phone}`, d: 'Hỗ trợ mỗi ngày' },
 ]
 
 /* =========================================================================
@@ -83,7 +85,7 @@ function Hero({ slides, total, rating }: { slides: Product[]; total: number; rat
           <Link to={`/product/${cur.id}`} className="relative block aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-surface-2 shadow-2xl" aria-label={`${cur.name}, xem chi tiết`}>
             {SLIDES.map((p, n) => (
               <div key={p.id} className="hero-slide absolute inset-0" data-on={n === i} aria-hidden={n !== i}>
-                <img src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={1000} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full object-cover" />
+                <ProductImage src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={1000} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full object-cover" />
               </div>
             ))}
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
@@ -153,7 +155,7 @@ function Bento() {
           return (
             <Reveal key={slug} delay={i * 80} className={`min-w-0 ${bentoLayout[i] ?? 'lg:col-span-1'}`}>
               <Link to={`/products?cat=${slug}`} onMouseMove={onSpot} className="spot group relative block h-full min-h-[240px] overflow-hidden rounded-[28px] border border-line bg-surface-2">
-                {cover && <img src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.06]" />}
+                <ProductImage src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.06]" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                 <span className="absolute right-4 top-4 grid h-10 w-10 -translate-x-2 translate-y-2 place-items-center rounded-full bg-white/90 text-black opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={18} /></span>
                 <div className="absolute inset-x-0 bottom-0 z-[3] p-6 text-white">
@@ -187,8 +189,8 @@ function Featured() {
         <Reveal><h2 className="h-section">Sản phẩm <span className="text-grad">nổi bật</span></h2></Reveal>
         <Link to="/products" className="group relative shrink-0 pb-1 text-sm font-semibold">Xem tất cả →<span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-300 group-hover:scale-x-100" /></Link>
       </div>
-      <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-6">
-        {products.slice(0, 4).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[72%] snap-start sm:min-w-0"><ProductCard p={p} /></Reveal>)}
+      <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+        {products.slice(0, 4).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[58%] snap-start min-[390px]:min-w-[48%] sm:min-w-0"><ProductCard p={p} /></Reveal>)}
       </div>
     </section>
   )
@@ -223,8 +225,8 @@ function Compare({ a, b }: { a: Product; b: Product }) {
         <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
         <div ref={box} className="relative aspect-[4/3] cursor-ew-resize touch-none select-none overflow-hidden rounded-[28px] border border-line"
           onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); set(e.clientX) }} onPointerMove={(e) => drag.current && set(e.clientX)} onPointerUp={() => (drag.current = false)}>
-          <img src={b.images[0]} alt={b.name} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
-          <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}><img src={a.images[0]} alt={a.name} className="h-full w-full object-cover" draggable={false} /></div>
+          <ProductImage src={b.images[0]} alt={b.name} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
+          <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}><ProductImage src={a.images[0]} alt={a.name} className="h-full w-full object-cover" draggable={false} /></div>
           <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}><span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-black shadow-lg"><GripVertical size={18} /></span></div>
           <span className="glass absolute left-4 top-4 flex items-center gap-2 !rounded-full px-3 py-1 text-xs text-white">{shortName(a.name)}{user?.role === 'admin' && <button type="button" aria-label={`Sửa ${a.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); setEditingProduct(a) }} className="grid h-6 w-6 place-items-center rounded-full bg-white/15 hover:bg-white/30"><SquarePen size={13} /></button>}</span>
           <span className="glass absolute right-4 top-4 flex items-center gap-2 !rounded-full px-3 py-1 text-xs text-white">{shortName(b.name)}{user?.role === 'admin' && <button type="button" aria-label={`Sửa ${b.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); setEditingProduct(b) }} className="grid h-6 w-6 place-items-center rounded-full bg-white/15 hover:bg-white/30"><SquarePen size={13} /></button>}</span>
@@ -319,8 +321,8 @@ export default function Home() {
       {b && <Compare a={a} b={b} />}
       <section className="container-x section-gap">
         <Reveal><h2 className="h-section">Mới &amp; được <span className="text-outline">yêu thích</span></h2></Reveal>
-        <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-6">
-          {(more.length ? more : products.slice(0, 4)).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[72%] snap-start sm:min-w-0"><ProductCard p={p} /></Reveal>)}
+        <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+          {(more.length ? more : products.slice(0, 4)).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[58%] snap-start min-[390px]:min-w-[48%] sm:min-w-0"><ProductCard p={p} /></Reveal>)}
         </div>
       </section>
       <Reviews items={latestReviews} />

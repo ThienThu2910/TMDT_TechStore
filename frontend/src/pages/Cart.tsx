@@ -4,6 +4,7 @@ import { Minus, Plus, ShoppingBag, Trash2, Undo2, ArrowLeft } from 'lucide-react
 import { FREE_SHIP, vnd } from '../data'
 import { Breadcrumb, EmptyState, FreeShipBar } from '../components'
 import { useStore, type CartLine } from '../store'
+import ProductImage from '../ProductImage'
 
 export default function Cart() {
   const { cart, setQty, removeFromCart, restoreToCart, cartCount, products } = useStore()
@@ -40,7 +41,7 @@ export default function Cart() {
             <div className="card p-5"><FreeShipBar subtotal={subtotal} /></div>
             {lines.map(({ p, qty }) => (
               <div key={p.id} className="card flex gap-4 p-4">
-                <Link to={`/product/${p.id}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-subtle"><img src={p.images[0]} alt={p.name} className="h-full w-full object-cover" /></Link>
+                <Link to={`/product/${p.id}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt={p.name} className="h-full w-full object-cover" /></Link>
                 <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-center">
                   <div className="min-w-0">
                     <Link to={`/product/${p.id}`} className="line-clamp-2 font-semibold hover:text-brand-600">{p.name}</Link>

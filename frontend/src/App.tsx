@@ -11,6 +11,7 @@ import Checkout from './pages/Checkout'
 import OrderDetail from './pages/OrderDetail'
 import Account from './pages/Account'
 import Admin from './pages/Admin'
+import { ContactPage, MapPage, OrderFormPage, PaymentPage } from './pages/StorePages'
 import { Compass } from 'lucide-react'
 import { resolveNav, useRipple } from './hooks'
 
@@ -42,6 +43,10 @@ function Frame() {
           <Route path="product/:id" element={<ProductDetail />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<Checkout />} />
+          <Route path="dat-hang" element={<OrderFormPage />} />
+          <Route path="thanh-toan" element={<PaymentPage />} />
+          <Route path="lien-he" element={<ContactPage />} />
+          <Route path="ban-do" element={<MapPage />} />
           <Route path="orders/:id" element={<OrderDetail />} />
           <Route path="account" element={<Account />} />
           <Route path="*" element={<div className="container-x py-16"><EmptyState icon={<Compass size={30} />} title="404 — Không tìm thấy trang." action={<Link to="/" className="btn btn-primary">Về trang chủ</Link>} /></div>} />

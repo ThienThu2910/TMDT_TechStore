@@ -10,8 +10,10 @@ export const categoryIcon: Record<string, string> = {
 export type Product = {
   id: number
   name: string
+  slug?: string
   brand: string
   category: string // slug danh mục
+  categoryName?: string
   price: number
   originalPrice?: number
   stock: number

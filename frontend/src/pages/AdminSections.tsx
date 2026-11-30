@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Archive, ImagePlus, LoaderCircle, Lock, LockOpen, Plus, RotateCcw, Search, SquarePen, X } from 'lucide-react'
+import { Archive, Download, ImagePlus, LoaderCircle, Lock, LockOpen, Plus, RotateCcw, Search, SquarePen, X } from 'lucide-react'
 import { fold, vnd, type Product } from '../data'
 import { Field, Modal, Overlay } from '../components'
 import { useStore } from '../store'
 import { api, type AdminCoupon, type AdminCustomer, type ProductInput } from '../api'
 import { LoadError, Loading } from './AdminUi'
+import ProductImage from '../ProductImage'
+import { downloadCsv, exportFilename } from '../export'
 
 type Cat = { id: number; name: string; slug: string }
 const digits = (v: string) => v.replace(/\D/g, '')
@@ -71,7 +73,12 @@ export function ProductsTab() {
         <div className="flex flex-wrap items-center gap-3 p-5">
           <div className="relative min-w-[220px] flex-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><input className="input pl-9" placeholder="Tìm tên sản phẩm hoặc thương hiệu" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm sản phẩm" /></div>
           <select className="input w-auto" value={fs} onChange={(e) => setFs(e.target.value)} aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>{Object.entries(statusText).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-          <button className="btn btn-primary" onClick={() => setEdit('new')} disabled={busy}><Plus size={16} />Thêm sản phẩm</button>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn btn-secondary" onClick={() => downloadCsv(exportFilename('san-pham'), ['Mã sản phẩm', 'Tên sản phẩm', 'Thương hiệu', 'Danh mục', 'Giá bán', 'Giá niêm yết', 'Tồn kho', 'Đã bán', 'Đánh giá', 'Lượt đánh giá', 'Trạng thái', 'Mới', 'Nổi bật', 'Slug', 'Mô tả', 'Ảnh', 'Thông số'], rows.map((p) => [p.id, p.name, p.brand, p.categoryName ?? p.category, p.price, p.originalPrice ?? '', p.stock, p.sold, p.rating, p.reviews, statusText[p.status ?? 'active'], p.isNew ? 'Có' : 'Không', p.isFeatured ? 'Có' : 'Không', p.slug ?? '', p.description, p.images.join(' | '), p.specs.map(([name, value]) => `${name}: ${value}`).join(' | ')]))}>
+              <Download size={15} />Xuất CSV ({rows.length})
+            </button>
+            <button className="btn btn-primary" onClick={() => setEdit('new')} disabled={busy}><Plus size={16} />Thêm sản phẩm</button>
+          </div>
         </div>
         {rows.length === 0 ? <p className="p-10 text-center text-ink-2">Không có sản phẩm nào phù hợp.</p> : (
           <div className="overflow-x-auto">
@@ -80,7 +87,7 @@ export function ProductsTab() {
               <tbody className="divide-y divide-line">
                 {rows.map((p) => (
                   <tr key={p.id} className="hover:bg-subtle">
-                    <td className="px-5 py-3"><div className="flex items-center gap-3"><img src={p.images[0]} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" /><div className="min-w-0"><div className="line-clamp-1 max-w-[320px] font-semibold">{p.name}</div><div className="text-xs text-ink-3">{p.brand}</div></div></div></td>
+                    <td className="px-5 py-3"><div className="flex items-center gap-3"><ProductImage src={p.images[0]} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" /><div className="min-w-0"><div className="line-clamp-1 max-w-[320px] font-semibold">{p.name}</div><div className="text-xs text-ink-3">{p.brand}</div></div></div></td>
                     <td className="num px-5 py-3 font-medium">{vnd(p.price)}</td>
                     <td className="px-5 py-3"><span className={`num font-semibold ${p.stock === 0 ? 'text-danger' : p.stock <= 5 ? 'text-warn' : ''}`}>{p.stock}</span></td>
                     <td className="num px-5 py-3 text-ink-2">{p.sold}</td>
@@ -125,20 +132,37 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
   const uploadImages = async (files: File[]) => {
     if (!files.length) return
     setApiErr('')
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
-    if (files.some((file) => !allowedTypes.includes(file.type))) { setApiErr('Chỉ hỗ trợ ảnh JPG, PNG hoặc WEBP.'); return }
+    const allowedTypes: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
+    if (files.some((file) => {
+      const mime = allowedTypes[file.name.split('.').pop()?.toLowerCase() ?? '']
+      return !mime || (file.type !== '' && file.type !== mime)
+    })) { setApiErr('Chỉ hỗ trợ ảnh JPG, JPEG, PNG hoặc WEBP hợp lệ.'); return }
     if (files.some((file) => file.size > 5 * 1024 * 1024)) { setApiErr('Mỗi ảnh không được vượt quá 5 MB.'); return }
-    if (imageUrls.length + files.length > 10) { setApiErr('Mỗi sản phẩm có thể dùng tối đa 10 ảnh.'); return }
+    const remainingSlots = 10 - imageUrls.length
+    if (files.length > remainingSlots) {
+      setApiErr(remainingSlots > 0
+        ? `Sản phẩm chỉ còn thêm được ${remainingSlots} ảnh.`
+        : 'Sản phẩm đã đủ 10 ảnh. Hãy xóa bớt ảnh trước khi thêm ảnh mới.')
+      return
+    }
 
     setUploading(true)
     try {
+      const uploadedUrls: string[] = []
       for (const file of files) {
         const { url } = await api.admin.uploadProductImage(file)
-        setF((current) => ({ ...current, images: [...current.images.split('\n').map((value) => value.trim()).filter(Boolean), url].join('\n') }))
+        uploadedUrls.push(url)
+        setF((current) => {
+          const currentUrls = current.images.split('\n').map((image) => image.trim()).filter(Boolean)
+          return { ...current, images: [...new Set([...currentUrls, url])].join('\n') }
+        })
       }
       setErrs((current) => { const { images: _drop, ...rest } = current; return rest })
     } catch (error) {
-      setApiErr((error as Error).message)
+      const message = (error as Error).message
+      setApiErr(uploadedUrls.length
+        ? `Đã thêm ${uploadedUrls.length} ảnh; các ảnh tải thành công vẫn được giữ. ${message}`
+        : message)
     } finally {
       setUploading(false)
     }
@@ -158,7 +182,6 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
     if (!inp.categoryId) er.categoryId = 'Vui lòng chọn danh mục.'
     if (!(inp.price >= 1000)) er.price = 'Giá bán tối thiểu 1.000₫.'
     if (inp.originalPrice !== null && inp.originalPrice < inp.price) er.originalPrice = 'Giá niêm yết phải lớn hơn hoặc bằng giá bán.'
-    if (!inp.images.length) er.images = 'Vui lòng tải lên ít nhất một ảnh sản phẩm.'
     setErrs(er)
     if (Object.keys(er).length) return
     setBusy(true)
@@ -198,17 +221,17 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
           </section>
 
           <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-images-heading">
-            <div className="flex items-start justify-between gap-3"><div><h3 id="product-images-heading" className="font-bold">Hình ảnh sản phẩm</h3><p className="mt-1 text-xs text-ink-3">Tối đa 10 ảnh · JPG, PNG hoặc WEBP · 5 MB/ảnh.</p></div><span className="shrink-0 rounded-full bg-subtle px-2.5 py-1 text-xs font-semibold text-ink-2">{imageUrls.length}/10</span></div>
+            <div className="flex items-start justify-between gap-3"><div><h3 id="product-images-heading" className="font-bold">Hình ảnh sản phẩm</h3><p className="mt-1 text-xs text-ink-3">Tối đa 10 ảnh · JPG, JPEG, PNG hoặc WEBP · 5 MB/ảnh. Có thể chọn nhiều ảnh; ảnh mới sẽ được thêm vào cuối bộ ảnh hiện tại.</p></div><span className="shrink-0 rounded-full bg-subtle px-2.5 py-1 text-xs font-semibold text-ink-2">{imageUrls.length}/10</span></div>
             <Field label="Ảnh sản phẩm" error={errs.images}>{({ id, 'aria-describedby': describedBy, 'aria-invalid': invalid }) => <div className="space-y-3">
-              <input ref={imageInput} id={id} aria-describedby={describedBy} aria-invalid={invalid} type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={onChooseImages} />
-              <button type="button" aria-describedby={describedBy} aria-invalid={invalid} className="btn btn-secondary btn-sm" disabled={uploading || busy || imageUrls.length >= 10} onClick={() => imageInput.current?.click()}>
+              <input ref={imageInput} id={id} aria-describedby={describedBy} aria-invalid={invalid} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple className="hidden" onChange={onChooseImages} />
+              <button type="button" aria-describedby={describedBy} aria-invalid={invalid} className="btn btn-secondary btn-sm" disabled={uploading || busy} onClick={() => imageInput.current?.click()}>
                 {uploading ? <LoaderCircle size={15} className="animate-spin" /> : <ImagePlus size={16} />}
-                {uploading ? 'Đang tải ảnh...' : 'Tải ảnh từ máy'}
+                {uploading ? 'Đang tải ảnh...' : 'Thêm ảnh từ máy'}
               </button>
               {imageUrls.length > 0 ? <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">{imageUrls.map((url, index) => (
                 <div key={`${url}-${index}`} className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-subtle">
-                  <img src={url} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full w-full object-cover" />
-                  <button type="button" onClick={() => set('images', imageUrls.filter((_, i) => i !== index).join('\n'))} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full bg-page/90 text-ink shadow transition hover:bg-danger hover:text-white sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100" aria-label={`Xóa ảnh ${index + 1}`}><X size={14} /></button>
+                  <ProductImage src={url} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full w-full object-cover" />
+                  <button type="button" disabled={uploading || busy} onClick={() => set('images', imageUrls.filter((_, i) => i !== index).join('\n'))} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full bg-page/90 text-ink shadow transition hover:bg-danger hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100" aria-label={`Xóa ảnh ${index + 1}`}><X size={14} /></button>
                 </div>
               ))}</div> : <div className="rounded-xl border border-dashed border-line bg-surface/70 px-4 py-6 text-center"><ImagePlus size={22} className="mx-auto text-ink-3" /><p className="mt-2 text-sm font-medium">Chưa có hình ảnh</p><p className="mt-1 text-xs text-ink-3">Tải ảnh sản phẩm từ máy tính của bạn.</p></div>}
             </div>}</Field>
@@ -271,7 +294,9 @@ export function CustomersTab() {
   return (
     <>
       <section className="card overflow-hidden">
-        <div className="p-5"><div className="relative max-w-md"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><input className="input pl-9" placeholder="Tìm tên, email hoặc số điện thoại" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm khách hàng" /></div></div>
+        <div className="flex flex-wrap items-center gap-3 p-5"><div className="relative min-w-[220px] max-w-md flex-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><input className="input pl-9" placeholder="Tìm tên, email hoặc số điện thoại" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Tìm khách hàng" /></div>
+          <button className="btn btn-secondary" onClick={() => downloadCsv(exportFilename('khach-hang'), ['Mã khách hàng', 'Họ tên', 'Email', 'Số điện thoại', 'Số đơn', 'Đã chi tiêu', 'Ngày tham gia', 'Trạng thái'], shown.map((c) => [c.id, c.name, c.email, c.phone, c.orders, c.spent, new Date(c.createdAt).toLocaleString('sv-SE'), c.status === 'active' ? 'Hoạt động' : 'Đã khóa']))}><Download size={15} />Xuất CSV ({shown.length})</button>
+        </div>
         {shown.length === 0 ? <p className="p-10 text-center text-ink-2">Không có khách hàng nào phù hợp.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
@@ -362,6 +387,7 @@ export function CouponsTab() {
         <div className="sm:col-span-2 lg:col-span-4"><button className="btn btn-primary" disabled={busy} aria-busy={busy}>{busy ? <><LoaderCircle size={16} className="animate-spin" />Đang tạo mã...</> : <><Plus size={16} />Tạo mã</>}</button></div>
       </form>
       <section className="card overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-5"><div><h2 className="font-bold">Danh sách mã giảm giá</h2><p className="mt-1 text-xs text-ink-3">{rows.length} mã giảm giá</p></div><button className="btn btn-secondary" onClick={() => downloadCsv(exportFilename('ma-giam-gia'), ['Mã', 'Mô tả', 'Loại giảm', 'Giá trị giảm', 'Giảm tối đa', 'Đơn tối thiểu', 'Đã sử dụng', 'Giới hạn lượt dùng', 'Bắt đầu', 'Hết hạn', 'Trạng thái'], rows.map((c) => [c.code, c.description, c.type === 'percent' ? 'Phần trăm' : 'Số tiền cố định', c.value, c.maxDiscount ?? '', c.minOrder, c.used, c.limit, new Date(c.startsAt).toLocaleString('sv-SE'), new Date(c.endsAt).toLocaleString('sv-SE'), c.status === 'active' ? 'Đang bật' : 'Đã tắt']))}><Download size={15} />Xuất CSV ({rows.length})</button></div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead className="border-b border-line bg-subtle text-xs uppercase text-ink-2"><tr>{['Mã', 'Ưu đãi', 'Đơn tối thiểu', 'Đã dùng', 'Hết hạn', 'Trạng thái', ''].map((h) => <th key={h} className="px-5 py-3 font-semibold">{h}</th>)}</tr></thead>

@@ -5,6 +5,9 @@ dist/
 .DS_Store
 backend/.env
 backend/uploads/
+uploads/products/*
+!uploads/products/.gitkeep
+!uploads/products/.htaccess
 .env
 .env.local
 frontend/.env.local

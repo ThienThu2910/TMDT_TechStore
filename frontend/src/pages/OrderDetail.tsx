@@ -6,6 +6,7 @@ import { Breadcrumb, EmptyState, Modal } from '../components'
 import { Link } from '../nav'
 import { Steps } from './Checkout'
 import { useStore } from '../store'
+import ProductImage from '../ProductImage'
 
 const flow: OrderStatus[] = ['pending', 'confirmed', 'shipping', 'delivered']
 const confettiColors = ['var(--accent)', 'var(--accent-2)', 'var(--hot)', 'var(--lime)', 'var(--ok)']
@@ -74,7 +75,7 @@ export default function OrderDetail() {
         <div className="mt-6 grid gap-6 md:grid-cols-[1fr_320px]">
           <div className="card divide-y divide-line">
             {o.items.map((i) => (
-              <div key={i.id} className="flex items-center gap-4 p-4"><img src={i.image} alt="" className="h-16 w-16 rounded-lg object-cover" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
+              <div key={i.id} className="flex items-center gap-4 p-4"><ProductImage src={i.image} alt="" className="h-16 w-16 rounded-lg object-cover" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
             ))}
             {o.discount > 0 && <div className="flex justify-between p-4 text-sm"><span className="text-ink-2">Đã giảm bằng mã giảm giá</span><span className="num font-semibold text-ok">-{vnd(o.discount)}</span></div>}
             <div className="flex justify-between p-4 text-base font-bold"><span>Tổng tiền</span><span className="num text-brand-600">{vnd(o.total)}</span></div>

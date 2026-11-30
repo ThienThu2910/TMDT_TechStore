@@ -187,10 +187,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
 .bump { animation: bump .5s var(--ease); }
 
 /* thẻ sản phẩm: nút thêm giỏ trượt lên khi hover (desktop) */
-.pcard-cta { transition: transform .3s var(--ease), opacity .3s var(--ease); }
+.pcard-cta { display: none; transition: transform .3s var(--ease), opacity .3s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  .pcard-cta { transform: translateY(120%); opacity: 0; }
+  .pcard-cta { display: block; transform: translateY(120%); opacity: 0; }
   .pcard:hover .pcard-cta, .pcard:focus-within .pcard-cta { transform: none; opacity: 1; }
+}
+@media (max-width: 639px) {
+  .pcard .float-img { animation: none; transform: scale(1.04); }
+  .section-gap { margin-top: 64px; }
 }
 /* chỉ báo ảnh trên thẻ: thanh nhỏ, thanh đang chọn dài ra */
 .pager-dot { height: 4px; width: 14px; border-radius: 999px; background: color-mix(in srgb, var(--text-0) 28%, transparent); transition: width .3s var(--ease), background .3s; }

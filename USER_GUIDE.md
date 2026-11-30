@@ -19,7 +19,15 @@ Các tài khoản seed dùng cho demo:
 
 ## Quản trị viên
 
-Đăng nhập admin rồi mở http://localhost:5173/admin để xem metrics và biểu đồ; mở http://localhost:5173/admin/orders để tìm đơn và cập nhật trạng thái theo quy tắc. Hủy ở đây chỉ khả dụng khi đơn còn chờ xác nhận/đã xác nhận. Mở http://localhost:5173/admin/products để tạo/sửa sản phẩm, chỉnh giá/tồn kho/thông số, nhập ảnh qua URL hoặc ngừng bán bằng trạng thái “Đã ngừng bán”. Mở http://localhost:5173/admin/customers để tìm khách và khóa/mở khóa tài khoản. CRUD danh mục/brand/coupon/review/kho và xem chi tiết lịch sử khách chưa được triển khai đầy đủ.
+Đăng nhập admin rồi mở http://localhost:5173/admin. Dùng thanh mục quản trị để chuyển giữa Tổng quan, Đơn hàng, Sản phẩm, Khách hàng và Mã giảm giá.
+
+- **Xuất báo cáo:** ở Tổng quan, chọn **Xuất báo cáo**. File CSV gồm các chỉ số hiện tại và chuỗi doanh thu theo khoảng thời gian đang chọn.
+- **Sản phẩm:** tìm kiếm hoặc lọc trạng thái trước nếu cần, rồi chọn **Xuất CSV**. File chứa các sản phẩm phù hợp với bộ lọc, gồm giá, tồn kho, hình ảnh, thông số và trạng thái.
+- **Khách hàng:** tìm khách theo tên, email hoặc số điện thoại, rồi chọn **Xuất CSV**. File chỉ chứa kết quả tìm kiếm hiện tại và có dữ liệu liên hệ, số đơn, tổng chi tiêu.
+- **Đơn hàng:** tìm mã đơn/khách hoặc lọc trạng thái, rồi chọn **Xuất CSV**. File chứa tất cả đơn phù hợp với tìm kiếm và bộ lọc, không chỉ các dòng đang thấy trên trang hiện tại. Mở **Xem** ở một đơn rồi chọn **Xuất hóa đơn PDF**; trong hộp thoại in của trình duyệt, chọn **Lưu thành PDF**.
+- **Mã giảm giá:** chọn **Xuất CSV** ở danh sách mã để tải thông tin ưu đãi, giới hạn lượt dùng, thời hạn và trạng thái.
+
+Các file danh sách dùng định dạng CSV UTF-8, mở được bằng Excel hoặc Google Sheets. Hóa đơn được tạo từ thông tin của đơn hàng khi cần; dự án chưa lưu hóa đơn thành một loại hồ sơ riêng. Trạng thái đơn có thể cập nhật trong mục Đơn hàng theo quy tắc hiện có. Hủy chỉ khả dụng khi đơn còn chờ xác nhận hoặc đã xác nhận.
 
 ## Cấu hình cửa hàng
 

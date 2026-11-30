@@ -106,7 +106,7 @@ export default function Products() {
             <EmptyState icon={<SearchX size={30} />} title="Chưa tìm thấy sản phẩm phù hợp." action={<button className="btn btn-primary" onClick={() => setSp({}, { replace: true })}>Xóa bộ lọc</button>} />
           ) : (
             // `key` đổi theo bộ lọc => danh sách kết quả mới hiện lần lượt (stagger) thay vì nhảy cục
-            <div key={sp.toString()} className="stagger grid grid-cols-2 gap-3 sm:gap-6 xl:grid-cols-3">
+            <div key={sp.toString()} className="stagger grid grid-cols-2 gap-2.5 sm:gap-6 xl:grid-cols-3">
               {shown.map((p, n) => <div key={p.id} style={{ '--i': n } as CSSProperties}><ProductCard p={p} /></div>)}
             </div>
           )}

@@ -4,12 +4,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import pool from '../config/db.js'
 import { fail, int, ok, slugify, str } from '../utils/http.js'
+import { MAX_PRODUCT_IMAGE_BYTES, localProductImageFilename, validateProductImage } from '../utils/productImages.js'
 import { fetchProduct, fetchProducts } from '../services/products.js'
 import { NEXT_STATUS, cancelOrderTx, serializeOrders, withTransaction } from '../services/orders.js'
 
-const PRODUCT_IMAGE_DIR = fileURLToPath(new URL('../../uploads/products/', import.meta.url))
-const PRODUCT_IMAGE_TYPES = new Map([['image/jpeg', 'jpg'], ['image/png', 'png'], ['image/webp', 'webp']])
-const MAX_PRODUCT_IMAGE_BYTES = 5 * 1024 * 1024
+const PRODUCT_IMAGE_DIR = fileURLToPath(new URL('../../../uploads/products/', import.meta.url))
 
 const DAY = 86_400_000
 const WEEKDAYS = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7']
@@ -55,7 +54,8 @@ export async function dashboard(req, res) {
 
 /* ------------------------------------------------------------------ đơn hàng */
 export async function orders(req, res) {
-  const [rows] = await pool.query(`${ORDER_SELECT} ORDER BY o.created_at DESC, o.id DESC LIMIT 500`)
+  const limit = req.query.all === '1' ? '' : ' LIMIT 500'
+  const [rows] = await pool.query(`${ORDER_SELECT} ORDER BY o.created_at DESC, o.id DESC${limit}`)
   return ok(res, await serializeOrders(rows))
 }
 
@@ -90,22 +90,57 @@ export async function products(req, res) {
 
 export async function uploadProductImage(req, res) {
   const contentType = String(req.headers['content-type'] || '').split(';')[0].trim().toLowerCase()
-  const extension = PRODUCT_IMAGE_TYPES.get(contentType)
+  const declaredExtension = String(req.headers['x-image-extension'] || '').trim().toLowerCase().replace(/^\./, '')
   const image = req.body
-  if (!extension || !Buffer.isBuffer(image) || image.length === 0) {
-    throw fail(400, 'Vui lòng chọn ảnh JPG, PNG hoặc WEBP hợp lệ.')
-  }
+  if (!Buffer.isBuffer(image) || image.length === 0) throw fail(400, 'Vui lòng chọn ảnh JPG, JPEG, PNG hoặc WEBP hợp lệ.')
   if (image.length > MAX_PRODUCT_IMAGE_BYTES) throw fail(413, 'Mỗi ảnh không được vượt quá 5 MB.')
+  const extension = validateProductImage(contentType, declaredExtension, image)
+  if (!extension) throw fail(400, 'Định dạng hoặc nội dung ảnh không khớp. Chỉ hỗ trợ JPG, JPEG, PNG và WEBP.')
 
-  const isJpeg = extension === 'jpg' && image.length >= 3 && image[0] === 0xff && image[1] === 0xd8 && image[2] === 0xff
-  const isPng = extension === 'png' && image.length >= 8 && image.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))
-  const isWebp = extension === 'webp' && image.length >= 12 && image.toString('ascii', 0, 4) === 'RIFF' && image.toString('ascii', 8, 12) === 'WEBP'
-  if (!isJpeg && !isPng && !isWebp) throw fail(400, 'Nội dung tệp không phải ảnh hợp lệ.')
-
-  await fs.mkdir(PRODUCT_IMAGE_DIR, { recursive: true })
   const filename = `${randomUUID()}.${extension}`
-  await fs.writeFile(path.join(PRODUCT_IMAGE_DIR, filename), image, { flag: 'wx' })
-  return ok(res, { url: `/uploads/products/${filename}` }, 201)
+  try {
+    await fs.mkdir(PRODUCT_IMAGE_DIR, { recursive: true })
+    await fs.writeFile(path.join(PRODUCT_IMAGE_DIR, filename), image, { flag: 'wx', mode: 0o644 })
+  } catch (error) {
+    console.error('[Product image upload]', error)
+    throw Object.assign(new Error('Không thể lưu ảnh vào uploads/products/. Hãy kiểm tra quyền ghi thư mục.'), {
+      status: 503,
+      code: 'PRODUCT_IMAGE_STORAGE_ERROR',
+    })
+  }
+  return ok(res, { url: `uploads/products/${filename}` }, 201)
+}
+
+function isLocalProductImage(imageUrl) {
+  return !!localProductImageFilename(imageUrl)
+}
+
+function assertAllowedProductImages(images, existingImages = []) {
+  if (images.some((image) => !isLocalProductImage(image) && !existingImages.includes(image))) {
+    throw fail(400, 'Ảnh mới phải được tải lên từ máy và lưu trong thư mục uploads/products/.')
+  }
+}
+
+async function removeUnusedLocalImages(imageUrls) {
+  for (const imageUrl of new Set(imageUrls)) {
+    const filename = localProductImageFilename(imageUrl)
+    if (!filename) continue
+    const filePath = path.resolve(PRODUCT_IMAGE_DIR, filename)
+    if (path.dirname(filePath) !== path.resolve(PRODUCT_IMAGE_DIR)) continue
+
+    try {
+      const [references] = await pool.query(
+        'SELECT 1 FROM product_images WHERE image_url IN (?, ?) LIMIT 1',
+        [`uploads/products/${filename}`, `/uploads/products/${filename}`],
+      )
+      if (references.length) continue
+      const stat = await fs.lstat(filePath)
+      if (!stat.isFile() || stat.isSymbolicLink()) continue
+      await fs.unlink(filePath)
+    } catch (error) {
+      if (error.code !== 'ENOENT') console.error(`[Product image cleanup] ${filename}:`, error)
+    }
+  }
 }
 
 function parseProduct(b) {
@@ -113,9 +148,10 @@ function parseProduct(b) {
   const price = int(b.price, 'Giá bán', { min: 1000 })
   const originalPrice = b.originalPrice ? int(b.originalPrice, 'Giá niêm yết', { min: 1 }) : null
   if (originalPrice && originalPrice < price) throw fail(400, 'Giá niêm yết phải lớn hơn hoặc bằng giá bán.')
-  const images = (Array.isArray(b.images) ? b.images : []).map((s) => String(s).trim()).filter(Boolean).slice(0, 10)
-  if (!images.length) throw fail(400, 'Cần ít nhất một đường dẫn ảnh sản phẩm.')
-  if (images.some((u) => !/^(https?:\/\/|\/)/i.test(u) || u.length > 700)) throw fail(400, 'Đường dẫn ảnh phải bắt đầu bằng http(s):// hoặc /.')
+  if (b.images != null && !Array.isArray(b.images)) throw fail(400, 'Danh sách ảnh sản phẩm không hợp lệ.')
+  const images = [...new Set((Array.isArray(b.images) ? b.images : []).map((s) => String(s).trim()).filter(Boolean))]
+  if (images.length > 10) throw fail(400, 'Mỗi sản phẩm có thể dùng tối đa 10 ảnh.')
+  if (images.some((u) => u.length > 700)) throw fail(400, 'Đường dẫn ảnh quá dài.')
   const specs = (Array.isArray(b.specs) ? b.specs : [])
     .map((p) => [String(p?.[0] ?? '').trim().slice(0, 120), String(p?.[1] ?? '').trim().slice(0, 500)])
     .filter(([k, v]) => k && v).slice(0, 30)
@@ -150,7 +186,9 @@ async function uniqueSlug(conn, name, selfId) {
 async function replaceMedia(conn, productId, v) {
   await conn.query('DELETE FROM product_images WHERE product_id = ?', [productId])
   await conn.query('DELETE FROM product_specs WHERE product_id = ?', [productId])
-  await conn.query('INSERT INTO product_images (product_id, image_url, alt_text, sort_order) VALUES ?', [v.images.map((u, i) => [productId, u, v.name, i])])
+  if (v.images.length) {
+    await conn.query('INSERT INTO product_images (product_id, image_url, alt_text, sort_order) VALUES ?', [v.images.map((u, i) => [productId, u, v.name, i])])
+  }
   if (v.specs.length) await conn.query('INSERT INTO product_specs (product_id, spec_name, spec_value, sort_order) VALUES ?', [v.specs.map(([k, val], i) => [productId, k, val, i])])
 }
 
@@ -161,6 +199,7 @@ async function checkCategory(conn, id) {
 
 export async function createProduct(req, res) {
   const v = parseProduct(req.body)
+  assertAllowedProductImages(v.images)
   const id = await withTransaction(async (conn) => {
     await checkCategory(conn, v.categoryId)
     const brandId = await ensureBrand(conn, v.brand)
@@ -181,9 +220,14 @@ export async function createProduct(req, res) {
 export async function updateProduct(req, res) {
   const id = int(req.params.id, 'Mã sản phẩm', { min: 1 })
   const v = parseProduct(req.body)
-  await withTransaction(async (conn) => {
+  const removedImageUrls = await withTransaction(async (conn) => {
     const [cur] = await conn.query('SELECT id, stock FROM products WHERE id = ? FOR UPDATE', [id])
     if (!cur[0]) throw fail(404, 'Không tìm thấy sản phẩm.')
+    const [currentImages] = await conn.query(
+      'SELECT image_url FROM product_images WHERE product_id = ? ORDER BY sort_order, id FOR UPDATE', [id])
+    const previousImages = currentImages.map((image) => image.image_url)
+    const nextImages = req.body.images == null ? previousImages : v.images
+    assertAllowedProductImages(nextImages, previousImages)
     await checkCategory(conn, v.categoryId)
     const brandId = await ensureBrand(conn, v.brand)
     const slug = await uniqueSlug(conn, v.name, id)
@@ -191,14 +235,16 @@ export async function updateProduct(req, res) {
       `UPDATE products SET name = ?, slug = ?, description = ?, category_id = ?, brand_id = ?, price = ?, original_price = ?,
               stock = ?, is_new = ?, is_featured = ?, status = ? WHERE id = ?`,
       [v.name, slug, v.description, v.categoryId, brandId, v.price, v.originalPrice, v.stock, v.isNew, v.isFeatured, v.status, id])
-    await replaceMedia(conn, id, v)
+    await replaceMedia(conn, id, { ...v, images: nextImages })
     const diff = v.stock - cur[0].stock
     if (diff !== 0) {
       await conn.query(
         "INSERT INTO inventory_transactions (product_id, quantity_change, type, note, created_by) VALUES (?, ?, ?, 'Quản trị viên chỉnh tồn kho', ?)",
         [id, diff, diff > 0 ? 'restock' : 'adjustment', req.user.id])
     }
+    return previousImages.filter((imageUrl) => !nextImages.includes(imageUrl))
   })
+  await removeUnusedLocalImages(removedImageUrls)
   return ok(res, await fetchProduct(id, { onlyActive: false }))
 }
 

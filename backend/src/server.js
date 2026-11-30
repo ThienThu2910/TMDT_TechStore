@@ -32,8 +32,11 @@ app.use(helmet({
 }))
 app.use(cors({ origin: env.frontendOrigins }))
 app.use(express.json({ limit: '1mb' }))
-const uploadsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads')
+const uploadsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../uploads')
+const legacyUploadsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads')
 app.use('/uploads', express.static(uploadsDir, { maxAge: '1d', immutable: true, dotfiles: 'deny' }))
+// Giữ các ảnh đã tải lên ở backend/uploads hoạt động sau khi đổi sang thư mục gốc uploads/.
+app.use('/uploads', express.static(legacyUploadsDir, { maxAge: '1d', immutable: true, dotfiles: 'deny' }))
 
 app.get('/api/health', async (req, res) => {
   try {

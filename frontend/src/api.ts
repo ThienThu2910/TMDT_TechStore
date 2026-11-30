@@ -3,6 +3,7 @@ import type { Category, LatestReview, Order, OrderStatus, PaymentMethod, Product
 
 const BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '/api').replace(/\/$/, '')
 const TOKEN_KEY = 'ts-token'
+const PRODUCT_IMAGE_MIME: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
 
 let token: string | null = (() => { try { return localStorage.getItem(TOKEN_KEY) } catch { return null } })()
 export const hasToken = () => !!token
@@ -21,12 +22,12 @@ export class ApiError extends Error {
   constructor(message: string, status: number, code?: string) { super(message); this.status = status; this.code = code }
 }
 
-async function request<T>(path: string, opts: { method?: string; body?: unknown; contentType?: string; rawBody?: boolean } = {}): Promise<T> {
+async function request<T>(path: string, opts: { method?: string; body?: unknown; contentType?: string; rawBody?: boolean; headers?: Record<string, string> } = {}): Promise<T> {
   let res: Response
   try {
     res = await fetch(BASE + path, {
       method: opts.method ?? 'GET',
-      headers: { ...(opts.body !== undefined ? { 'Content-Type': opts.contentType ?? 'application/json' } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      headers: { ...(opts.body !== undefined ? { 'Content-Type': opts.contentType ?? 'application/json' } : {}), ...opts.headers, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       body: opts.body !== undefined ? (opts.rawBody ? opts.body as BodyInit : JSON.stringify(opts.body)) : undefined,
     })
   } catch {
@@ -97,10 +98,16 @@ export const api = {
 
   admin: {
     dashboard: () => get<Dashboard>('/admin/dashboard'),
-    orders: () => get<Order[]>('/admin/orders'),
+    orders: (all = false) => get<Order[]>(`/admin/orders${all ? '?all=1' : ''}`),
     setOrderStatus: (id: string, status: OrderStatus) => call<Order>('PATCH', `/admin/orders/${id}/status`, { status }),
     products: () => get<{ products: Product[]; categories: { id: number; name: string; slug: string }[]; brands: { id: number; name: string }[] }>('/admin/products'),
-    uploadProductImage: (file: File) => request<{ url: string }>('/admin/product-images', { method: 'POST', body: file, contentType: file.type, rawBody: true }),
+    uploadProductImage: (file: File) => {
+      const extension = file.name.split('.').pop()?.toLowerCase() ?? ''
+      return request<{ url: string }>('/admin/product-images', {
+        method: 'POST', body: file, contentType: file.type || PRODUCT_IMAGE_MIME[extension], rawBody: true,
+        headers: { 'X-Image-Extension': extension },
+      })
+    },
     createProduct: (p: ProductInput) => call<Product>('POST', '/admin/products', p),
     updateProduct: (id: number, p: ProductInput) => call<Product>('PUT', `/admin/products/${id}`, p),
     archiveProduct: (id: number) => call<Product>('DELETE', `/admin/products/${id}`),

@@ -13,6 +13,13 @@ const DB_HINTS = {
 
 export function errors(err, req, res, next) {
   if (res.headersSent) return next(err)
+  const isProductImageUpload = req.originalUrl.split('?')[0] === '/api/admin/product-images'
+  if (isProductImageUpload && (err.type === 'entity.too.large' || err.status === 413)) {
+    return res.status(413).json({ success: false, message: 'Ảnh vượt quá giới hạn 5 MB.' })
+  }
+  if (err.code === 'PRODUCT_IMAGE_STORAGE_ERROR') {
+    return res.status(503).json({ success: false, message: err.message })
+  }
   const hint = DB_HINTS[err.code]
   if (hint) {
     console.error(`[DB] ${err.code}: ${hint}`)

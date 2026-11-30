@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { Bar, Doughnut } from 'react-chartjs-2'
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from 'chart.js'
-import { ArrowUpRight, ChartNoAxesCombined, ClipboardList, CreditCard, DollarSign, LayoutDashboard, LoaderCircle, LogOut, Mail, MapPin, Moon, Package, Phone, Plus, Search, ShoppingBag, Store, Sun, Tag, UserRound, Users, X, Clock3 } from 'lucide-react'
+import { ArrowUpRight, ChartNoAxesCombined, ClipboardList, CreditCard, DollarSign, Download, LayoutDashboard, LoaderCircle, LogOut, Mail, MapPin, Moon, Package, Phone, Plus, Printer, Search, ShoppingBag, Store, Sun, Tag, UserRound, Users, X, Clock3 } from 'lucide-react'
 import { fold, nextStatuses, paymentLabel, statusLabel, statusStyle, vnd, type Order, type OrderStatus } from '../data'
 import { Logo, Modal, Overlay } from '../components'
 import { Link, useGo } from '../nav'
@@ -11,6 +11,8 @@ import { useTheme } from '../hooks'
 import { api, type Dashboard } from '../api'
 import { CouponsTab, CustomersTab, ProductsTab } from './AdminSections'
 import { LoadError, Loading } from './AdminUi'
+import ProductImage from '../ProductImage'
+import { downloadCsv, exportFilename, printOrderInvoice } from '../export'
 
 ChartJS.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend)
 ChartJS.defaults.font.family = 'Be Vietnam Pro, sans-serif'
@@ -120,7 +122,11 @@ function DashboardTab({ userName, onOpenOrders, onOpenProducts }: { userName: st
     <>
       <section className="flex flex-col gap-4 rounded-3xl border border-line bg-gradient-to-br from-brand-50 via-surface to-surface p-5 sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div><p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">Bảng điều khiển</p><h2 className="mt-1 text-2xl font-bold sm:text-3xl">Xin chào, {userName.trim().split(/\s+/).slice(-1)[0]}!</h2><p className="mt-1 text-sm text-ink-2">Đây là tình hình hoạt động cửa hàng của bạn.</p></div>
-        <div className="flex flex-wrap gap-2"><button className="btn btn-secondary btn-sm" onClick={onOpenOrders}><ClipboardList size={15} />Đơn hàng</button><button className="btn btn-primary btn-sm" onClick={onOpenProducts}><Plus size={16} />Quản lý sản phẩm</button></div>
+        <div className="flex flex-wrap gap-2"><button className="btn btn-secondary btn-sm" onClick={() => downloadCsv(exportFilename('bao-cao-tong-quan'), ['Nhóm', 'Chỉ số', 'Giá trị', 'Đơn vị'], [
+          ['Tổng quan', 'Doanh thu đã giao', d.kpis.revenue, '₫'], ['Tổng quan', 'Tổng đơn hàng', d.kpis.orders, 'đơn'], ['Tổng quan', 'Đơn chờ xác nhận', d.kpis.pending, 'đơn'], ['Tổng quan', 'Khách hàng', d.kpis.customers, 'khách'], ['Tổng quan', 'Sản phẩm đang bán', d.kpis.products, 'sản phẩm'],
+          ...statuses.map((status) => ['Đơn theo trạng thái', statusLabel[status], d.statusCounts[status] ?? 0, 'đơn'] as (string | number)[]),
+          ...series.labels.map((label, index) => [`Doanh thu (${range === 'week' ? '7 ngày' : '4 tuần'})`, label, series.values[index], 'triệu ₫ (làm tròn 0,1)'] as (string | number)[]),
+        ])}><Download size={15} />Xuất báo cáo</button><button className="btn btn-secondary btn-sm" onClick={onOpenOrders}><ClipboardList size={15} />Đơn hàng</button><button className="btn btn-primary btn-sm" onClick={onOpenProducts}><Plus size={16} />Quản lý sản phẩm</button></div>
       </section>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-5">
         {kpis.map(({ icon: I, label, value, note, tone, tint }) => <div key={label} className="card group relative overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover sm:p-5">
@@ -152,12 +158,14 @@ function DashboardTab({ userName, onOpenOrders, onOpenProducts }: { userName: st
 /* ---------- đơn hàng ---------- */
 const PAGE = 8
 function OrdersTab() {
+  const { toast } = useStore()
   const [orders, setOrders] = useState<Order[] | null>(null)
   const [err, setErr] = useState('')
   const [fs, setFs] = useState('')
   const [q, setQ] = useState('')
   const [page, setPage] = useState(1)
   const [sel, setSel] = useState<Order | null>(null)
+  const [exporting, setExporting] = useState(false)
   const load = () => { setErr(''); api.admin.orders().then(setOrders).catch((e: Error) => setErr(e.message)) }
   useEffect(load, [])
 
@@ -166,6 +174,18 @@ function OrdersTab() {
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE))
   const cur = Math.min(page, pages)
   const rows = filtered.slice((cur - 1) * PAGE, cur * PAGE)
+  const exportOrders = async () => {
+    if (exporting) return
+    setExporting(true)
+    try {
+      // Tải toàn bộ đơn (không giới hạn 500 dòng đang hiển thị trên trang quản trị), vẫn áp dụng bộ lọc hiện tại.
+      const all = await api.admin.orders(true)
+      const search = fold(q.trim())
+      const matching = all.filter((o) => (!fs || o.status === fs) && (!search || fold(`${o.code} ${o.customer} ${o.account?.email ?? ''}`).includes(search)))
+      downloadCsv(exportFilename('don-hang'), ['Mã đơn', 'Ngày đặt', 'Trạng thái', 'Khách hàng', 'Số điện thoại', 'Email tài khoản', 'Địa chỉ giao hàng', 'Thanh toán', 'Sản phẩm', 'Số lượng', 'Tạm tính', 'Giảm giá', 'Tổng tiền', 'Ghi chú'], matching.map((o) => [o.code, new Date(o.createdAt).toLocaleString('sv-SE'), statusLabel[o.status], o.customer, o.phone, o.account?.email ?? '', o.address, paymentLabel[o.payment], o.items.map((item) => `${item.name} x ${item.qty}`).join(' | '), o.items.reduce((sum, item) => sum + item.qty, 0), o.subtotal, o.discount, o.total, o.note ?? '']))
+      toast(`Đã xuất ${matching.length} đơn hàng.`)
+    } catch (e) { toast((e as Error).message || 'Không thể xuất đơn hàng.', 'err') } finally { setExporting(false) }
+  }
 
   if (err) return <LoadError message={err} onRetry={load} />
   if (!orders) return <Loading rows={6} />
@@ -175,6 +195,7 @@ function OrdersTab() {
         <div className="flex flex-wrap gap-3 p-5">
           <div className="relative min-w-[220px] flex-1"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" /><input className="input pl-9" placeholder="Tìm mã đơn, khách hàng hoặc email" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }} aria-label="Tìm đơn hàng" /></div>
           <select className="input w-auto" value={fs} onChange={(e) => { setFs(e.target.value); setPage(1) }} aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>{statuses.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}</select>
+          <button className="btn btn-secondary" title="Xuất toàn bộ đơn hàng phù hợp với tìm kiếm và bộ lọc hiện tại" aria-label="Xuất toàn bộ đơn hàng phù hợp với tìm kiếm và bộ lọc hiện tại dưới dạng CSV" onClick={() => void exportOrders()} disabled={exporting}>{exporting ? <LoaderCircle size={15} className="animate-spin" /> : <Download size={15} />}{exporting ? 'Đang xuất...' : 'Xuất CSV'}</button>
         </div>
         {rows.length ? <OrdersTable rows={rows} onView={setSel} /> : <p className="p-10 text-center text-ink-2">Không có đơn hàng nào phù hợp.</p>}
         <div className="flex items-center justify-between border-t border-line p-4 text-sm"><span className="text-ink-2">{filtered.length} đơn hàng</span>
@@ -231,7 +252,7 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
           <div className="mt-1 flex flex-wrap items-center gap-2.5"><h2 className="text-xl font-bold">{order.code}</h2><StatusBadge s={order.status} /></div>
           <p className="mt-1 text-sm text-ink-3">Đặt lúc {new Date(order.createdAt).toLocaleString('vi-VN')}</p>
         </div>
-        <button onClick={onClose} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink-2 transition hover:bg-subtle hover:text-ink" aria-label="Đóng"><X size={18} /></button>
+        <div className="flex shrink-0 items-center gap-2"><button className="btn btn-secondary btn-sm" onClick={() => { if (!printOrderInvoice(order)) toast('Trình duyệt chặn cửa sổ in. Hãy cho phép cửa sổ bật lên rồi thử lại.', 'err') }}><Printer size={15} /><span className="hidden sm:inline">Xuất hóa đơn PDF</span><span className="sm:hidden">PDF</span></button><button onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full border border-line text-ink-2 transition hover:bg-subtle hover:text-ink" aria-label="Đóng"><X size={18} /></button></div>
       </header>
 
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain p-5 sm:p-6">
@@ -254,7 +275,7 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
           <div className="mb-3 flex items-center justify-between gap-3"><h3 id="order-items-heading" className="text-sm font-bold">Sản phẩm</h3><span className="rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-ink-2">{order.items.reduce((sum, item) => sum + item.qty, 0)} sản phẩm</span></div>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
             {order.items.map((item) => <li key={item.id} className="flex items-center gap-3 p-3.5 sm:p-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-subtle">{item.image ? <img src={item.image} alt="" className="h-full w-full object-cover" /> : <ShoppingBag size={20} className="text-ink-3" />}</div>
+              <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-subtle"><ProductImage src={item.image} alt="" className="h-full w-full object-cover" /></div>
               <div className="min-w-0 flex-1"><p className="line-clamp-2 text-sm font-semibold leading-5">{item.name}</p><p className="mt-1 text-xs text-ink-3">{vnd(item.price)} × {item.qty}</p></div>
               <b className="num shrink-0 text-right text-sm">{vnd(item.price * item.qty)}</b>
             </li>)}

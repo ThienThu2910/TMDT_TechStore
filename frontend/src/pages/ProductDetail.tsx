@@ -8,6 +8,7 @@ import { useStore } from '../store'
 import { api } from '../api'
 import { flyToCart } from '../hooks'
 import { ProductDrawer } from './AdminSections'
+import ProductImage from '../ProductImage'
 
 /**
  * Vỏ ngoài: dùng `key={id}` để mỗi sản phẩm là một thể hiện riêng.
@@ -23,7 +24,8 @@ export default function ProductDetail() {
 function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: string; frameRef: React.RefObject<HTMLDivElement | null>; onIndex: (i: number) => void }) {
   const [i, setI] = useState(0)
   const scroller = useRef<HTMLDivElement>(null)
-  const n = images.length
+  const galleryImages = images.length ? images : ['']
+  const n = galleryImages.length
   const go = (k: number) => { const el = scroller.current; if (el) el.scrollTo({ left: ((k + n) % n) * el.clientWidth, behavior: 'smooth' }) }
   const onScroll = () => { const el = scroller.current; if (!el) return; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== i) { setI(k); onIndex(k) } }
   const key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1) } }
@@ -32,9 +34,9 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
       <div ref={frameRef} className="vt-product relative overflow-hidden rounded-[28px] border border-line bg-surface-2">
         <div ref={scroller} onScroll={onScroll} onKeyDown={key} tabIndex={0} role="group" aria-roledescription="carousel" aria-label={`Ảnh ${name}`}
           className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
-          {images.map((s, k) => (
+          {galleryImages.map((s, k) => (
             <div key={s} className="aspect-square w-full shrink-0 basis-full snap-center overflow-hidden" role="group" aria-roledescription="slide" aria-label={`${k + 1} / ${n}`}>
-              <img src={s} alt={k === 0 ? name : `${name}, ảnh ${k + 1}`} width={900} height={900} fetchPriority={k === 0 ? 'high' : 'auto'} loading={k === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" draggable={false} />
+              <ProductImage src={s} alt={k === 0 ? name : `${name}, ảnh ${k + 1}`} width={900} height={900} fetchPriority={k === 0 ? 'high' : 'auto'} loading={k === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" draggable={false} />
             </div>
           ))}
         </div>
@@ -48,8 +50,8 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
       </div>
       {n > 1 && (
         <div className="mt-3 flex gap-3">
-          {images.map((s, k) => (
-            <button key={s} onClick={() => go(k)} aria-label={`Xem ảnh ${k + 1}`} aria-current={k === i} className={`h-20 w-20 overflow-hidden rounded-2xl border-2 transition ${k === i ? 'border-brand-600' : 'border-line opacity-70 hover:opacity-100'}`}><img src={s} alt="" className="h-full w-full object-cover" /></button>
+          {galleryImages.map((s, k) => (
+            <button key={s} onClick={() => go(k)} aria-label={`Xem ảnh ${k + 1}`} aria-current={k === i} className={`h-20 w-20 overflow-hidden rounded-2xl border-2 transition ${k === i ? 'border-brand-600' : 'border-line opacity-70 hover:opacity-100'}`}><ProductImage src={s} alt="" className="h-full w-full object-cover" /></button>
           ))}
         </div>
       )}
@@ -188,7 +190,7 @@ function ProductView({ id }: { id: number }) {
       </div>
 
       <section className="mt-16">
-        <div className="flex gap-6 border-b border-line" role="tablist" aria-label="Thông tin sản phẩm">
+        <div className="no-scrollbar flex min-w-0 gap-5 overflow-x-auto border-b border-line sm:gap-6" role="tablist" aria-label="Thông tin sản phẩm">
           {([['desc', 'Mô tả'], ['specs', 'Thông số kỹ thuật'], ['reviews', `Đánh giá (${p.reviews})`]] as const).map(([k, l]) => (
             <button key={k} role="tab" id={`tab-${k}`} aria-controls={`panel-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-px whitespace-nowrap border-b-2 pb-3 font-semibold transition-colors ${tab === k ? 'border-brand-600 text-brand-600' : 'border-transparent text-ink-2 hover:text-ink'}`}>{l}</button>
           ))}
@@ -219,7 +221,7 @@ function ProductView({ id }: { id: number }) {
 
       {/* Thanh mua hàng dính: luôn có nút mua trong tầm tay khi người dùng đọc thông số / đánh giá */}
       <div aria-hidden={!barOn} inert={!barOn} className={`glass fixed inset-x-3 bottom-3 z-30 mx-auto flex max-w-3xl items-center gap-3 !rounded-2xl p-2.5 pr-3 transition-all duration-500 sm:bottom-5 ${barOn ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-[160%] opacity-0'}`} style={{ transitionTimingFunction: 'var(--ease)' }}>
-        <img ref={barThumb} src={p.images[0]} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
+        <ProductImage ref={barThumb} src={p.images[0]} alt="" className="h-12 w-12 shrink-0 rounded-xl object-cover" />
         <div className="min-w-0 flex-1"><div className="truncate text-sm font-semibold">{p.name}</div><div className="num text-sm font-bold text-brand-600">{vnd(p.price)}</div></div>
         <button className="btn btn-primary shrink-0" disabled={!canBuy} onClick={() => add(barThumb.current)}><ShoppingBag size={16} />{p.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ'}</button>
       </div>
