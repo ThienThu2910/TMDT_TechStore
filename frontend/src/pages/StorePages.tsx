@@ -25,7 +25,7 @@ export function OrderFormPage() {
             <p className="text-sm text-ink-2">Phản hồi được lưu trong Google Sheet do nhóm quản lý biểu mẫu thiết lập.</p>
             <a href={formUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm shrink-0"><ExternalLink size={15} />Mở biểu mẫu riêng</a>
           </div>
-          <iframe title="Google Form đặt hàng AltF4Tech" src={embeddedGoogleFormUrl(formUrl)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="h-[75vh] min-h-[620px] w-full border-0 bg-white" />
+          <iframe title="Google Form đặt hàng AltF4Tech" src={embeddedGoogleFormUrl(formUrl)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="h-[75dvh] min-h-72 w-full md:min-h-[32rem] border-0 bg-white" />
         </section>
       ) : (
         <section className="card max-w-3xl p-5 sm:p-8" aria-labelledby="order-form-missing-heading">
@@ -33,7 +33,7 @@ export function OrderFormPage() {
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600"><ShoppingBag size={20} /></span>
             <div>
               <h2 id="order-form-missing-heading" className="text-lg font-bold">Biểu mẫu Google chưa được cấu hình</h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-2">Thêm URL trả lời công khai của Google Form vào <code className="rounded bg-subtle px-1.5 py-0.5">VITE_GOOGLE_ORDER_FORM_URL</code> trong <code className="rounded bg-subtle px-1.5 py-0.5">frontend/.env</code>. Trong Google Form, liên kết mục Câu trả lời với Google Sheet để nhóm nhận đơn.</p>
+              <p className="mt-2 text-sm leading-relaxed text-ink-2">Thêm URL trả lời công khai của Google Form vào <code className="break-all rounded bg-subtle px-1.5 py-0.5">VITE_GOOGLE_ORDER_FORM_URL</code> trong <code className="break-all rounded bg-subtle px-1.5 py-0.5">frontend/.env</code>. Trong Google Form, liên kết mục Câu trả lời với Google Sheet để nhóm nhận đơn.</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link to="/cart" className="btn btn-primary">Đặt hàng trên cửa hàng <ArrowRight size={16} /></Link>
                 <Link to="/products" className="btn btn-secondary">Xem sản phẩm</Link>
@@ -121,7 +121,7 @@ export function MapPage() {
           <div><h2 className="font-bold">Trường Đại học Bình Dương - Phân hiệu Cà Mau</h2><p className="mt-1 text-sm text-ink-2">{storeConfig.address}</p></div>
           <a href={mapLink} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm shrink-0">Mở Google Maps <ArrowUpRight size={15} /></a>
         </div>
-        <iframe title={`Bản đồ Google Maps: ${storeConfig.address}`} src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[min(70vh,640px)] min-h-[360px] w-full border-0 bg-surface" />
+        <iframe title={`Bản đồ Google Maps: ${storeConfig.address}`} src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="h-[clamp(16rem,60dvh,40rem)] w-full border-0 bg-surface" />
       </section>
     </div>
   )

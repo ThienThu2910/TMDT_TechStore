@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { lazy, Suspense, useLayoutEffect, useRef } from 'react'
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer, Header, ToastHost, EmptyState } from './components'
 import { Link } from './nav'
@@ -10,10 +10,11 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import OrderDetail from './pages/OrderDetail'
 import Account from './pages/Account'
-import Admin from './pages/Admin'
 import { ContactPage, MapPage, OrderFormPage, PaymentPage } from './pages/StorePages'
 import { Compass } from 'lucide-react'
 import { resolveNav, useRipple } from './hooks'
+
+const Admin = lazy(() => import('./pages/Admin'))
 
 function Shell() {
   const { pathname, key } = useLocation()
@@ -51,7 +52,7 @@ function Frame() {
           <Route path="account" element={<Account />} />
           <Route path="*" element={<div className="container-x py-16"><EmptyState icon={<Compass size={30} />} title="404 — Không tìm thấy trang." action={<Link to="/" className="btn btn-primary">Về trang chủ</Link>} /></div>} />
         </Route>
-        <Route path="admin" element={<Admin />} />
+        <Route path="admin" element={<Suspense fallback={<p role="status" className="p-6 text-center">Đang tải trang quản trị…</p>}><Admin /></Suspense>} />
       </Routes>
       <ToastHost />
     </>

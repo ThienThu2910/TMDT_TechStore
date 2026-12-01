@@ -147,11 +147,11 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
     }
 
     setUploading(true)
+    let uploadedCount = 0
     try {
-      const uploadedUrls: string[] = []
       for (const file of files) {
         const { url } = await api.admin.uploadProductImage(file)
-        uploadedUrls.push(url)
+        uploadedCount++
         setF((current) => {
           const currentUrls = current.images.split('\n').map((image) => image.trim()).filter(Boolean)
           return { ...current, images: [...new Set([...currentUrls, url])].join('\n') }
@@ -160,8 +160,8 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
       setErrs((current) => { const { images: _drop, ...rest } = current; return rest })
     } catch (error) {
       const message = (error as Error).message
-      setApiErr(uploadedUrls.length
-        ? `Đã thêm ${uploadedUrls.length} ảnh; các ảnh tải thành công vẫn được giữ. ${message}`
+      setApiErr(uploadedCount
+        ? `Đã thêm ${uploadedCount} ảnh. ${message}`
         : message)
     } finally {
       setUploading(false)

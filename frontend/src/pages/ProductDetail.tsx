@@ -30,12 +30,12 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
   const onScroll = () => { const el = scroller.current; if (!el) return; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== i) { setI(k); onIndex(k) } }
   const key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1) } }
   return (
-    <div className="lg:sticky lg:top-28 lg:self-start">
+    <div className="min-w-0 self-start lg:sticky lg:top-20">
       <div ref={frameRef} className="vt-product relative overflow-hidden rounded-[28px] border border-line bg-surface-2">
         <div ref={scroller} onScroll={onScroll} onKeyDown={key} tabIndex={0} role="group" aria-roledescription="carousel" aria-label={`Ảnh ${name}`}
           className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
           {galleryImages.map((s, k) => (
-            <div key={s} className="aspect-square w-full shrink-0 basis-full snap-center overflow-hidden" role="group" aria-roledescription="slide" aria-label={`${k + 1} / ${n}`}>
+            <div key={s} className="aspect-[4/3] w-full shrink-0 md:aspect-square basis-full snap-center overflow-hidden" role="group" aria-roledescription="slide" aria-label={`${k + 1} / ${n}`}>
               <ProductImage src={s} alt={k === 0 ? name : `${name}, ảnh ${k + 1}`} width={900} height={900} fetchPriority={k === 0 ? 'high' : 'auto'} loading={k === 0 ? 'eager' : 'lazy'} className="h-full w-full object-cover" draggable={false} />
             </div>
           ))}
@@ -49,9 +49,9 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
         )}
       </div>
       {n > 1 && (
-        <div className="mt-3 flex gap-3">
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-1 sm:mt-3">
           {galleryImages.map((s, k) => (
-            <button key={s} onClick={() => go(k)} aria-label={`Xem ảnh ${k + 1}`} aria-current={k === i} className={`h-20 w-20 overflow-hidden rounded-2xl border-2 transition ${k === i ? 'border-brand-600' : 'border-line opacity-70 hover:opacity-100'}`}><ProductImage src={s} alt="" className="h-full w-full object-cover" /></button>
+            <button key={s} onClick={() => go(k)} aria-label={`Xem ảnh ${k + 1}`} aria-current={k === i} className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl sm:h-16 sm:w-16 lg:h-20 lg:w-20 border-2 transition ${k === i ? 'border-brand-600' : 'border-line opacity-70 hover:opacity-100'}`}><ProductImage src={s} alt="" className="h-full w-full object-cover" /></button>
           ))}
         </div>
       )}
@@ -148,7 +148,7 @@ function ProductView({ id }: { id: number }) {
         <ArrowLeft size={16} />Quay lại
       </button>
       <Breadcrumb items={[{ label: catName(p.category), to: `/products?cat=${p.category}` }, { label: p.name }]} />
-      <div className="grid gap-10 lg:grid-cols-[55fr_45fr]">
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-9">
         <Gallery images={p.images} name={p.name} frameRef={frame} onIndex={setIdx} />
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -175,7 +175,7 @@ function ProductView({ id }: { id: number }) {
               </div>
               <button onClick={() => toggleWish(p.id)} aria-pressed={wished} aria-label={wished ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'} className="btn btn-secondary !px-4"><Heart size={18} className={wished ? 'fill-hot text-hot' : ''} /><span className="hidden sm:inline">{wished ? 'Đã thích' : 'Yêu thích'}</span></button>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-3 grid gap-2 min-[380px]:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               <button className="btn btn-secondary btn-lg" disabled={!canBuy} onClick={() => add()}><ShoppingBag size={17} />Thêm vào giỏ</button>
               <button className="btn btn-primary btn-lg" disabled={!canBuy} onClick={() => { if (addToCart(p.id, qty)) nav('/cart') }}>Mua ngay</button>
             </div>
@@ -197,7 +197,7 @@ function ProductView({ id }: { id: number }) {
         </div>
         <div className="py-6" role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`}>
           {tab === 'desc' && <p className="max-w-3xl text-base leading-relaxed text-ink-2">{p.description}</p>}
-          {tab === 'specs' && <dl className="max-w-2xl divide-y divide-line rounded-2xl border border-line">{p.specs.map(([k, v]) => <div key={k} className="grid grid-cols-[140px_1fr] px-4 py-3"><dt className="text-ink-2">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl>}
+          {tab === 'specs' && <dl className="max-w-2xl divide-y divide-line rounded-2xl border border-line">{p.specs.map(([k, v]) => <div key={k} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-3 break-words px-4 py-3"><dt className="text-ink-2">{k}</dt><dd className="font-medium">{v}</dd></div>)}</dl>}
           {tab === 'reviews' && (
             <div className="max-w-2xl space-y-4">
               <ReviewForm productId={p.id} onSaved={setReviewList} />

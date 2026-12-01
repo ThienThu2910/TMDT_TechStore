@@ -36,24 +36,24 @@ export default function Cart() {
       {lines.length === 0 ? (
         <div className="mt-6"><EmptyState icon={<ShoppingBag size={30} />} title="Giỏ hàng của bạn đang trống." action={<Link to="/products" className="btn btn-primary">Khám phá sản phẩm</Link>} /></div>
       ) : (
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]">
+        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,32%)] lg:gap-7">
           <div className="space-y-4">
             <div className="card p-5"><FreeShipBar subtotal={subtotal} /></div>
             {lines.map(({ p, qty }) => (
-              <div key={p.id} className="card flex gap-4 p-4">
-                <Link to={`/product/${p.id}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt={p.name} className="h-full w-full object-cover" /></Link>
-                <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div key={p.id} className="card grid grid-cols-[4rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-[5rem_minmax(0,1fr)] sm:p-4">
+                <Link to={`/product/${p.id}`} className="aspect-square self-start overflow-hidden sm:row-span-2 rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt={p.name} className="h-full w-full object-cover" /></Link>
+                <div className="contents">
                   <div className="min-w-0">
                     <Link to={`/product/${p.id}`} className="line-clamp-2 font-semibold hover:text-brand-600">{p.name}</Link>
                     <div className="num mt-1 text-ink-2">{vnd(p.price)}{p.originalPrice && <span className="ml-2 text-xs text-ink-3 line-through">{vnd(p.originalPrice)}</span>}</div>
                   </div>
-                  <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="col-span-2 flex flex-wrap items-center gap-2 sm:col-span-1">
                     <div className="flex items-center rounded-full border border-line" role="group" aria-label={`Số lượng ${p.name}`}>
                       <button className="grid h-10 w-10 place-items-center disabled:opacity-40" disabled={qty <= 1} onClick={() => setQty(p.id, qty - 1)} aria-label="Giảm"><Minus size={14} /></button>
                       <span className="num w-8 text-center font-semibold" aria-live="polite">{qty}</span>
                       <button className="grid h-10 w-10 place-items-center disabled:opacity-40" disabled={qty >= p.stock} onClick={() => setQty(p.id, qty + 1)} aria-label="Tăng"><Plus size={14} /></button>
                     </div>
-                    <div className="num w-28 text-right font-bold">{vnd(p.price * qty)}</div>
+                    <div className="num ml-auto text-right font-bold">{vnd(p.price * qty)}</div>
                     <button onClick={() => remove(p.id, qty, p.name)} className="grid h-10 w-10 place-items-center rounded-full text-ink-3 hover:bg-subtle hover:text-danger" aria-label={`Xóa ${p.name}`}><Trash2 size={18} /></button>
                   </div>
                 </div>

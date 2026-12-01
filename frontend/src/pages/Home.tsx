@@ -40,7 +40,7 @@ function InlineProductEditor({ product, onClose }: { product: Product | null; on
 }
 
 function Hero({ slides, total, rating }: { slides: Product[]; total: number; rating: number }) {
-  const { catName, user } = useStore()
+  const { user } = useStore()
   const SLIDES = slides
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -57,60 +57,59 @@ function Hero({ slides, total, rating }: { slides: Product[]; total: number; rat
   }
   const leave = () => { setPaused(false); if (stage.current) stage.current.style.transform = 'perspective(1000px) rotateX(0) rotateY(0)' }
   return (
-    <section className="container-x relative grid min-h-[min(92vh,880px)] items-center gap-10 overflow-x-clip pb-12 pt-10 lg:grid-cols-12 lg:py-12">
-      <div className="lg:col-span-7">
+    <section className="container-x relative grid items-center gap-5 py-6 sm:gap-8 md:grid-cols-[1.05fr_1fr] md:py-10 lg:gap-14 lg:py-14">
+      <div className="min-w-0">
         <span className="glass num inline-flex items-center gap-2 !rounded-full px-4 py-1.5 text-xs text-ink-2"><span className="pulse-dot h-2 w-2 rounded-full bg-lime" />Hàng mới về tuần này</span>
-        <h1 className="display mt-6 text-[clamp(2.25rem,9.5vw,3.5rem)] sm:text-[clamp(3rem,5.6vw,5.5rem)]">
-          <span className="block">Công nghệ</span>
-          <span className="block">bạn <span className="text-grad">khao khát</span>,</span>
-          <span className="text-outline block">giao tận tay.</span>
+        <h1 className="display mt-4 max-w-[15ch] text-[clamp(2.25rem,7vw,4.75rem)] leading-[1.02] md:mt-5">
+          Công nghệ bạn <span className="text-grad">khao khát</span>, <span className="text-outline">giao tận tay.</span>
         </h1>
-        <p className="mt-6 max-w-xl text-base text-ink-2 sm:text-lg">Khám phá thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu. Thanh toán khi nhận hàng, đổi trả trong 30 ngày.</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <p className="mt-3 max-w-xl md:mt-5 text-base text-ink-2 sm:text-lg">Khám phá thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu. Thanh toán khi nhận hàng, đổi trả trong 30 ngày.</p>
+        <div className="mt-5 flex flex-wrap gap-2 md:mt-7">
           <Magnetic><Link to="/products" className="btn btn-primary btn-lg">Mua ngay <ArrowRight size={18} /></Link></Magnetic>
           <Link to="/products?sale=1" className="btn btn-secondary btn-lg">Xem săn deal</Link>
         </div>
-        <dl className="mt-12 flex flex-wrap gap-x-10 gap-y-4 border-t border-line pt-6">
+        <dl className="mt-5 grid auto-cols-fr grid-flow-col gap-2 border-t border-line pt-3 md:mt-7">
           {[[<CountUp to={total} />, 'sản phẩm chính hãng'], ...(rating > 0 ? [[<><CountUp to={rating} decimals={1} /><Star size={16} className="ml-1 inline fill-warn text-warn" /></>, 'đánh giá trung bình']] : []), [<CountUp to={30} />, 'ngày đổi trả']].map(([n, l], k) => (
-            <div key={k}><dt className="font-display text-3xl font-bold">{n}</dt><dd className="text-sm text-ink-3">{l as string}</dd></div>
+            <div key={k}><dt className="font-display text-xl font-bold sm:text-2xl">{n}</dt><dd className="text-sm text-ink-3">{l as string}</dd></div>
           ))}
         </dl>
       </div>
 
-      <div className="parallax relative lg:col-span-5" onMouseMove={move} onMouseEnter={() => setPaused(true)} onMouseLeave={leave} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
+      <div className="relative min-w-0" onMouseMove={move} onMouseEnter={() => setPaused(true)} onMouseLeave={leave} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
         {SLIDES.map((_, n) => (
-          <div key={n} aria-hidden className="pointer-events-none absolute inset-[-22%] transition-opacity duration-1000" style={{ opacity: n === i ? 0.9 : 0, background: `radial-gradient(closest-side at 38% 38%, ${tints[n % 3][0]}, transparent), radial-gradient(closest-side at 64% 64%, ${tints[n % 3][1]}, transparent)` }} />
+          <div key={n} aria-hidden className="pointer-events-none absolute inset-0 transition-opacity duration-1000" style={{ opacity: n === i ? 0.9 : 0, background: `radial-gradient(closest-side at 38% 38%, ${tints[n % 3][0]}, transparent), radial-gradient(closest-side at 64% 64%, ${tints[n % 3][1]}, transparent)` }} />
         ))}
-        <div ref={stage} className="relative transition-transform duration-200 ease-out" style={{ transformStyle: 'preserve-3d' }}>
-          <Link to={`/product/${cur.id}`} className="relative block aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-surface-2 shadow-2xl" aria-label={`${cur.name}, xem chi tiết`}>
-            {SLIDES.map((p, n) => (
-              <div key={p.id} className="hero-slide absolute inset-0" data-on={n === i} aria-hidden={n !== i}>
-                <ProductImage src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={1000} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full object-cover" />
-              </div>
-            ))}
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-          </Link>
-          {user?.role === 'admin' && <button type="button" onClick={() => setEditingProduct(cur)} className="glass absolute right-3 top-3 z-[5] inline-flex items-center gap-1.5 !rounded-full px-3 py-2 text-xs font-semibold"><SquarePen size={14} />Sửa sản phẩm banner</button>}
-          <div key={'a' + i} className="hero-info glass absolute left-2 top-10 flex items-center gap-2 !rounded-2xl px-4 py-3 text-sm sm:-left-10" style={{ transform: 'translateZ(60px)' }}><Cpu size={18} className="text-lime" /><span><span className="text-ink-2">{spec[0]} </span><b className="font-semibold">{spec[1]}</b></span></div>
-          {(d > 0 || cur.isNew) && (
-            <div key={'b' + i} className="hero-info glass absolute right-2 top-1/3 flex items-center gap-2 !rounded-2xl px-4 py-3 text-sm sm:-right-4" style={{ transform: 'translateZ(80px)' }}>
-              {d > 0 ? <><span className="num font-bold text-hot">-{d}%</span>giá niêm yết</> : <><span className="rounded-full bg-lime px-2 py-0.5 text-[11px] font-bold text-black">MỚI</span>về kho</>}
+        <div ref={stage} className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-transform duration-200 sm:rounded-3xl">
+          <Link to={`/product/${cur.id}`} className="group block" aria-label={`${cur.name}, xem chi tiết`}>
+            <div className="relative aspect-[2/1] overflow-hidden bg-surface-2 md:aspect-[4/3]">
+              {SLIDES.map((p, n) => (
+                <div key={p.id} className="hero-slide absolute inset-0" data-on={n === i} aria-hidden={n !== i}>
+                  <ProductImage src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={600} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full object-cover" />
+                </div>
+              ))}
+              {(d > 0 || cur.isNew) && <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 text-xs font-bold text-black">{d > 0 ? `−${d}%` : 'MỚI'}</span>}
             </div>
-          )}
-          <div className="glass float absolute left-2 bottom-24 flex items-center gap-2 !rounded-2xl px-4 py-3 text-sm sm:-left-8" style={{ animationDelay: '-4s', transform: 'translateZ(50px)' }}><Zap size={18} className="text-brand-600" />Giao 2h</div>
-          <div key={'c' + i} className="hero-info glass absolute inset-x-4 -bottom-5 flex items-center justify-between !rounded-2xl px-5 py-3">
-            <span className="truncate pr-3 text-sm font-semibold">{cur.name}</span><span className="num shrink-0 font-bold">{vnd(cur.price)}</span>
-          </div>
+            <div className="grid gap-1.5 p-3.5 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-display">
+                <span className="text-lg font-bold leading-tight group-hover:text-brand-600">{cur.name}</span>
+                <span className="num whitespace-nowrap font-bold text-brand-600">{vnd(cur.price)}</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-2 sm:text-sm">
+                <span className="inline-flex items-center gap-1.5"><Cpu size={15} />{spec[0]} {spec[1]}</span>
+                <span className="inline-flex items-center gap-1.5"><Zap size={15} />Giao 2h</span>
+              </div>
+            </div>
+          </Link>
+          {user?.role === 'admin' && <button type="button" onClick={() => setEditingProduct(cur)} className="absolute right-2 top-2 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-surface px-3 text-xs font-semibold"><SquarePen size={14} />Sửa sản phẩm banner</button>}
         </div>
-        <div className="mt-12 grid grid-cols-3 gap-3" role="tablist" aria-label="Sản phẩm nổi bật">
+        <div className="relative mt-2 grid auto-cols-fr grid-flow-col gap-2 sm:gap-3" role="tablist" aria-label="Sản phẩm nổi bật">
           {SLIDES.map((p, n) => (
-            <button key={p.id} role="tab" aria-selected={n === i} onClick={() => setI(n)} className={`group text-left transition-opacity ${n === i ? 'opacity-100' : 'opacity-55 hover:opacity-100'}`}>
+            <button key={p.id} role="tab" aria-label={p.name} aria-selected={n === i} onClick={() => setI(n)} className={`group min-h-11 min-w-0 py-2 text-left transition-opacity ${n === i ? 'opacity-100' : 'opacity-55 hover:opacity-100'}`}>
               <span className="relative block h-0.5 overflow-hidden rounded-full bg-line">
                 {n === i && <span key={i} className="hero-fill absolute inset-0 rounded-full" style={{ background: 'var(--grad-brand)', ['--dur' as string]: `${DUR}ms`, animationPlayState: paused ? 'paused' : 'running' }}
                   onAnimationEnd={(e) => { if (e.animationName === 'heroFill') setI((x) => (x + 1) % SLIDES.length) }} />}
               </span>
-              <span className="num mt-2 block text-xs text-ink-3">0{n + 1}</span>
-              <span className="block truncate text-sm font-semibold">{catName(p.category)}</span>
+              <span className="mt-1.5 block truncate text-sm font-semibold">{shortName(p.name)}</span>
             </button>
           ))}
         </div>
@@ -125,7 +124,7 @@ function TrustStrip() {
     <section className="container-x">
       <ul className="grid grid-cols-2 divide-line border-y border-line lg:grid-cols-4 lg:divide-x">
         {trust.map((t, i) => (
-          <li key={t.t} className={`flex items-center gap-3 px-2 py-5 lg:px-6 ${i % 2 === 1 ? 'border-l border-line lg:border-l-0' : ''} ${i > 1 ? 'border-t border-line lg:border-t-0' : ''}`}>
+          <li key={t.t} className={`flex items-center gap-2 px-2 py-3 sm:gap-3 sm:py-4 lg:px-6 ${i % 2 === 1 ? 'border-l border-line lg:border-l-0' : ''} ${i > 1 ? 'border-t border-line lg:border-t-0' : ''}`}>
             <t.i size={26} strokeWidth={1.5} className="shrink-0 text-brand-600" />
             <div><div className="text-sm font-semibold">{t.t}</div><div className="text-xs text-ink-3">{t.d}</div></div>
           </li>
@@ -135,7 +134,7 @@ function TrustStrip() {
   )
 }
 
-const bentoLayout = ['sm:col-span-2 lg:col-span-2 lg:row-span-2', 'lg:col-span-1', 'lg:col-span-1', 'sm:col-span-2 lg:col-span-2', 'lg:col-span-1']
+const bentoLayout = ['lg:col-span-2 lg:row-span-2', '', '', 'lg:col-span-2']
 
 function Bento() {
   const time = useCountdown()
@@ -145,7 +144,7 @@ function Bento() {
   return (
     <section className="container-x section-gap">
       <Reveal><h2 className="h-section">Mua theo <span className="text-outline">danh mục</span></h2></Reveal>
-      <div className="bento-grid mt-10 grid auto-rows-[220px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="bento-grid mt-5 grid grid-cols-2 sm:grid-cols-3 lg:mt-8 lg:grid-cols-4">
         {categories.map((c, i) => {
           const slug = c.slug
           const inCat = products.filter((p) => p.category === slug)
@@ -153,27 +152,27 @@ function Bento() {
           const cover = inCat[0] ? (inCat[0].images[1] ?? inCat[0].images[0]) : ''
           const big = i === 0
           return (
-            <Reveal key={slug} delay={i * 80} className={`min-w-0 ${bentoLayout[i] ?? 'lg:col-span-1'}`}>
-              <Link to={`/products?cat=${slug}`} onMouseMove={onSpot} className="spot group relative block h-full min-h-[240px] overflow-hidden rounded-[28px] border border-line bg-surface-2">
+            <Reveal key={slug} delay={i * 80} className={`min-w-0 ${bentoLayout[i] ?? ''}`}>
+              <Link to={`/products?cat=${slug}`} onMouseMove={onSpot} className="spot group relative flex h-full flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl border border-line bg-surface-2">
                 <ProductImage src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.06]" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/25 to-transparent" />
                 <span className="absolute right-4 top-4 grid h-10 w-10 -translate-x-2 translate-y-2 place-items-center rounded-full bg-white/90 text-black opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={18} /></span>
-                <div className="absolute inset-x-0 bottom-0 z-[3] p-6 text-white">
-                  <div className="num text-xs text-white/70">{n} sản phẩm</div>
-                  <div className={`font-display font-bold tracking-tight ${big ? 'text-5xl' : 'text-2xl'}`}>{c.name}</div>
+                <div className="relative z-[3] p-3 text-white sm:p-4 lg:p-5">
+                  <div className="num text-xs text-white/90">{n} sản phẩm</div>
+                  <div className={`break-words font-display text-lg font-bold leading-tight tracking-tight sm:text-xl ${big ? 'lg:text-4xl' : 'lg:text-2xl'}`}>{c.name}</div>
                 </div>
               </Link>
             </Reveal>
           )
         })}
-        <Reveal delay={400} className="min-w-0 sm:col-span-2 lg:col-span-3">
-          <Link to="/products?sale=1" className="group relative flex h-full min-h-[240px] min-w-0 flex-col justify-between overflow-hidden rounded-[28px] p-6 text-white sm:flex-row sm:items-end" style={{ background: 'linear-gradient(135deg, #ff6a3d, #ff3d71 70%, #8b5cf6)' }}>
-            <div className="min-w-0">
-              <span className="eyebrow !text-white/80">Săn deal hôm nay</span>
-              <div className="font-display text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{maxOff > 0 ? <>Giảm đến {maxOff}%<br />{onSale} sản phẩm đang sale</> : <>Ưu đãi mỗi ngày<br />cho đơn đầu tiên</>}</div>
+        <Reveal delay={240} className="min-w-0 lg:col-span-3">
+          <Link to="/products?sale=1" className="flex h-full flex-col justify-between gap-1 rounded-2xl bg-linear-to-br from-[#9c3650] to-[#62359b] p-3 text-white sm:rounded-3xl sm:p-4 lg:flex-row lg:items-end lg:p-5">
+            <div>
+              <span className="text-xs font-semibold">Săn deal hôm nay</span>
+              <div className="font-display text-lg font-bold leading-tight sm:text-xl lg:text-3xl">{maxOff > 0 ? `Giảm đến ${maxOff}%` : 'Ưu đãi mỗi ngày'}</div>
+              {onSale > 0 && <span className="text-xs text-white/85 sm:text-sm">{onSale} sản phẩm giảm giá</span>}
             </div>
-            <div className="shrink-0 text-right"><div className="mb-1 text-xs text-white/80">Kết thúc sau</div><div className="num rounded-2xl bg-black/25 px-4 py-2 text-3xl font-bold backdrop-blur" aria-label={`Còn ${time}`}>{time}</div></div>
-            <ArrowUpRight size={22} className="absolute right-5 top-5 -translate-x-2 translate-y-2 opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
+            <div className="w-fit rounded-lg bg-black/25 px-2 py-1 lg:px-3 lg:py-2"><span className="sr-only">Kết thúc sau </span><span className="num text-sm font-bold lg:text-2xl">{time}</span></div>
           </Link>
         </Reveal>
       </div>
@@ -189,8 +188,8 @@ function Featured() {
         <Reveal><h2 className="h-section">Sản phẩm <span className="text-grad">nổi bật</span></h2></Reveal>
         <Link to="/products" className="group relative shrink-0 pb-1 text-sm font-semibold">Xem tất cả →<span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-ink transition-transform duration-300 group-hover:scale-x-100" /></Link>
       </div>
-      <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-        {products.slice(0, 4).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[58%] snap-start min-[390px]:min-w-[48%] sm:min-w-0"><ProductCard p={p} /></Reveal>)}
+      <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-8 lg:grid-cols-4">
+        {products.slice(0, 4).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-0"><ProductCard p={p} /></Reveal>)}
       </div>
     </section>
   )
@@ -222,8 +221,8 @@ function Compare({ a, b }: { a: Product; b: Product }) {
     <>
       <section className="container-x section-gap">
         <Reveal><h2 className="h-section max-w-2xl">So sánh <span className="text-outline">nhanh</span></h2></Reveal>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1.3fr_1fr]">
-        <div ref={box} className="relative aspect-[4/3] cursor-ew-resize touch-none select-none overflow-hidden rounded-[28px] border border-line"
+        <div className="mt-5 grid items-center gap-5 md:grid-cols-[1.1fr_1fr] lg:mt-8">
+        <div ref={box} className="relative aspect-[4/3] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[28px] border border-line"
           onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); set(e.clientX) }} onPointerMove={(e) => drag.current && set(e.clientX)} onPointerUp={() => (drag.current = false)}>
           <ProductImage src={b.images[0]} alt={b.name} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
           <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}><ProductImage src={a.images[0]} alt={a.name} className="h-full w-full object-cover" draggable={false} /></div>
@@ -233,7 +232,7 @@ function Compare({ a, b }: { a: Product; b: Product }) {
           <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Kéo để so sánh ảnh hai sản phẩm" className="sr-only" />
         </div>
         <div className="card overflow-hidden">
-          <table className="w-full text-sm">
+          <table className="compare-table w-full table-fixed text-sm">
             <thead><tr className="border-b border-line text-left text-ink-3"><th className="p-4 font-medium" /><th className="p-4 font-semibold text-ink">{shortName(a.name)}</th><th className="p-4 font-semibold text-ink">{shortName(b.name)}</th></tr></thead>
             <tbody className="divide-y divide-line">
               {rows.map(([k, x, y]) => <tr key={k}><td className="p-4 text-ink-3">{k}</td><td className="num p-4">{x}</td><td className="num p-4">{y}</td></tr>)}
@@ -252,7 +251,7 @@ function Reviews({ items }: { items: LatestReview[] }) {
   if (items.length < 2) return null
   const half = Math.ceil(items.length / 2)
   const col = (list: LatestReview[], rev: boolean) => (
-    <div className="vwrap h-[460px] overflow-hidden" style={{ maskImage: 'linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent)' }}>
+    <div className="vwrap h-60 sm:h-[360px] lg:h-[460px] overflow-hidden" style={{ maskImage: 'linear-gradient(180deg, transparent, #000 15%, #000 85%, transparent)' }}>
       <div className={`vmarquee ${rev ? 'rev' : ''}`}>
         {[...list, ...list].map((r, i) => (
           <figure key={i} className="glass !rounded-[22px] p-5" aria-hidden={i >= list.length}>
@@ -286,7 +285,7 @@ function Newsletter() {
   return (
     <section className="container-x section-gap">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[36px] p-8 text-white sm:p-16" style={{ background: 'var(--grad-brand)' }}>
+        <div className="relative overflow-hidden rounded-3xl p-5 text-white sm:p-9 lg:p-14" style={{ background: 'var(--grad-brand)' }}>
           <h2 className="h-section max-w-2xl !text-white">Nhận ưu đãi trước mọi người.</h2>
           <p className="mt-4 max-w-lg text-white/85">Đăng ký email để biết sớm hàng mới về và chương trình săn deal.</p>
           <form onSubmit={submit} noValidate className="mt-8 flex max-w-xl flex-col gap-3 sm:flex-row">
@@ -321,8 +320,8 @@ export default function Home() {
       {b && <Compare a={a} b={b} />}
       <section className="container-x section-gap">
         <Reveal><h2 className="h-section">Mới &amp; được <span className="text-outline">yêu thích</span></h2></Reveal>
-        <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {(more.length ? more : products.slice(0, 4)).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-[58%] snap-start min-[390px]:min-w-[48%] sm:min-w-0"><ProductCard p={p} /></Reveal>)}
+        <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-8 lg:grid-cols-4">
+          {(more.length ? more : products.slice(0, 4)).map((p, i) => <Reveal key={p.id} delay={i * 80} className="min-w-0"><ProductCard p={p} /></Reveal>)}
         </div>
       </section>
       <Reviews items={latestReviews} />

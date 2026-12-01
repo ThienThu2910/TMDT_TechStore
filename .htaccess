@@ -1,0 +1,20 @@
+Options -Indexes
+
+<FilesMatch "(^\.|\.env$|\.sql$|\.md$|\.zip$)">
+  Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteBase /
+
+# Keep the PHP front controller from being rewritten to itself.
+RewriteRule ^api/index\.php$ - [L]
+
+# Send API requests to the PHP implementation; it reads the original request URI.
+RewriteRule ^api(?:/.*)?$ api/index.php [QSA,L]
+
+# Serve built assets directly and route React BrowserRouter pages to the SPA.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]

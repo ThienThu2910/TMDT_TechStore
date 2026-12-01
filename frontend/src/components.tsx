@@ -319,18 +319,18 @@ export function Header() {
     <>
       <div className="scroll-progress" aria-hidden />
       <TopBar />
-      <header className="site-header sticky top-0 z-40 px-3 pt-4 sm:px-6 pointer-events-none">
-        <div className={`pointer-events-auto mx-auto flex min-w-0 max-w-[1280px] items-center gap-2 rounded-full border border-line px-2 transition-all duration-300 sm:gap-3 sm:px-6 ${scrolled ? 'h-14 bg-surface/80 backdrop-blur-2xl shadow-lg' : 'h-16 bg-surface/60 backdrop-blur-xl'}`}>
-          <button className="-ml-1 grid h-9 w-9 shrink-0 place-items-center rounded-full hover:bg-subtle lg:hidden" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu size={20} /></button>
+      <header className="site-header pointer-events-none sticky top-0 z-40 px-2 pt-1.5 sm:px-4 sm:pt-2 lg:px-6">
+        <div className={`pointer-events-auto mx-auto flex min-w-0 max-w-[1280px] h-12 items-center gap-1 rounded-full border border-line px-1.5 backdrop-blur-xl transition-colors sm:h-14 sm:gap-2 sm:px-4 lg:px-5 ${scrolled ? 'bg-surface/95 shadow-lg' : 'bg-surface/90'}`}>
+          <button className="-ml-1 grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-subtle xl:hidden" onClick={() => setOpen(true)} aria-label="Mở menu"><Menu size={20} /></button>
           <Logo />
-          <nav className="hidden shrink-0 items-center gap-0.5 lg:flex" aria-label="Điều hướng chính">
+          <nav className="hidden shrink-0 items-center gap-0.5 xl:flex" aria-label="Điều hướng chính">
             <Link to="/" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Trang chủ</Link>
             <Link to="/products" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isProductsPage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Sản phẩm</Link>
             <Link to="/dat-hang" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/dat-hang' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Đặt hàng</Link>
             <Link to="/ban-do" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/ban-do' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Bản đồ</Link>
             <Link to="/products?sale=1" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isSalePage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Ưu đãi</Link>
           </nav>
-          <nav ref={categoryNavRef} className="relative ml-1 hidden shrink-0 lg:block" aria-label="Danh mục sản phẩm"
+          <nav ref={categoryNavRef} className="relative hidden shrink-0 xl:block" aria-label="Danh mục sản phẩm"
             onPointerEnter={(event) => { if (event.pointerType === 'mouse') { openedByHover.current = true; setCategoriesOpen(true) } }}
             onMouseLeave={() => { openedByHover.current = false; setCategoriesOpen(false) }}
             onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) { openedByHover.current = false; setCategoriesOpen(false) } }}>
@@ -354,19 +354,19 @@ export function Header() {
               </div>
             )}
           </nav>
-          <form role="search" onSubmit={(e) => { e.preventDefault(); nav(`/products?q=${encodeURIComponent(q)}`) }} className="relative ml-auto hidden w-48 min-w-0 shrink transition-all duration-300 focus-within:w-72 lg:block xl:focus-within:w-80">
+          <form role="search" onSubmit={(e) => { e.preventDefault(); nav(`/products?q=${encodeURIComponent(q)}`) }} className="relative ml-auto hidden w-48 min-w-0 shrink transition-all duration-300 md:block lg:focus-within:w-72">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-3" />
             <input value={q} onChange={(e) => setQ(e.target.value)} className="input h-10 rounded-full pl-9 pr-16 text-sm" placeholder="Tìm kiếm..." aria-label="Tìm kiếm" />
             <button type="button" onClick={() => setPal(true)} aria-label="Mở tìm nhanh" className="num absolute right-2 top-1/2 -translate-y-1/2 rounded-md border border-line px-1.5 py-0.5 text-[11px] text-ink-3 hover:text-ink">{isMac ? '⌘K' : 'Ctrl K'}</button>
           </form>
-          <div className="ml-auto flex shrink-0 items-center gap-0 lg:ml-0 sm:gap-0.5">
-            <button onClick={() => setPal(true)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-subtle lg:hidden" aria-label="Tìm kiếm"><Search size={19} /></button>
-            <button onClick={themeClick} className="grid h-9 w-9 place-items-center rounded-full hover:bg-subtle" aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
+          <div className="ml-auto flex shrink-0 items-center gap-0 md:ml-0 sm:gap-0.5">
+            <button onClick={() => setPal(true)} className="grid h-11 w-11 place-items-center rounded-full hover:bg-subtle md:hidden" aria-label="Tìm kiếm"><Search size={19} /></button>
+            <button onClick={themeClick} className="grid h-11 w-11 place-items-center rounded-full hover:bg-subtle" aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}>{theme === 'dark' ? <Sun size={19} /> : <Moon size={19} />}</button>
             <Link to="/account" className="hidden h-9 items-center gap-2 rounded-full px-2.5 hover:bg-subtle sm:flex" aria-label="Tài khoản và đơn hàng"><UserRound size={19} /><span className="hidden whitespace-nowrap text-sm font-medium 2xl:inline">{user ? user.name.split(' ').slice(-1)[0] : 'Tài khoản'}</span></Link>
             <Link to="/products?wish=1" className="relative hidden h-9 w-9 place-items-center rounded-full hover:bg-subtle sm:grid" aria-label={`Yêu thích, ${wishlist.length} sản phẩm`}>
               <Heart size={19} />{wishlist.length > 0 && <span className="num absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-accent-2 px-1 text-[10px] font-bold text-white">{wishlist.length}</span>}
             </Link>
-            <button data-cart-icon onClick={() => setCartOpen(true)} aria-haspopup="dialog" className="relative grid h-9 w-9 place-items-center rounded-full hover:bg-subtle 2xl:flex 2xl:w-auto 2xl:gap-2 2xl:px-2.5" aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}>
+            <button data-cart-icon onClick={() => setCartOpen(true)} aria-haspopup="dialog" className="relative grid h-11 w-11 place-items-center rounded-full hover:bg-subtle 2xl:flex 2xl:w-auto 2xl:gap-2 2xl:px-2.5" aria-label={`Giỏ hàng, ${cartCount} sản phẩm`}>
               <span className="relative grid h-9 w-9 shrink-0 place-items-center"><ShoppingBag size={19} />{cartCount > 0 && <span key={bumpKey} className={`num absolute right-0 top-0 grid h-4 min-w-4 place-items-center rounded-full bg-hot px-1 text-[10px] font-bold text-white ${bumpKey ? 'bump' : ''}`}>{cartCount}</span>}</span>
               <span className="hidden whitespace-nowrap text-sm font-medium 2xl:inline">Giỏ hàng</span>
             </button>
@@ -405,9 +405,9 @@ export function Header() {
 export function Footer() {
   const { categories } = useStore()
   return (
-    <footer className="relative mt-[clamp(80px,12vw,160px)] overflow-hidden border-t border-line bg-surface/70">
-      <div className="container-x grid gap-10 pt-16 sm:grid-cols-2 lg:grid-cols-3">
-        <div>
+    <footer className="relative mt-[clamp(2.5rem,6vw,5.5rem)] overflow-hidden border-t border-line bg-surface/70">
+      <div className="container-x grid grid-cols-2 gap-x-4 gap-y-6 pt-8 md:grid-cols-[1.25fr_1fr_1fr] md:gap-9 md:pt-12">
+        <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">AltF4Tech — Technology for Life. Thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu.</p>
         </div>
@@ -461,7 +461,7 @@ export function PriceBlock({ p, large = false }: { p: Product; large?: boolean }
   const d = discountPct(p)
   return (
     <div className="flex flex-wrap items-baseline gap-x-2">
-      <span className={`num font-bold ${large ? 'text-4xl text-ink' : 'text-lg text-ink'}`}>{vnd(p.price)}</span>
+      <span className={`num font-bold ${large ? 'text-3xl sm:text-4xl' : 'text-base sm:text-lg'}`}>{vnd(p.price)}</span>
       {p.originalPrice && <span className={`num text-ink-3 line-through ${large ? 'text-base' : 'text-xs'}`}>{vnd(p.originalPrice)}</span>}
       {large && d > 0 && <span className="num rounded-full bg-hot px-2.5 py-0.5 text-sm font-semibold text-white">-{d}%</span>}
     </div>
@@ -509,8 +509,8 @@ export function ProductCard({ p }: { p: Product }) {
   const add = () => { if (addToCart(p.id)) flyToCart(stage.current) }
 
   return (
-    <article className="pcard flex h-full flex-col rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-brand-600/50 hover:shadow-card-hover sm:rounded-[28px]">
-      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-2 aspect-[5/4] overflow-hidden rounded-xl sm:aspect-square sm:rounded-[22px]" style={{ background: 'radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--bg-2))' }}>
+    <article className="pcard flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-brand-600/50 hover:shadow-card-hover sm:rounded-[28px]">
+      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-1.5 aspect-[5/4] sm:m-2 overflow-hidden rounded-xl sm:aspect-square sm:rounded-[22px]" style={{ background: 'radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--bg-2))' }}>
         <Link ref={imgLink} to={to} onClick={open} aria-label={p.name} className="absolute inset-0 block">
           <div className="float-img absolute inset-0" style={{ animationDelay: `${(p.id % 4) * -1.2}s` }}>
             {visibleImages.map((src, i) => (
@@ -533,8 +533,8 @@ export function ProductCard({ p }: { p: Product }) {
           <button className="btn btn-primary btn-sm w-full" disabled={p.stock === 0} onClick={add}><ShoppingBag size={15} />{p.stock === 0 ? 'Hết hàng' : 'Thêm vào giỏ'}</button>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-2 px-3 pb-4 pt-2 sm:px-5 sm:pb-5 sm:pt-3">
-        <div className="flex items-center justify-between gap-2">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 px-2.5 pb-3 pt-2 sm:gap-2 sm:px-4 sm:pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-x-2">
           <div className="eyebrow truncate !text-[11px] !tracking-[.08em]">{p.brand} · {catName(p.category)}</div>
           {n > 1 && <div className="-mr-1 flex shrink-0" role="group" aria-label="Chọn ảnh">{p.images.slice(0, 4).map((_, i) => <button key={i} onClick={() => { setEngaged(true); setV(i) }} aria-label={`Ảnh ${i + 1}`} aria-pressed={v === i} className="grid h-6 place-items-center px-[3px]"><span className="pager-dot block" /></button>)}</div>}
         </div>

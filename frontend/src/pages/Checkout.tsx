@@ -9,11 +9,11 @@ import ProductImage from '../ProductImage'
 
 export function Steps({ step }: { step: number }) {
   return (
-    <ol className="my-6 flex items-center gap-3 text-sm font-medium" aria-label="Các bước đặt hàng">
+    <ol className="my-5 grid grid-cols-3 gap-1.5 text-sm font-medium sm:flex sm:gap-3" aria-label="Các bước đặt hàng">
       {['Giỏ hàng', 'Giao hàng', 'Hoàn tất'].map((s, i) => (
-        <li key={s} className="flex items-center gap-3" aria-current={i === step ? 'step' : undefined}>
+        <li key={s} className="flex flex-col items-center gap-1 sm:flex-row sm:gap-3" aria-current={i === step ? 'step' : undefined}>
           <span className={`grid h-7 w-7 place-items-center rounded-full text-xs font-bold ${i < step ? 'bg-ok text-white' : i === step ? 'bg-brand-600 text-white' : 'bg-subtle text-ink-3'}`}>{i < step ? <Check size={14} /> : i + 1}</span>
-          <span className={i <= step ? 'text-ink' : 'text-ink-3'}>{s}</span>{i < 2 && <span className="h-px w-6 bg-line sm:w-12" />}
+          <span className={i <= step ? 'text-ink' : 'text-ink-3'}>{s}</span>{i < 2 && <span className="hidden h-px w-12 bg-line sm:block" />}
         </li>
       ))}
     </ol>
@@ -110,7 +110,7 @@ export default function Checkout() {
       <Breadcrumb items={[{ label: 'Giỏ hàng', to: '/cart' }, { label: 'Thanh toán' }]} />
       <h1 className="text-[clamp(1.875rem,4vw,2.5rem)] font-bold">Thanh toán</h1>
       <Steps step={1} />
-      <form ref={formRef} onSubmit={submit} noValidate className="grid gap-8 lg:grid-cols-[1fr_400px]">
+      <form ref={formRef} onSubmit={submit} noValidate className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,35%)] lg:gap-8">
         <div className="card space-y-5 p-6">
           <h2 className="text-lg font-bold">Thông tin người nhận</h2>
           {apiErr && <div className="flex items-start gap-2 rounded-xl bg-danger/15 p-3 text-sm text-danger" role="alert"><CircleAlert size={16} className="mt-0.5" />{apiErr}</div>}

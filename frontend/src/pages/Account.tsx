@@ -46,7 +46,7 @@ export default function Account() {
           </div>
         </div>
         {edit && (
-          <form onSubmit={saveProfile} noValidate className="card mt-6 grid gap-4 p-5 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+          <form onSubmit={saveProfile} noValidate className="card mt-6 grid gap-4 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
             <Field label="Họ tên"><input className="input" value={pf.name} onChange={(e) => setPf({ ...pf, name: e.target.value })} autoComplete="name" /></Field>
             <Field label="Số điện thoại"><input className="input" value={pf.phone} onChange={(e) => setPf({ ...pf, phone: e.target.value })} inputMode="tel" autoComplete="tel" placeholder="0912345678" /></Field>
             <button className="btn btn-primary">Lưu</button>
@@ -97,7 +97,7 @@ export default function Account() {
           <div className="relative"><h2 className="display text-4xl !leading-[1.02]">Technology<br />for <span className="text-grad">Life.</span></h2><p className="mt-4 text-panel-ink/70">Đăng nhập để theo dõi đơn hàng, lưu sản phẩm yêu thích và nhận ưu đãi dành riêng cho bạn.</p></div>
           <p className="relative text-xs text-panel-ink/55">Demo — quản trị: admin@techstore.vn / Admin123!<br />Khách hàng: khach@techstore.vn / Khach123!</p>
         </div>
-        <div className="p-6 sm:p-10">
+        <div className="min-w-0 p-4 sm:p-7 lg:p-10">
           {sp.get('next') && <p className="mb-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-600">Vui lòng đăng nhập để tiếp tục.</p>}
           <div className="mb-6 grid grid-cols-2 rounded-full bg-subtle p-1" role="tablist">
             {([['login', 'Đăng nhập'], ['register', 'Tạo tài khoản']] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={mode === k} onClick={() => { setMode(k); setErr(''); setErrs({}) }} className={`h-10 rounded-full text-sm font-semibold transition-colors ${mode === k ? 'bg-surface shadow-sm' : 'text-ink-2'}`}>{l}</button>)}

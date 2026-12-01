@@ -2,6 +2,9 @@
 import type { Category, LatestReview, Order, OrderStatus, PaymentMethod, Product, Review } from './data'
 
 const BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '/api').replace(/\/$/, '')
+const NETWORK_ERROR = import.meta.env.DEV
+  ? 'Không kết nối được máy chủ API. Hãy chắc chắn backend đang chạy (npm run dev).'
+  : 'Không kết nối được máy chủ. Hãy thử lại sau hoặc liên hệ quản trị viên.'
 const TOKEN_KEY = 'ts-token'
 const PRODUCT_IMAGE_MIME: Record<string, string> = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
 
@@ -31,7 +34,7 @@ async function request<T>(path: string, opts: { method?: string; body?: unknown;
       body: opts.body !== undefined ? (opts.rawBody ? opts.body as BodyInit : JSON.stringify(opts.body)) : undefined,
     })
   } catch {
-    throw new ApiError('Không kết nối được máy chủ API. Hãy chắc chắn backend đang chạy (npm run dev).', 0, 'NETWORK')
+    throw new ApiError(NETWORK_ERROR, 0, 'NETWORK')
   }
   let json: { success?: boolean; data?: unknown; message?: string; code?: string } | null = null
   try { json = await res.json() } catch { /* phản hồi không phải JSON */ }
@@ -39,7 +42,7 @@ async function request<T>(path: string, opts: { method?: string; body?: unknown;
   if (!res.ok || json?.success === false) {
     if (res.status === 401 && token && !path.startsWith('/auth/login')) onAuthLost?.()
     // Vite proxy trả 500/502/504 không có nội dung khi backend chưa chạy
-    if (!json && res.status >= 500) throw new ApiError('Không kết nối được máy chủ API. Hãy chắc chắn backend đang chạy (npm run dev).', res.status, 'NETWORK')
+    if (!json && res.status >= 500) throw new ApiError(NETWORK_ERROR, res.status, 'NETWORK')
     throw new ApiError(json?.message ?? `Lỗi máy chủ (${res.status}).`, res.status, json?.code)
   }
   return json?.data as T

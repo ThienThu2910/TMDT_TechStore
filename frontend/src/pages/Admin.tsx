@@ -51,14 +51,14 @@ export default function Admin() {
   if (!user || user.role !== 'admin') return <Navigate to="/account?next=/admin" replace />
 
   return (
-    <div className="min-h-screen bg-page lg:grid lg:grid-cols-[256px_minmax(0,1fr)]">
+    <div className="min-h-screen bg-page lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)]">
       <aside className="border-b border-line bg-panel px-4 py-4 text-panel-ink/80 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
         <div className="flex items-center justify-between lg:block">
           <div><Logo dark /><p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[.18em] text-panel-ink/45">Trung tâm quản trị</p></div>
           <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] font-bold tracking-wider text-panel-ink/60 lg:hidden">ADMIN</span>
         </div>
         <p className="mt-8 hidden px-3 text-[10px] font-bold uppercase tracking-[.16em] text-panel-ink/40 lg:block">Quản lý cửa hàng</p>
-        <nav className="no-scrollbar mt-4 flex gap-1 overflow-x-auto lg:flex-col" aria-label="Quản trị">
+        <nav className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-3 lg:flex lg:flex-col lg:overflow-y-auto" aria-label="Quản trị">
           {side.map(([I, l, k]) => (
             <button key={k} onClick={() => setTab(k)} aria-current={k === tab ? 'page' : undefined}
               className={`flex shrink-0 items-center gap-3 rounded-xl border-l-2 px-3 py-2.5 text-left text-sm font-medium transition-colors ${k === tab ? 'border-brand-400 bg-white/10 text-white shadow-sm' : 'border-transparent text-panel-ink/65 hover:bg-white/5 hover:text-white'}`}><I size={17} />{l}</button>
@@ -128,9 +128,10 @@ function DashboardTab({ userName, onOpenOrders, onOpenProducts }: { userName: st
           ...series.labels.map((label, index) => [`Doanh thu (${range === 'week' ? '7 ngày' : '4 tuần'})`, label, series.values[index], 'triệu ₫ (làm tròn 0,1)'] as (string | number)[]),
         ])}><Download size={15} />Xuất báo cáo</button><button className="btn btn-secondary btn-sm" onClick={onOpenOrders}><ClipboardList size={15} />Đơn hàng</button><button className="btn btn-primary btn-sm" onClick={onOpenProducts}><Plus size={16} />Quản lý sản phẩm</button></div>
       </section>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3">
         {kpis.map(({ icon: I, label, value, note, tone, tint }) => <div key={label} className="card group relative overflow-hidden p-4 transition duration-200 hover:-translate-y-0.5 hover:shadow-card-hover sm:p-5">
-          <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-medium text-ink-2">{label}</p><p className="num mt-2 text-2xl font-bold tracking-tight sm:text-[1.75rem]">{value}</p></div><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${tint} ${tone}`}><I size={19} /></span></div>
+          <div className="flex items-center justify-between gap-2"><p className="text-sm font-medium text-ink-2">{label}</p><span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl ${tint} ${tone}`}><I size={17} /></span></div>
+          <p className="num mt-2 break-words text-2xl font-bold tracking-tight">{value}</p>
           <p className="mt-3 border-t border-line pt-3 text-[11px] text-ink-3">{note}</p>
           <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100 ${tint}`} />
         </div>)}

@@ -1,0 +1,9 @@
+<?php
+// Copy this file to config.php and enter the credentials from the InfinityFree panel.
+// Never commit or upload config.php to a public repository.
+define('DB_HOST', 'sqlXXX.infinityfree.com');
+define('DB_PORT', '3306');
+define('DB_NAME', 'if0_XXXXXXXX_techstore');
+define('DB_USER', 'if0_XXXXXXXX');
+define('DB_PASSWORD', 'REPLACE_WITH_DATABASE_PASSWORD');
+define('JWT_SECRET', 'REPLACE_WITH_A_RANDOM_SECRET_AT_LEAST_32_CHARACTERS_LONG');

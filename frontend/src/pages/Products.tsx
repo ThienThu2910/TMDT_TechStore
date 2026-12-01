@@ -89,14 +89,14 @@ export default function Products() {
           <h1 className="text-[clamp(1.875rem,4vw,2.5rem)] font-bold leading-tight">{cat ? catName(cat) : 'Sản phẩm công nghệ'}</h1>
           <p className="text-ink-2" aria-live="polite"><span className="num">{list.length}</span> kết quả</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:w-auto">
           <button className="btn btn-secondary lg:hidden" onClick={() => setSheet(true)}><SlidersHorizontal size={16} />Bộ lọc{chips.length > 0 && <span className="num grid h-5 min-w-5 place-items-center rounded-full bg-brand-600 px-1 text-[11px] text-white">{chips.length}</span>}</button>
-          <select className="input w-auto" value={sort} onChange={(e) => set('sort', e.target.value)} aria-label="Sắp xếp">{sorts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
+          <select className="input min-w-0 flex-1 sm:w-auto sm:flex-none" value={sort} onChange={(e) => set('sort', e.target.value)} aria-label="Sắp xếp">{sorts.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
         </div>
       </div>
-      <div className="mt-6 grid gap-8 lg:grid-cols-[260px_1fr]">
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(12rem,15rem)_minmax(0,1fr)] lg:gap-7">
         <aside className="hidden self-start lg:sticky lg:top-28 lg:block">{filters}</aside>
-        <div>
+        <div className="min-w-0">
           {chips.length > 0 && (
             <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto">
               {chips.map(([k, l]) => <button key={k} onClick={() => set(k, '')} aria-label={`Bỏ lọc ${l}`} className="flex shrink-0 items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-semibold text-brand-600">{l}<X size={12} /></button>)}
@@ -106,12 +106,12 @@ export default function Products() {
             <EmptyState icon={<SearchX size={30} />} title="Chưa tìm thấy sản phẩm phù hợp." action={<button className="btn btn-primary" onClick={() => setSp({}, { replace: true })}>Xóa bộ lọc</button>} />
           ) : (
             // `key` đổi theo bộ lọc => danh sách kết quả mới hiện lần lượt (stagger) thay vì nhảy cục
-            <div key={sp.toString()} className="stagger grid grid-cols-2 gap-2.5 sm:gap-6 xl:grid-cols-3">
+            <div key={sp.toString()} className="stagger grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4">
               {shown.map((p, n) => <div key={p.id} style={{ '--i': n } as CSSProperties}><ProductCard p={p} /></div>)}
             </div>
           )}
           {pages > 1 && (
-            <nav className="mt-10 flex items-center justify-center gap-2" aria-label="Phân trang">
+            <nav className="mt-7 flex flex-wrap items-center justify-center gap-2" aria-label="Phân trang">
               <button className="grid h-10 w-10 place-items-center rounded-full border border-line hover:bg-subtle disabled:opacity-40" disabled={page <= 1} onClick={() => set('page', String(page - 1))} aria-label="Trang trước"><ChevronLeft size={16} /></button>
               {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
                 <button key={n} onClick={() => set('page', String(n))} aria-current={n === page ? 'page' : undefined} className={`num h-10 w-10 rounded-full border text-sm font-semibold ${n === page ? 'border-transparent text-white' : 'border-line hover:bg-subtle'}`} style={n === page ? { background: 'var(--grad-brand)' } : undefined}>{n}</button>

@@ -72,10 +72,10 @@ export default function OrderDetail() {
             </ol>
           </div>
         ) : <p className="mt-6 rounded-xl bg-danger/15 p-4 text-danger">Đơn hàng này đã bị hủy.</p>}
-        <div className="mt-6 grid gap-6 md:grid-cols-[1fr_320px]">
+        <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
           <div className="card divide-y divide-line">
             {o.items.map((i) => (
-              <div key={i.id} className="flex items-center gap-4 p-4"><ProductImage src={i.image} alt="" className="h-16 w-16 rounded-lg object-cover" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
+              <div key={i.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-3 p-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:p-4"><ProductImage src={i.image} alt="" className="row-span-2 aspect-square w-full rounded-lg object-cover sm:row-span-1" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
             ))}
             {o.discount > 0 && <div className="flex justify-between p-4 text-sm"><span className="text-ink-2">Đã giảm bằng mã giảm giá</span><span className="num font-semibold text-ok">-{vnd(o.discount)}</span></div>}
             <div className="flex justify-between p-4 text-base font-bold"><span>Tổng tiền</span><span className="num text-brand-600">{vnd(o.total)}</span></div>
