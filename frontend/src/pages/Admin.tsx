@@ -75,7 +75,7 @@ export default function Admin() {
       <main className="min-w-0">
         <header className="sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-line bg-surface/85 px-4 py-3 backdrop-blur-xl sm:px-6 lg:px-8">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">TECHSTORE / QUẢN TRỊ</p>
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-brand-600">AltF4Tech / QUẢN TRỊ</p>
             <h1 className="mt-0.5 truncate text-lg font-bold sm:text-xl">{titles[tab]}</h1>
             <p className="hidden text-xs text-ink-3 sm:block">{descriptions[tab]}</p>
           </div>

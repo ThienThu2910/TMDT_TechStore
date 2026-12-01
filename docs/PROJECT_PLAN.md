@@ -1,4 +1,4 @@
-# TECHSTORE — kế hoạch và mốc triển khai
+# AltF4Tech — kế hoạch và mốc triển khai
 
 > Ghi chú cũ: phần kế hoạch bên dưới được viết cho cấu hình Docker trước đây. Cấu hình hiện tại của ứng dụng là React/Vite + Express + MySQL của XAMPP; cần Node.js 20+.
 

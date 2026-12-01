@@ -71,7 +71,7 @@ async function seed() {
       const [[category]] = await connection.execute('SELECT id FROM categories WHERE name=?', [categoryName]);
       const [result] = await connection.execute(
         "INSERT INTO products(name,slug,description,category_id,brand_id,price,original_price,stock,is_featured,status) VALUES(?,?,?,?,?,?,?,?,1,'active') ON DUPLICATE KEY UPDATE id=LAST_INSERT_ID(id)",
-        [name, slug, 'Thiết bị công nghệ chính hãng, bảo hành đầy đủ tại TECHSTORE.', category.id, brand.id, price, originalPrice, stock],
+        [name, slug, 'Thiết bị công nghệ chính hãng, bảo hành đầy đủ tại AltF4Tech.', category.id, brand.id, price, originalPrice, stock],
       );
       const productId = result.insertId;
       const imageUrl = 'https://images.unsplash.com/' + image + '?auto=format&fit=crop&w=900&q=85';
@@ -134,7 +134,7 @@ async function seed() {
     }
 
     await connection.commit();
-    console.log('TECHSTORE demo data is ready (existing customer data was preserved).');
+    console.log('AltF4Tech demo data is ready (existing customer data was preserved).');
   } catch (error) {
     await connection.rollback();
     throw error;
@@ -145,7 +145,7 @@ async function seed() {
 }
 
 seed().catch(error => {
-  console.error('Could not seed TECHSTORE demo data:', error.message);
+  console.error('Could not seed AltF4Tech demo data:', error.message);
   process.exitCode = 1;
   pool.end();
 });

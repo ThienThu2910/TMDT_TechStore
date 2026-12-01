@@ -2,7 +2,7 @@
   "name": "techstore",
   "version": "2.0.0",
   "private": true,
-  "description": "TECHSTORE - web bán hàng thiết bị công nghệ (React + Express + MySQL/XAMPP)",
+  "description": "AltF4Tech - web bán hàng thiết bị công nghệ (React + Express + MySQL/XAMPP)",
   "workspaces": ["backend", "frontend"],
   "scripts": {
     "dev": "concurrently -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",

@@ -87,7 +87,7 @@ export function printOrderInvoice(order: Order) {
 </style></head><body>
 <div class="toolbar"><button onclick="window.print()">In / Lưu thành PDF</button></div>
 <main>
-  <header><div><h1>TECHSTORE</h1><h2>PHIẾU HÓA ĐƠN BÁN HÀNG</h2><p class="muted">Thông tin đơn hàng</p></div><div class="meta"><b>Mã đơn: ${escapeHtml(order.code)}</b><p>Ngày đặt: ${escapeHtml(localDate(order.createdAt))}</p><p>Trạng thái: ${escapeHtml(statusLabel[order.status])}</p></div></header>
+  <header><div><h1>AltF4Tech</h1><h2>PHIẾU HÓA ĐƠN BÁN HÀNG</h2><p class="muted">Thông tin đơn hàng</p></div><div class="meta"><b>Mã đơn: ${escapeHtml(order.code)}</b><p>Ngày đặt: ${escapeHtml(localDate(order.createdAt))}</p><p>Trạng thái: ${escapeHtml(statusLabel[order.status])}</p></div></header>
   <section class="block"><h3>Thông tin khách hàng</h3><div class="customer">
     <p><span class="muted">Người nhận:</span> <b>${escapeHtml(order.customer)}</b></p>
     <p><span class="muted">Điện thoại:</span> <b>${escapeHtml(order.phone || '—')}</b></p>
@@ -98,7 +98,7 @@ export function printOrderInvoice(order: Order) {
   <section class="block"><h3>Chi tiết sản phẩm</h3><table><thead><tr><th class="center">STT</th><th>Sản phẩm</th><th class="number">Đơn giá</th><th class="center">SL</th><th class="number">Thành tiền</th></tr></thead><tbody>${itemRows}</tbody></table>
     <div class="totals"><div class="total-row"><span>Tạm tính</span><span>${money(order.subtotal)}</span></div>${discount}<div class="total-row grand"><span>Tổng thanh toán</span><span>${money(order.total)}</span></div></div>
   </section>
-  ${note}<footer>Cảm ơn quý khách đã mua sắm tại TECHSTORE.</footer>
+  ${note}<footer>Cảm ơn quý khách đã mua sắm tại AltF4Tech.</footer>
 </main><script>window.addEventListener('load', () => setTimeout(() => window.print(), 250));</script>
 </body></html>`)
   printWindow.document.close()

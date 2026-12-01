@@ -1,4 +1,4 @@
-# TECHSTORE — ghi chú kiến trúc
+# AltF4Tech — ghi chú kiến trúc
 
 Cập nhật: 2026-11-27.
 

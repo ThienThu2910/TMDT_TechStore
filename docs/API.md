@@ -1,4 +1,4 @@
-# TECHSTORE API
+# AltF4Tech API
 
 Base URL: `http://localhost:5000/api` (khi `npm run dev`, giao diện gọi qua proxy `/api`).
 Phản hồi thành công: `{ "success": true, "data": … }` · lỗi: `{ "success": false, "message": "…" }`.

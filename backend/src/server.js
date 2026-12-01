@@ -42,7 +42,7 @@ app.get('/api/health', async (req, res) => {
   try {
     await pool.query('SELECT 1')
     const [[row]] = await pool.query('SELECT COUNT(*) AS products FROM products')
-    res.json({ success: true, message: 'TECHSTORE API đang hoạt động', db: 'connected', products: row.products })
+    res.json({ success: true, message: 'AltF4Tech API đang hoạt động', db: 'connected', products: row.products })
   } catch (e) {
     res.status(503).json({ success: false, db: 'unavailable', code: e.code, message: 'API chạy nhưng chưa kết nối được MySQL / chưa có dữ liệu.' })
   }
@@ -62,7 +62,7 @@ if (hasBuild) {
 app.use(errors)
 
 app.listen(env.port, '0.0.0.0', async () => {
-  console.log(`\n  TECHSTORE API  ->  http://localhost:${env.port}/api/health`)
+  console.log(`\n  AltF4Tech API  ->  http://localhost:${env.port}/api/health`)
   if (hasBuild) console.log(`  Giao diện      ->  http://localhost:${env.port}`)
   else console.log('  Giao diện      ->  http://localhost:5173  (chạy bằng: npm run dev)')
   if (env.usingDefaultSecret) console.warn('  [!] Đang dùng JWT_SECRET mặc định. Hãy đặt giá trị riêng trong backend/.env trước khi triển khai thật.')

@@ -266,7 +266,7 @@ function Reviews({ items }: { items: LatestReview[] }) {
   )
   return (
     <section className="container-x section-gap grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
-      <Reveal><h2 className="h-section">Khách hàng<br /><span className="text-grad">nói gì</span></h2><p className="mt-4 text-ink-2">Đánh giá thật từ những khách đã nhận hàng tại TECHSTORE.</p></Reveal>
+      <Reveal><h2 className="h-section">Khách hàng<br /><span className="text-grad">nói gì</span></h2><p className="mt-4 text-ink-2">Đánh giá thật từ những khách đã nhận hàng tại AltF4Tech.</p></Reveal>
       <div className="grid gap-4 sm:grid-cols-2">{col(items.slice(0, half), false)}{col(items.slice(half), true)}</div>
     </section>
   )

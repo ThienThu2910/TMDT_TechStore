@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng TECHSTORE
+# Hướng dẫn sử dụng AltF4Tech
 
 ## Người mua
 

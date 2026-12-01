@@ -8,7 +8,7 @@ export function BootScreen({ error, onRetry }: { error: string | null; onRetry: 
   return (
     <div className="grid min-h-screen place-items-center px-6">
       <div className="w-full max-w-md text-center">
-        <div className="font-display text-3xl font-bold tracking-tight"><span className="text-ink">TECH</span><span className="text-grad">STORE</span></div>
+        <div className="font-display text-3xl font-bold tracking-tight"><span className="text-ink">AltF4</span><span className="text-grad">Tech</span></div>
         {!error ? (
           <div className="mt-8" role="status" aria-live="polite">
             <div className="mx-auto h-1 w-48 overflow-hidden rounded-full bg-subtle"><div className="skeleton h-full w-full !rounded-full" /></div>

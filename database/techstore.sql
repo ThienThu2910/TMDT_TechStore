@@ -1,5 +1,5 @@
 -- ============================================================================
---  TECHSTORE - cơ sở dữ liệu MySQL / MariaDB (XAMPP)
+--  AltF4Tech - cơ sở dữ liệu MySQL / MariaDB (XAMPP)
 --  Cách dùng: phpMyAdmin -> tab "Nhập" (Import) -> chọn file này -> Thực hiện.
 --  Hoặc chạy:  npm run db:setup   (file này an toàn khi chạy lại: không ghi đè dữ liệu đã có)
 -- ============================================================================

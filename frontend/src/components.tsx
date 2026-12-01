@@ -19,8 +19,8 @@ export function Icon({ name, size = 24 }: { name: string; size?: number }) {
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <Link to="/" className="font-display text-xl font-bold tracking-tight" aria-label="TECHSTORE">
-      <span className={dark ? 'text-panel-ink' : 'text-ink'}>TECH</span><span className="text-grad">STORE</span>
+    <Link to="/" className="font-display text-xl font-bold tracking-tight" aria-label="AltF4Tech">
+      <span className={dark ? 'text-panel-ink' : 'text-ink'}>AltF4</span><span className="text-grad">Tech</span>
     </Link>
   )
 }
@@ -409,17 +409,17 @@ export function Footer() {
       <div className="container-x grid gap-10 pt-16 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <Logo />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">TECHSTORE — Technology for Life. Thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu.</p>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-2">AltF4Tech — Technology for Life. Thiết bị công nghệ chính hãng, ưu đãi phù hợp cho mọi nhu cầu.</p>
         </div>
         <div><h4 className="eyebrow mb-4">Sản phẩm</h4><ul className="space-y-2 text-sm text-ink-2">{categories.map((c) => <li key={c.slug}><Link className="hover:text-ink" to={`/products?cat=${c.slug}`}>{c.name}</Link></li>)}</ul></div>
         <div><h4 className="eyebrow mb-4">Hỗ trợ</h4><ul className="space-y-2 text-sm text-ink-2"><li><Link className="hover:text-ink" to="/dat-hang">Đặt hàng</Link></li><li><Link className="hover:text-ink" to="/ban-do">Bản đồ</Link></li><li><Link className="hover:text-ink" to="/lien-he">Liên hệ</Link></li><li><Link className="hover:text-ink" to="/thanh-toan">Thanh toán</Link></li><li>Chính sách đổi trả</li><li>Chính sách bảo hành</li><li><Link className="hover:text-ink" to="/admin">Quản trị</Link></li></ul></div>
       </div>
       <div className="container-x mt-8 flex flex-wrap items-center justify-between gap-3 text-xs text-ink-3">
-        <span>© 2026 TECHSTORE · Đồ án môn Thương mại điện tử.</span>
+        <span>© 2026 AltF4Tech · Đồ án môn Thương mại điện tử.</span>
         <span className="hidden sm:inline">Nhấn <kbd className="kbd">/</kbd> hoặc <kbd className="kbd">Ctrl K</kbd> để tìm nhanh</span>
       </div>
       <div aria-hidden className="display pointer-events-none -mb-[0.2em] mt-4 select-none text-center text-[clamp(4rem,20vw,18rem)] leading-[.8] text-transparent"
-        style={{ WebkitTextStroke: '1.5px var(--line)', maskImage: 'linear-gradient(180deg, #000 20%, transparent 90%)', WebkitMaskImage: 'linear-gradient(180deg, #000 20%, transparent 90%)' }}>TECHSTORE</div>
+        style={{ WebkitTextStroke: '1.5px var(--line)', maskImage: 'linear-gradient(180deg, #000 20%, transparent 90%)', WebkitMaskImage: 'linear-gradient(180deg, #000 20%, transparent 90%)' }}>AltF4Tech</div>
     </footer>
   )
 }

@@ -1,4 +1,4 @@
-# TECHSTORE — Báo cáo kiểm thử QA
+# AltF4Tech — Báo cáo kiểm thử QA
 
 > Báo cáo lịch sử: kết quả bên dưới thuộc lần chạy Docker ngày 2026-11-25, không xác nhận lần chạy với MySQL XAMPP. Cấu hình XAMPP chưa được chạy kiểm tra trong lần chỉnh sửa này.
 

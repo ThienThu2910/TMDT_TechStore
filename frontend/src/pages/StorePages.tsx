@@ -25,7 +25,7 @@ export function OrderFormPage() {
             <p className="text-sm text-ink-2">Phản hồi được lưu trong Google Sheet do nhóm quản lý biểu mẫu thiết lập.</p>
             <a href={formUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm shrink-0"><ExternalLink size={15} />Mở biểu mẫu riêng</a>
           </div>
-          <iframe title="Google Form đặt hàng TECHSTORE" src={embeddedGoogleFormUrl(formUrl)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="h-[75vh] min-h-[620px] w-full border-0 bg-white" />
+          <iframe title="Google Form đặt hàng AltF4Tech" src={embeddedGoogleFormUrl(formUrl)} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" className="h-[75vh] min-h-[620px] w-full border-0 bg-white" />
         </section>
       ) : (
         <section className="card max-w-3xl p-5 sm:p-8" aria-labelledby="order-form-missing-heading">
@@ -83,7 +83,7 @@ export function ContactPage() {
   return (
     <div className="container-x pb-12">
       <Breadcrumb items={[{ label: 'Liên hệ' }]} />
-      <PageHeading eyebrow="LIÊN HỆ" title="TECHSTORE luôn sẵn sàng hỗ trợ" description="Liên hệ với cửa hàng để được tư vấn sản phẩm, tình trạng đơn hàng và chính sách hậu mãi." />
+      <PageHeading eyebrow="LIÊN HỆ" title="AltF4Tech luôn sẵn sàng hỗ trợ" description="Liên hệ với cửa hàng để được tư vấn sản phẩm, tình trạng đơn hàng và chính sách hậu mãi." />
       <div className="max-w-3xl">
         <section className="card p-5 sm:p-7" aria-labelledby="contact-info-heading">
           <h2 id="contact-info-heading" className="text-lg font-bold">Thông tin cửa hàng</h2>
@@ -115,7 +115,7 @@ export function MapPage() {
   return (
     <div className="container-x pb-12">
       <Breadcrumb items={[{ label: 'Bản đồ' }]} />
-      <PageHeading eyebrow="VỊ TRÍ CỬA HÀNG" title="Tìm TECHSTORE trên bản đồ" description="Xem vị trí cửa hàng tại Cà Mau hoặc mở chỉ đường trong Google Maps." />
+      <PageHeading eyebrow="VỊ TRÍ CỬA HÀNG" title="Tìm AltF4Tech trên bản đồ" description="Xem vị trí cửa hàng tại Cà Mau hoặc mở chỉ đường trong Google Maps." />
       <section className="overflow-hidden rounded-3xl border border-line bg-surface shadow-card" aria-label="Bản đồ Google Maps">
         <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div><h2 className="font-bold">Trường Đại học Bình Dương - Phân hiệu Cà Mau</h2><p className="mt-1 text-sm text-ink-2">{storeConfig.address}</p></div>

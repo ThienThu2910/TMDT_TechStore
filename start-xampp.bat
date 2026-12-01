@@ -1,10 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title TECHSTORE - XAMPP
+title AltF4Tech - XAMPP
 
 echo ==============================================
-echo   TECHSTORE - MySQL XAMPP + Node.js
+echo   AltF4Tech - MySQL XAMPP + Node.js
 echo ==============================================
 echo.
 

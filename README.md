@@ -1,4 +1,4 @@
-# TECHSTORE — cửa hàng thiết bị công nghệ
+# AltF4Tech — cửa hàng thiết bị công nghệ
 
 Đồ án thương mại điện tử với giao diện React, API Express và cơ sở dữ liệu MySQL/MariaDB. XAMPP cung cấp MySQL và phpMyAdmin; Node.js chạy giao diện phát triển và API. **Cần cài Node.js 20+ và XAMPP.**
 
