@@ -1,0 +1,1492 @@
+{
+  "capturedAt": "2026-12-01T12:18:20.331Z",
+  "database": "techstore_db",
+  "products": [
+    {
+      "id": 1,
+      "slug": "macbook-air-13-inch-chip-m3-8gb-256gb",
+      "name": "MacBook Air 13 inch chip M3 8GB/256GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 2,
+      "slug": "iphone-16-128gb",
+      "name": "iPhone 16 128GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 3,
+      "slug": "ipad-air-m2-11-inch-wi-fi-128gb",
+      "name": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 4,
+      "slug": "dell-ultrasharp-27-4k-u2723qe",
+      "name": "Dell UltraSharp 27 4K U2723QE",
+      "brand": "Dell"
+    },
+    {
+      "id": 5,
+      "slug": "sony-wh-1000xm5-chong-on",
+      "name": "Sony WH-1000XM5 chống ồn",
+      "brand": "Sony"
+    },
+    {
+      "id": 6,
+      "slug": "macbook-pro-14-inch-m3-pro-18gb-512gb",
+      "name": "MacBook Pro 14 inch M3 Pro 18GB/512GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 7,
+      "slug": "samsung-galaxy-s24-ultra-256gb",
+      "name": "Samsung Galaxy S24 Ultra 256GB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 8,
+      "slug": "lg-ultragear-27-inch-2k-165hz",
+      "name": "LG UltraGear 27 inch 2K 165Hz",
+      "brand": "LG"
+    },
+    {
+      "id": 9,
+      "slug": "asus-rog-zephyrus-g14-ryzen-9-rtx-4070",
+      "name": "ASUS ROG Zephyrus G14 Ryzen 9 RTX 4070",
+      "brand": "ASUS"
+    },
+    {
+      "id": 10,
+      "slug": "dell-xps-13-9340-core-ultra-7",
+      "name": "Dell XPS 13 9340 Core Ultra 7",
+      "brand": "Dell"
+    },
+    {
+      "id": 11,
+      "slug": "iphone-16-pro-max-256gb",
+      "name": "iPhone 16 Pro Max 256GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 12,
+      "slug": "samsung-galaxy-tab-s9-fe-128gb",
+      "name": "Samsung Galaxy Tab S9 FE 128GB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 13,
+      "slug": "samsung-odyssey-g5-32-inch-2k-165hz",
+      "name": "Samsung Odyssey G5 32 inch 2K 165Hz",
+      "brand": "Samsung"
+    },
+    {
+      "id": 14,
+      "slug": "airpods-pro-2-usb-c",
+      "name": "AirPods Pro 2 USB-C",
+      "brand": "Apple"
+    },
+    {
+      "id": 15,
+      "slug": "macbook-air-13-m3-2024",
+      "name": "MacBook Air 13 M3 2024",
+      "brand": "Apple"
+    },
+    {
+      "id": 16,
+      "slug": "iphone-16-pro-256gb",
+      "name": "iPhone 16 Pro 256GB",
+      "brand": "Apple"
+    },
+    {
+      "id": 19,
+      "slug": "ipad-air-m2-11-inch",
+      "name": "iPad Air M2 11 inch",
+      "brand": "Apple"
+    },
+    {
+      "id": 21,
+      "slug": "lenovo-yoga-slim-7i-aura-edition-14",
+      "name": "Lenovo Yoga Slim 7i Aura Edition 14",
+      "brand": "Lenovo"
+    },
+    {
+      "id": 22,
+      "slug": "hp-pavilion-plus-14-oled",
+      "name": "HP Pavilion Plus 14 OLED",
+      "brand": "HP"
+    },
+    {
+      "id": 23,
+      "slug": "acer-swift-go-14-oled-sfg14",
+      "name": "Acer Swift Go 14 OLED SFG14",
+      "brand": "Acer"
+    },
+    {
+      "id": 24,
+      "slug": "asus-zenbook-14-oled-ux3405",
+      "name": "ASUS Zenbook 14 OLED UX3405",
+      "brand": "ASUS"
+    },
+    {
+      "id": 25,
+      "slug": "lenovo-loq-15irx9-rtx-4060",
+      "name": "Lenovo LOQ 15IRX9 RTX 4060",
+      "brand": "Lenovo"
+    },
+    {
+      "id": 26,
+      "slug": "msi-thin-15-b12ucx",
+      "name": "MSI Thin 15 B12UCX",
+      "brand": "MSI"
+    },
+    {
+      "id": 27,
+      "slug": "dell-inspiron-14-plus-7440",
+      "name": "Dell Inspiron 14 Plus 7440",
+      "brand": "Dell"
+    },
+    {
+      "id": 28,
+      "slug": "samsung-galaxy-s24-fe-256gb",
+      "name": "Samsung Galaxy S24 FE 256GB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 29,
+      "slug": "xiaomi-14t-pro-512gb",
+      "name": "Xiaomi 14T Pro 512GB",
+      "brand": "Xiaomi"
+    },
+    {
+      "id": 30,
+      "slug": "google-pixel-9-128gb",
+      "name": "Google Pixel 9 128GB",
+      "brand": "Google"
+    },
+    {
+      "id": 31,
+      "slug": "xiaomi-redmi-note-13-pro-plus-256gb",
+      "name": "Xiaomi Redmi Note 13 Pro+ 5G 256GB",
+      "brand": "Xiaomi"
+    },
+    {
+      "id": 32,
+      "slug": "samsung-galaxy-a55-5g-256gb",
+      "name": "Samsung Galaxy A55 5G 256GB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 33,
+      "slug": "oppo-reno12-5g-256gb",
+      "name": "OPPO Reno12 5G 256GB",
+      "brand": "OPPO"
+    },
+    {
+      "id": 34,
+      "slug": "oneplus-12r-256gb",
+      "name": "OnePlus 12R 256GB",
+      "brand": "OnePlus"
+    },
+    {
+      "id": 35,
+      "slug": "xiaomi-redmi-13c-256gb",
+      "name": "Xiaomi Redmi 13C 256GB",
+      "brand": "Xiaomi"
+    },
+    {
+      "id": 36,
+      "slug": "samsung-galaxy-tab-s10-256gb",
+      "name": "Samsung Galaxy Tab S10+ 256GB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 37,
+      "slug": "xiaomi-pad-6s-pro-12-4-256gb",
+      "name": "Xiaomi Pad 6S Pro 12.4 256GB",
+      "brand": "Xiaomi"
+    },
+    {
+      "id": 38,
+      "slug": "lenovo-tab-p12-128gb",
+      "name": "Lenovo Tab P12 128GB",
+      "brand": "Lenovo"
+    },
+    {
+      "id": 39,
+      "slug": "ipad-mini-a17-pro-128gb-wifi",
+      "name": "iPad mini A17 Pro 128GB Wi-Fi",
+      "brand": "Apple"
+    },
+    {
+      "id": 40,
+      "slug": "huawei-matepad-11-5-s-papermatte-256gb",
+      "name": "Huawei MatePad 11.5 S PaperMatte 256GB",
+      "brand": "Huawei"
+    },
+    {
+      "id": 41,
+      "slug": "samsung-galaxy-tab-a9-plus-128gb-wifi",
+      "name": "Samsung Galaxy Tab A9+ 128GB Wi-Fi",
+      "brand": "Samsung"
+    },
+    {
+      "id": 42,
+      "slug": "asus-proart-pa278qv-27-qhd",
+      "name": "ASUS ProArt PA278QV 27 inch QHD",
+      "brand": "ASUS"
+    },
+    {
+      "id": 43,
+      "slug": "lg-ultrafine-32un880-32-4k-ergo",
+      "name": "LG UltraFine 32UN880 32 inch 4K Ergo",
+      "brand": "LG"
+    },
+    {
+      "id": 44,
+      "slug": "aoc-q27g3xmn-27-qhd-180hz",
+      "name": "AOC Q27G3XMN 27 inch QHD 180Hz",
+      "brand": "AOC"
+    },
+    {
+      "id": 45,
+      "slug": "msi-mag-274qrf-qd-e2-27-inch",
+      "name": "MSI MAG 274QRF QD E2 27 inch",
+      "brand": "MSI"
+    },
+    {
+      "id": 46,
+      "slug": "benq-pd2705u-27-inch-4k",
+      "name": "BenQ PD2705U 27 inch 4K",
+      "brand": "BenQ"
+    },
+    {
+      "id": 47,
+      "slug": "acer-nitro-xv272u-v3-qhd-180hz",
+      "name": "Acer Nitro XV272U V3 27 inch QHD 180Hz",
+      "brand": "Acer"
+    },
+    {
+      "id": 48,
+      "slug": "xiaomi-monitor-a27i-27-fhd",
+      "name": "Xiaomi Monitor A27i 27 inch FHD",
+      "brand": "Xiaomi"
+    },
+    {
+      "id": 49,
+      "slug": "msi-rtx-4070-super-ventus-2x-12gb",
+      "name": "MSI GeForce RTX 4070 SUPER Ventus 2X 12GB",
+      "brand": "MSI"
+    },
+    {
+      "id": 50,
+      "slug": "asus-dual-rtx-4060-ti-o8g",
+      "name": "ASUS Dual GeForce RTX 4060 Ti O8G",
+      "brand": "ASUS"
+    },
+    {
+      "id": 51,
+      "slug": "corsair-vengeance-ddr5-32gb-6000",
+      "name": "Corsair Vengeance DDR5 32GB 6000MHz",
+      "brand": "Corsair"
+    },
+    {
+      "id": 52,
+      "slug": "kingston-fury-renegade-nvme-1tb",
+      "name": "Kingston FURY Renegade NVMe 1TB",
+      "brand": "Kingston"
+    },
+    {
+      "id": 53,
+      "slug": "samsung-990-evo-nvme-2tb",
+      "name": "Samsung 990 EVO NVMe 2TB",
+      "brand": "Samsung"
+    },
+    {
+      "id": 54,
+      "slug": "asus-tuf-gaming-b650-plus-wifi",
+      "name": "ASUS TUF Gaming B650-PLUS WiFi",
+      "brand": "ASUS"
+    },
+    {
+      "id": 55,
+      "slug": "logitech-mx-master-3s",
+      "name": "Logitech MX Master 3S",
+      "brand": "Logitech"
+    },
+    {
+      "id": 56,
+      "slug": "keychron-k8-pro-rgb-hotswap",
+      "name": "Keychron K8 Pro RGB Hot-swap",
+      "brand": "Keychron"
+    },
+    {
+      "id": 57,
+      "slug": "razer-deathadder-v3-wired",
+      "name": "Razer DeathAdder V3 có dây",
+      "brand": "Razer"
+    },
+    {
+      "id": 58,
+      "slug": "logitech-brio-4k-webcam",
+      "name": "Logitech Brio 4K Webcam",
+      "brand": "Logitech"
+    },
+    {
+      "id": 59,
+      "slug": "hyperx-alloy-origins-core-tkl",
+      "name": "HyperX Alloy Origins Core TKL",
+      "brand": "HyperX"
+    },
+    {
+      "id": 60,
+      "slug": "anker-737-power-bank-24000mah-140w",
+      "name": "Anker 737 Power Bank 24,000mAh 140W",
+      "brand": "Anker"
+    },
+    {
+      "id": 61,
+      "slug": "anker-nano-ii-65w-usb-c-charger",
+      "name": "Anker Nano II 65W USB-C Charger",
+      "brand": "Anker"
+    },
+    {
+      "id": 62,
+      "slug": "apple-watch-se-2-gps-40mm",
+      "name": "Apple Watch SE 2 GPS 40mm",
+      "brand": "Apple"
+    },
+    {
+      "id": 63,
+      "slug": "sandisk-extreme-portable-ssd-1tb",
+      "name": "SanDisk Extreme Portable SSD 1TB",
+      "brand": "SanDisk"
+    },
+    {
+      "id": 64,
+      "slug": "anker-maggo-3-in-1-qi2-charging-station",
+      "name": "Anker MagGo 3-in-1 Qi2 Charging Station",
+      "brand": "Anker"
+    },
+    {
+      "id": 65,
+      "slug": "apple-airpods-4-anc",
+      "name": "Apple AirPods 4 chống ồn chủ động",
+      "brand": "Apple"
+    },
+    {
+      "id": 66,
+      "slug": "jbl-flip-6-bluetooth-speaker",
+      "name": "JBL Flip 6 Bluetooth Speaker",
+      "brand": "JBL"
+    },
+    {
+      "id": 67,
+      "slug": "bose-quietcomfort-ultra-headphones",
+      "name": "Bose QuietComfort Ultra Headphones",
+      "brand": "Bose"
+    },
+    {
+      "id": 68,
+      "slug": "sony-wf-1000xm5-true-wireless",
+      "name": "Sony WF-1000XM5 True Wireless",
+      "brand": "Sony"
+    },
+    {
+      "id": 69,
+      "slug": "marshall-emberton-ii-bluetooth-speaker",
+      "name": "Marshall Emberton II Bluetooth Speaker",
+      "brand": "Marshall"
+    },
+    {
+      "id": 70,
+      "slug": "logitech-z407-bluetooth-computer-speakers",
+      "name": "Logitech Z407 Bluetooth Computer Speakers",
+      "brand": "Logitech"
+    },
+    {
+      "id": 73,
+      "slug": "asus-rog-zephyrus-g14",
+      "name": "ASUS ROG Zephyrus G14",
+      "brand": "ASUS"
+    },
+    {
+      "id": 74,
+      "slug": "sony-wh-1000xm5",
+      "name": "Sony WH-1000XM5",
+      "brand": "Sony"
+    },
+    {
+      "id": 76,
+      "slug": "dell-ultrasharp-27-4k",
+      "name": "Dell UltraSharp 27 4K",
+      "brand": "Dell"
+    },
+    {
+      "id": 77,
+      "slug": "lenovo-yoga-slim-7i-aura-14",
+      "name": "Lenovo Yoga Slim 7i Aura Edition 14",
+      "brand": "Lenovo"
+    },
+    {
+      "id": 92,
+      "slug": "samsung-galaxy-tab-s10-plus-256gb",
+      "name": "Samsung Galaxy Tab S10+ 256GB",
+      "brand": "Samsung"
+    }
+  ],
+  "images": [
+    {
+      "id": 166,
+      "product_id": 1,
+      "image_url": "/uploads/products/644924fd-0e15-4f6a-be39-df03960acad0.webp",
+      "alt_text": "MacBook Air 13 inch chip M3 8GB/256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:30:06.000Z"
+    },
+    {
+      "id": 167,
+      "product_id": 1,
+      "image_url": "/uploads/products/a80279c3-6aed-49fe-a6e5-4b08c412a90c.webp",
+      "alt_text": "MacBook Air 13 inch chip M3 8GB/256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:30:06.000Z"
+    },
+    {
+      "id": 164,
+      "product_id": 2,
+      "image_url": "/uploads/products/9f7cd78c-096d-4021-a695-2ec4582c7d4b.webp",
+      "alt_text": "iPhone 16 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:29:16.000Z"
+    },
+    {
+      "id": 165,
+      "product_id": 2,
+      "image_url": "/uploads/products/26f7aab4-6783-4096-9011-56ffca50ce80.webp",
+      "alt_text": "iPhone 16 128GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:29:16.000Z"
+    },
+    {
+      "id": 170,
+      "product_id": 3,
+      "image_url": "https://images.unsplash.com/photo-1561154464-82e9adf32764?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:30:33.000Z"
+    },
+    {
+      "id": 171,
+      "product_id": 3,
+      "image_url": "/uploads/products/d8932f75-5a31-4d23-9a00-841a7e0cf4c1.png",
+      "alt_text": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:30:33.000Z"
+    },
+    {
+      "id": 172,
+      "product_id": 3,
+      "image_url": "https://images.unsplash.com/photo-1623126908029-58cb08a2b272?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:30:33.000Z"
+    },
+    {
+      "id": 173,
+      "product_id": 3,
+      "image_url": "/uploads/products/d2010978-ce9e-49b6-8bea-f59b74993227.png",
+      "alt_text": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "sort_order": 3,
+      "created_at": "2026-11-30T07:30:33.000Z"
+    },
+    {
+      "id": 174,
+      "product_id": 3,
+      "image_url": "https://images.unsplash.com/photo-1662893170097-d6563d0093d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "iPad Air M2 11 inch Wi-Fi 128GB",
+      "sort_order": 4,
+      "created_at": "2026-11-30T07:30:33.000Z"
+    },
+    {
+      "id": 213,
+      "product_id": 4,
+      "image_url": "/uploads/products/262d3a3d-4cc2-4d34-9caf-eeab5e200736.jpg",
+      "alt_text": "Dell UltraSharp 27 4K U2723QE",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:47:25.000Z"
+    },
+    {
+      "id": 214,
+      "product_id": 4,
+      "image_url": "/uploads/products/78d47d35-1e90-4cd6-b02c-238be12f7a02.jpg",
+      "alt_text": "Dell UltraSharp 27 4K U2723QE",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:47:25.000Z"
+    },
+    {
+      "id": 215,
+      "product_id": 4,
+      "image_url": "uploads/products/f3d1b041-506b-4e03-b7ab-3a59faf1927a.jpg",
+      "alt_text": "Dell UltraSharp 27 4K U2723QE",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:47:25.000Z"
+    },
+    {
+      "id": 12,
+      "product_id": 5,
+      "image_url": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "Sony WH-1000XM5 chống ồn",
+      "sort_order": 0,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 146,
+      "product_id": 5,
+      "image_url": "/uploads/products/9726e926-d209-43bf-949c-987eb2612898.webp",
+      "alt_text": "Sony WH-1000XM5 chống ồn",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:51:11.000Z"
+    },
+    {
+      "id": 13,
+      "product_id": 5,
+      "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "Sony WH-1000XM5 chống ồn",
+      "sort_order": 1,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 14,
+      "product_id": 5,
+      "image_url": "https://images.unsplash.com/photo-1545127398-14699f92334b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "Sony WH-1000XM5 chống ồn",
+      "sort_order": 2,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 15,
+      "product_id": 6,
+      "image_url": "https://images.unsplash.com/photo-1511385348-a52b4a160dc2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "MacBook Pro 14 inch M3 Pro 18GB/512GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 127,
+      "product_id": 6,
+      "image_url": "/uploads/products/baf4add1-3aa5-4afb-852e-c9d287d63867.webp",
+      "alt_text": "MacBook Pro 14 inch M3 Pro 18GB/512GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:31:22.000Z"
+    },
+    {
+      "id": 16,
+      "product_id": 6,
+      "image_url": "https://images.unsplash.com/photo-1621606453029-5656bd7fa6c1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "MacBook Pro 14 inch M3 Pro 18GB/512GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 128,
+      "product_id": 6,
+      "image_url": "/uploads/products/de958c1a-7f5f-4196-8e84-eeecfa2bff8f.webp",
+      "alt_text": "MacBook Pro 14 inch M3 Pro 18GB/512GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:31:22.000Z"
+    },
+    {
+      "id": 168,
+      "product_id": 7,
+      "image_url": "/uploads/products/b296874c-0d3a-4b6b-b3ad-de0fda548480.webp",
+      "alt_text": "Samsung Galaxy S24 Ultra 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:30:20.000Z"
+    },
+    {
+      "id": 169,
+      "product_id": 7,
+      "image_url": "/uploads/products/d22c4268-5643-423c-b0b9-713d23c9978b.webp",
+      "alt_text": "Samsung Galaxy S24 Ultra 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:30:20.000Z"
+    },
+    {
+      "id": 210,
+      "product_id": 8,
+      "image_url": "uploads/products/fcb74b2c-6ba6-4c7f-8e07-582439d829f6.webp",
+      "alt_text": "LG UltraGear 27 inch 2K 165Hz",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:46:52.000Z"
+    },
+    {
+      "id": 211,
+      "product_id": 8,
+      "image_url": "uploads/products/e992671a-3664-4253-b036-44715cf258f5.webp",
+      "alt_text": "LG UltraGear 27 inch 2K 165Hz",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:46:52.000Z"
+    },
+    {
+      "id": 212,
+      "product_id": 8,
+      "image_url": "uploads/products/f4fd7cdc-56e6-487c-9805-a2afdf115eed.webp",
+      "alt_text": "LG UltraGear 27 inch 2K 165Hz",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:46:52.000Z"
+    },
+    {
+      "id": 182,
+      "product_id": 9,
+      "image_url": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "ASUS ROG Zephyrus G14 Ryzen 9 RTX 4070",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:31:25.000Z"
+    },
+    {
+      "id": 183,
+      "product_id": 9,
+      "image_url": "/uploads/products/643af12e-a8c3-4dbe-bb49-1d8f89d1a79f.png",
+      "alt_text": "ASUS ROG Zephyrus G14 Ryzen 9 RTX 4070",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:31:25.000Z"
+    },
+    {
+      "id": 184,
+      "product_id": 9,
+      "image_url": "/uploads/products/ec8c67f3-ab32-4236-accf-34b2f4145f41.webp",
+      "alt_text": "ASUS ROG Zephyrus G14 Ryzen 9 RTX 4070",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:31:25.000Z"
+    },
+    {
+      "id": 219,
+      "product_id": 10,
+      "image_url": "uploads/products/43e5f06b-5da8-4207-bb99-ca4d1c99edda.jpg",
+      "alt_text": "Dell XPS 13 9340 Core Ultra 7",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:56:12.000Z"
+    },
+    {
+      "id": 220,
+      "product_id": 10,
+      "image_url": "uploads/products/9076c5ce-d394-43af-978a-2479be757cbe.jpg",
+      "alt_text": "Dell XPS 13 9340 Core Ultra 7",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:56:12.000Z"
+    },
+    {
+      "id": 175,
+      "product_id": 11,
+      "image_url": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=800",
+      "alt_text": "iPhone 16 Pro Max 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:30:55.000Z"
+    },
+    {
+      "id": 176,
+      "product_id": 11,
+      "image_url": "/uploads/products/16ff5285-02e4-4c7d-93aa-2c28d2b22c4e.webp",
+      "alt_text": "iPhone 16 Pro Max 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:30:55.000Z"
+    },
+    {
+      "id": 177,
+      "product_id": 11,
+      "image_url": "/uploads/products/a50f0dba-3a1a-458b-aa72-ddc2e84af684.webp",
+      "alt_text": "iPhone 16 Pro Max 256GB",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:30:55.000Z"
+    },
+    {
+      "id": 216,
+      "product_id": 12,
+      "image_url": "uploads/products/265c7412-00d8-4fb6-a619-4c890ce647c2.webp",
+      "alt_text": "Samsung Galaxy Tab S9 FE 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:52:57.000Z"
+    },
+    {
+      "id": 217,
+      "product_id": 13,
+      "image_url": "uploads/products/414697e2-25fe-4eff-a862-4430ff1b6f97.webp",
+      "alt_text": "Samsung Odyssey G5 32 inch 2K 165Hz",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:54:46.000Z"
+    },
+    {
+      "id": 218,
+      "product_id": 13,
+      "image_url": "uploads/products/0fb85269-a438-455a-84c6-bc7ff2109f76.webp",
+      "alt_text": "Samsung Odyssey G5 32 inch 2K 165Hz",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:54:46.000Z"
+    },
+    {
+      "id": 207,
+      "product_id": 14,
+      "image_url": "uploads/products/41cb3e8b-d472-45d9-8659-9073808be0ff.webp",
+      "alt_text": "AirPods Pro 2 USB-C",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:44:48.000Z"
+    },
+    {
+      "id": 208,
+      "product_id": 14,
+      "image_url": "uploads/products/a6e803c1-2802-46be-80ed-1a5984b23bd8.webp",
+      "alt_text": "AirPods Pro 2 USB-C",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:44:48.000Z"
+    },
+    {
+      "id": 209,
+      "product_id": 14,
+      "image_url": "uploads/products/81992b02-2ecb-45b4-b19c-5a47f4151b22.webp",
+      "alt_text": "AirPods Pro 2 USB-C",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:44:48.000Z"
+    },
+    {
+      "id": 185,
+      "product_id": 15,
+      "image_url": "/uploads/products/4c2058e0-5478-48ec-8d1d-bf10371e2124.webp",
+      "alt_text": "MacBook Air 13 M3 2024",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:31:56.000Z"
+    },
+    {
+      "id": 186,
+      "product_id": 15,
+      "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=85",
+      "alt_text": "MacBook Air 13 M3 2024",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:31:56.000Z"
+    },
+    {
+      "id": 187,
+      "product_id": 15,
+      "image_url": "/uploads/products/f6d1aa39-f8b8-47ba-bd4f-7da464ae6628.webp",
+      "alt_text": "MacBook Air 13 M3 2024",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:31:56.000Z"
+    },
+    {
+      "id": 188,
+      "product_id": 16,
+      "image_url": "/uploads/products/ecab9c47-dd24-47d9-9f26-41b0393de852.webp",
+      "alt_text": "iPhone 16 Pro 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:32:09.000Z"
+    },
+    {
+      "id": 189,
+      "product_id": 16,
+      "image_url": "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=900&q=85",
+      "alt_text": "iPhone 16 Pro 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:32:09.000Z"
+    },
+    {
+      "id": 190,
+      "product_id": 16,
+      "image_url": "/uploads/products/e55d0a9f-e8b4-484a-aade-2588cce49a2e.webp",
+      "alt_text": "iPhone 16 Pro 256GB",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:32:09.000Z"
+    },
+    {
+      "id": 37,
+      "product_id": 19,
+      "image_url": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=900&q=85",
+      "alt_text": "iPad Air M2 11 inch",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 133,
+      "product_id": 21,
+      "image_url": "/uploads/products/5b51ea7f-0d2c-4833-ac59-93a267ce6532.webp",
+      "alt_text": "Lenovo Yoga Slim 7i Aura Edition 14",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:36:18.000Z"
+    },
+    {
+      "id": 134,
+      "product_id": 21,
+      "image_url": "/uploads/products/fdb7d342-2f54-4a05-b130-df4e8cd49e1b.webp",
+      "alt_text": "Lenovo Yoga Slim 7i Aura Edition 14",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:36:18.000Z"
+    },
+    {
+      "id": 135,
+      "product_id": 22,
+      "image_url": "https://outletclick.com/media/catalog/product/cache/0af4122c382a0b3b06316462d0d57b9f/p/r/prenosnik-hp-pavilion-plus-14-ew1009nx-ultra-5-oled-120-hz-4573-1.png",
+      "alt_text": "HP Pavilion Plus 14 OLED",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:40:03.000Z"
+    },
+    {
+      "id": 162,
+      "product_id": 22,
+      "image_url": "/uploads/products/94537486-db5a-4a26-b8ca-8fadd697a90c.webp",
+      "alt_text": "HP Pavilion Plus 14 OLED",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:40:03.000Z"
+    },
+    {
+      "id": 136,
+      "product_id": 22,
+      "image_url": "/uploads/products/71dc0818-82df-4a0f-be13-64da1cbe8c4d.webp",
+      "alt_text": "HP Pavilion Plus 14 OLED",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:40:03.000Z"
+    },
+    {
+      "id": 137,
+      "product_id": 23,
+      "image_url": "https://down-th.img.susercontent.com/file/th-11134207-7r990-lt1w64otueem32",
+      "alt_text": "Acer Swift Go 14 OLED SFG14",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:42:03.000Z"
+    },
+    {
+      "id": 163,
+      "product_id": 23,
+      "image_url": "/uploads/products/41391dbe-754d-453b-af70-705c7a3cffb8.webp",
+      "alt_text": "Acer Swift Go 14 OLED SFG14",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:42:03.000Z"
+    },
+    {
+      "id": 138,
+      "product_id": 23,
+      "image_url": "/uploads/products/5c861e81-753f-492e-a7c6-3fd1e2f90813.webp",
+      "alt_text": "Acer Swift Go 14 OLED SFG14",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:42:03.000Z"
+    },
+    {
+      "id": 42,
+      "product_id": 24,
+      "image_url": "https://dlcdnwebimgs.asus.com/gain/428cc0dd-7ac1-49c7-84ee-0314e5c993c9/w800",
+      "alt_text": "ASUS Zenbook 14 OLED UX3405",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 43,
+      "product_id": 25,
+      "image_url": "https://down-id.img.susercontent.com/file/id-11134207-8224u-mhjye6f3orgl85",
+      "alt_text": "Lenovo LOQ 15IRX9 RTX 4060",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 44,
+      "product_id": 26,
+      "image_url": "https://down-th.img.susercontent.com/file/th-11134207-7r990-ls9gr0rtau9p88",
+      "alt_text": "MSI Thin 15 B12UCX",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 45,
+      "product_id": 27,
+      "image_url": "https://lapvip.vn/upload/products/thumb_630x0/dell-inspiron-14-7440-plus-2024-1716174732.jpg",
+      "alt_text": "Dell Inspiron 14 Plus 7440",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 110,
+      "product_id": 28,
+      "image_url": "https://cdn.onbuy.com/product/9dfa3957eb824298a5ff7b692d2879fe/990-990/pfxhjz5.jpg",
+      "alt_text": "Samsung Galaxy S24 FE 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:11:52.000Z"
+    },
+    {
+      "id": 111,
+      "product_id": 28,
+      "image_url": "/uploads/products/9ffda27b-c7d9-40db-a496-1a202af1adcc.webp",
+      "alt_text": "Samsung Galaxy S24 FE 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:11:52.000Z"
+    },
+    {
+      "id": 47,
+      "product_id": 29,
+      "image_url": "https://dcdn-us.mitiendanube.com/stores/005/153/257/products/512gb-f694af4011ac41bc2117315149500651-1024-1024.webp",
+      "alt_text": "Xiaomi 14T Pro 512GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 112,
+      "product_id": 30,
+      "image_url": "https://i5.walmartimages.com/seo/Google-Pixel-9-128GB-Factory-Unlocked-Peony_b8fd0cde-450d-4845-9091-0fa493c81c70.7314a21bc9ea36f1383e59886c0aefe4.jpeg?odnBg=FFFFFF&odnHeight=640&odnWidth=640",
+      "alt_text": "Google Pixel 9 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:14:01.000Z"
+    },
+    {
+      "id": 157,
+      "product_id": 30,
+      "image_url": "/uploads/products/edb0bd52-e74c-41f3-928e-814e28f0f36f.webp",
+      "alt_text": "Google Pixel 9 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:14:01.000Z"
+    },
+    {
+      "id": 113,
+      "product_id": 30,
+      "image_url": "/uploads/products/ed517932-b8aa-4a29-839b-220d8254835a.webp",
+      "alt_text": "Google Pixel 9 128GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:14:01.000Z"
+    },
+    {
+      "id": 49,
+      "product_id": 31,
+      "image_url": "https://down-th.img.susercontent.com/file/th-11134207-7r98u-lqlcnmemv0f847",
+      "alt_text": "Xiaomi Redmi Note 13 Pro+ 5G 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 50,
+      "product_id": 32,
+      "image_url": "https://samsungbrshop.vtexassets.com/arquivos/ids/230053/SM-A556_Galaxy-A55_Awesome-Iceblue_Front.jpg?v=638448364045470000",
+      "alt_text": "Samsung Galaxy A55 5G 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 51,
+      "product_id": 33,
+      "image_url": "https://media.oppostore.co.uk/catalog/product/1/2/12_silver_1_1.png?height=560&image-type=image&store=default&width=560",
+      "alt_text": "OPPO Reno12 5G 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 114,
+      "product_id": 34,
+      "image_url": "https://images.kaina24.lt/43/9/oneplus-12r.jpg",
+      "alt_text": "OnePlus 12R 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:15:04.000Z"
+    },
+    {
+      "id": 158,
+      "product_id": 34,
+      "image_url": "/uploads/products/e602bb4b-3fa4-4a41-9069-4879f52de368.jpg",
+      "alt_text": "OnePlus 12R 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:15:04.000Z"
+    },
+    {
+      "id": 117,
+      "product_id": 35,
+      "image_url": "https://cdn.awsli.com.br/800x800/2648/2648219/produto/241796816/13c-bom-99jbv9rdxq.png",
+      "alt_text": "Xiaomi Redmi 13C 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:17:35.000Z"
+    },
+    {
+      "id": 159,
+      "product_id": 35,
+      "image_url": "/uploads/products/254ce532-f084-4d7d-9586-39300a7dc3be.png",
+      "alt_text": "Xiaomi Redmi 13C 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:17:35.000Z"
+    },
+    {
+      "id": 118,
+      "product_id": 35,
+      "image_url": "/uploads/products/b09fb662-1ca1-40d6-92af-ac03829d8520.png",
+      "alt_text": "Xiaomi Redmi 13C 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:17:35.000Z"
+    },
+    {
+      "id": 121,
+      "product_id": 36,
+      "image_url": "/uploads/products/b18cfe5b-a29c-47c0-b96c-26601d86b93f.webp",
+      "alt_text": "Samsung Galaxy Tab S10+ 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:23:36.000Z"
+    },
+    {
+      "id": 122,
+      "product_id": 36,
+      "image_url": "/uploads/products/3e6bda21-c9d5-4b0f-b719-085f8bb5edbc.webp",
+      "alt_text": "Samsung Galaxy Tab S10+ 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:23:36.000Z"
+    },
+    {
+      "id": 123,
+      "product_id": 37,
+      "image_url": "https://cdn.pacifiko.com/image/cache/catalog/p/ZDAxM2Q1OT-500x500.jpg",
+      "alt_text": "Xiaomi Pad 6S Pro 12.4 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:24:55.000Z"
+    },
+    {
+      "id": 160,
+      "product_id": 37,
+      "image_url": "/uploads/products/e2398f10-87af-4b02-bedb-7efa27a489ef.webp",
+      "alt_text": "Xiaomi Pad 6S Pro 12.4 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:24:55.000Z"
+    },
+    {
+      "id": 124,
+      "product_id": 37,
+      "image_url": "/uploads/products/541c7422-047b-40c4-a078-59ab8f316484.webp",
+      "alt_text": "Xiaomi Pad 6S Pro 12.4 256GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:24:55.000Z"
+    },
+    {
+      "id": 125,
+      "product_id": 38,
+      "image_url": "https://i5.walmartimages.com/asr/5ea58486-b54d-4b25-8315-cdfe6284a720.c2a1f0d9898eb7adbc086c04617134d3.jpeg",
+      "alt_text": "Lenovo Tab P12 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:28:46.000Z"
+    },
+    {
+      "id": 161,
+      "product_id": 38,
+      "image_url": "/uploads/products/ddac862d-7757-4727-8326-f54290839796.webp",
+      "alt_text": "Lenovo Tab P12 128GB",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:28:46.000Z"
+    },
+    {
+      "id": 126,
+      "product_id": 38,
+      "image_url": "/uploads/products/f0ce093a-ad59-49ec-9008-76f0d2cb1e25.webp",
+      "alt_text": "Lenovo Tab P12 128GB",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:28:46.000Z"
+    },
+    {
+      "id": 57,
+      "product_id": 39,
+      "image_url": "https://img.yec.tw/zp/MerchandiseImages/ACAF54159B-SP-18256804.jpg",
+      "alt_text": "iPad mini A17 Pro 128GB Wi-Fi",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 58,
+      "product_id": 40,
+      "image_url": "https://hotiqdeals.com/image/cache/catalog/Matepad%2011.5-1000x1000.png",
+      "alt_text": "Huawei MatePad 11.5 S PaperMatte 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 59,
+      "product_id": 41,
+      "image_url": "https://img.pchome.com.tw/cs/items/DYAMFLA900GTATY/000001_1752134499.jpg",
+      "alt_text": "Samsung Galaxy Tab A9+ 128GB Wi-Fi",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 60,
+      "product_id": 42,
+      "image_url": "https://buyn.se/cdn/shop/files/5_ASUSProArtPA278QV27_IPS2560x1440_2K_DVIHDMIDisplayPortMiniDisplayPort.jpg?v=1771325574&width=1024",
+      "alt_text": "ASUS ProArt PA278QV 27 inch QHD",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 61,
+      "product_id": 43,
+      "image_url": "https://down-ph.img.susercontent.com/file/sg-11134201-22120-wwcxboik95kvb6",
+      "alt_text": "LG UltraFine 32UN880 32 inch 4K Ergo",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 62,
+      "product_id": 44,
+      "image_url": "https://cdn.4games.pro/storage/products/01KQCPC5MJ4YH2CPR1CYRPWYN6.jpg",
+      "alt_text": "AOC Q27G3XMN 27 inch QHD 180Hz",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 63,
+      "product_id": 45,
+      "image_url": "https://asset-us-store.msi.com/image/cache/catalog/Pd_page/Monitor/2023/MAG274QRFQDE2/MAG274QRFQDE2-2-400x400.png",
+      "alt_text": "MSI MAG 274QRF QD E2 27 inch",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 64,
+      "product_id": 46,
+      "image_url": "https://fotospeed.com/media/catalog/product/p/d/pd2705u-04_1.jpg",
+      "alt_text": "BenQ PD2705U 27 inch 4K",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 65,
+      "product_id": 47,
+      "image_url": "https://down-tw.img.susercontent.com/file/tw-11134207-7qul7-lk200yk7rmbqad",
+      "alt_text": "Acer Nitro XV272U V3 27 inch QHD 180Hz",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 66,
+      "product_id": 48,
+      "image_url": "https://www.mistore.cz/out/pictures/generated/product/1/1024_1024_75/xiaomi-monitor-a27i_8666-eea7ce3c-3eb6-e18f-7520-333e3e3b5fcd.png",
+      "alt_text": "Xiaomi Monitor A27i 27 inch FHD",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 67,
+      "product_id": 49,
+      "image_url": "https://my-store.msi.com/cdn/shop/files/RTX4070SuperVentus2X_1.png?v=1705993817&width=640",
+      "alt_text": "MSI GeForce RTX 4070 SUPER Ventus 2X 12GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 68,
+      "product_id": 50,
+      "image_url": "https://pcworx.ph/cdn/shop/files/1_f88aa06e-a9f5-45e9-8c7a-805329115c20.jpg?v=1742961388&width=645",
+      "alt_text": "ASUS Dual GeForce RTX 4060 Ti O8G",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 69,
+      "product_id": 51,
+      "image_url": "https://down-th.img.susercontent.com/file/sg-11134201-822zq-mi57tr0xy6tf49",
+      "alt_text": "Corsair Vengeance DDR5 32GB 6000MHz",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 70,
+      "product_id": 52,
+      "image_url": "https://os-jo.com/image/cache/catalog/products/Storage/Internal/Renegade-1TB-GEN4/1TBFURY-1200x1200-1200x630.jpg",
+      "alt_text": "Kingston FURY Renegade NVMe 1TB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 71,
+      "product_id": 53,
+      "image_url": "https://cdn.atacadoconnect.com/produtos/1245974/ssd-m-2-samsung-990-evo-2tb-nvme-pcie-4-0-mz-v9e2t0b-am-1245974-43163.webp",
+      "alt_text": "Samsung 990 EVO NVMe 2TB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 72,
+      "product_id": 54,
+      "image_url": "https://down-sg.img.susercontent.com/file/my-11134207-7r98w-m07n1vmnsgg4fe",
+      "alt_text": "ASUS TUF Gaming B650-PLUS WiFi",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 73,
+      "product_id": 55,
+      "image_url": "https://service.pcconnection.com/images/inhouse/9B37F09F-8797-487D-AC6A-22DE83E9F43D.jpg",
+      "alt_text": "Logitech MX Master 3S",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 74,
+      "product_id": 56,
+      "image_url": "https://down-ph.img.susercontent.com/file/eea0ee5c6dd8d81254b7a30f8acdcb77",
+      "alt_text": "Keychron K8 Pro RGB Hot-swap",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 75,
+      "product_id": 57,
+      "image_url": "https://img.pchome.com.tw/cs/items/DCBF00A900H3VGJ/000001_1762272155.jpg",
+      "alt_text": "Razer DeathAdder V3 có dây",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 76,
+      "product_id": 58,
+      "image_url": "https://resource.logitech.com/w_1200,h_630,c_limit,q_auto,f_auto,dpr_1.0/content/dam/logitech/en/products/webcams/brio/brio-og-image-new.jpg",
+      "alt_text": "Logitech Brio 4K Webcam",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 77,
+      "product_id": 59,
+      "image_url": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/107/MTA-145674647/hyperx_hyperx_alloy_origins_core_keyboard_-_pbt_keycaps_full05_lgi2lwc8.jpg",
+      "alt_text": "HyperX Alloy Origins Core TKL",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 78,
+      "product_id": 60,
+      "image_url": "https://down-my.img.susercontent.com/file/my-11134207-23020-pwng7s80annv07",
+      "alt_text": "Anker 737 Power Bank 24,000mAh 140W",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 79,
+      "product_id": 61,
+      "image_url": "https://www.costco.com.au/medias/sys_master/images/h21/he6/257065522266142.jpg",
+      "alt_text": "Anker Nano II 65W USB-C Charger",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 80,
+      "product_id": 62,
+      "image_url": "https://fstudio.vtexassets.com/arquivos/ids/898972/Apple-Watch-SE2-GPS-Midnight.0.jpg?v=637989342164330000",
+      "alt_text": "Apple Watch SE 2 GPS 40mm",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 81,
+      "product_id": 63,
+      "image_url": "https://jumbosouq.com/_next/image?q=75&url=https%3A%2F%2Fadmin.js.qa%2Fmedia%2Fcatalog%2Fproduct%2Fcache%2Fad992bc691f4810f5e4a3ed19a3544f2%2F6%2F0%2F603001000005807_1.jpg&w=3840",
+      "alt_text": "SanDisk Extreme Portable SSD 1TB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 82,
+      "product_id": 64,
+      "image_url": "https://item.tscimg.ca/TSC/7/73/732/0x0/732137.jpg?impolicy=XL",
+      "alt_text": "Anker MagGo 3-in-1 Qi2 Charging Station",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 83,
+      "product_id": 65,
+      "image_url": "https://www.buykarlo.pk/wp-content/uploads/2025/02/apple_airpods_4_bt_53v_with_anc_usb-c__wireless_charging_case.jpg",
+      "alt_text": "Apple AirPods 4 chống ồn chủ động",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 84,
+      "product_id": 66,
+      "image_url": "https://img.pccomponentes.com/articles/1074/10749094/20-jbl-flip-6-altavoz-bluetooth-portatil-resistente-al-agua-polvo-negro-comprar.jpg",
+      "alt_text": "JBL Flip 6 Bluetooth Speaker",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 106,
+      "product_id": 67,
+      "image_url": "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/472443ce-9745-499f-afac-d5ca85dce986.jpg",
+      "alt_text": "Bose QuietComfort Ultra Headphones",
+      "sort_order": 0,
+      "created_at": "2026-11-30T01:08:56.000Z"
+    },
+    {
+      "id": 156,
+      "product_id": 67,
+      "image_url": "/uploads/products/81a7bf46-c0ae-4e47-83e9-2890c6e6988e.webp",
+      "alt_text": "Bose QuietComfort Ultra Headphones",
+      "sort_order": 0,
+      "created_at": "2026-11-29T18:08:56.000Z"
+    },
+    {
+      "id": 107,
+      "product_id": 67,
+      "image_url": "/uploads/products/337dd105-167c-4934-a8aa-0812889af041.webp",
+      "alt_text": "Bose QuietComfort Ultra Headphones",
+      "sort_order": 1,
+      "created_at": "2026-11-30T01:08:56.000Z"
+    },
+    {
+      "id": 86,
+      "product_id": 68,
+      "image_url": "https://rukmini1.flixcart.com/image/1500/1500/xif0q/headphone/p/2/v/wf-1000xm5-sony-enriched-transparent-original-imagtak4zdhzhffc.png?q=70",
+      "alt_text": "Sony WF-1000XM5 True Wireless",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:35.000Z"
+    },
+    {
+      "id": 87,
+      "product_id": 69,
+      "image_url": "https://shoppy.hkbn.net/cdn/shop/files/MarshallEmbertonIICream_1000x1000_1_359b7a59-839e-41e6-a431-1c14c5cf138c_800x.jpg?v=1706022965",
+      "alt_text": "Marshall Emberton II Bluetooth Speaker",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:36.000Z"
+    },
+    {
+      "id": 88,
+      "product_id": 70,
+      "image_url": "https://cf.shopee.sg/file/bc574a77468bc33613568167ec65e6a7",
+      "alt_text": "Logitech Z407 Bluetooth Computer Speakers",
+      "sort_order": 0,
+      "created_at": "2026-11-30T00:44:36.000Z"
+    },
+    {
+      "id": 191,
+      "product_id": 73,
+      "image_url": "uploads/products/6a4d0854-1c47-4732-ae7c-0b8093c5083e.webp",
+      "alt_text": "ASUS ROG Zephyrus G14",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:36:47.000Z"
+    },
+    {
+      "id": 192,
+      "product_id": 73,
+      "image_url": "uploads/products/112cc193-b94d-4cad-9b72-ad596fd13bf8.webp",
+      "alt_text": "ASUS ROG Zephyrus G14",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:36:47.000Z"
+    },
+    {
+      "id": 193,
+      "product_id": 73,
+      "image_url": "uploads/products/0145a153-c1a2-4b2b-84fb-3eab724842c5.webp",
+      "alt_text": "ASUS ROG Zephyrus G14",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:36:47.000Z"
+    },
+    {
+      "id": 194,
+      "product_id": 74,
+      "image_url": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=85",
+      "alt_text": "Sony WH-1000XM5",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:38:21.000Z"
+    },
+    {
+      "id": 195,
+      "product_id": 74,
+      "image_url": "uploads/products/05c2d909-53f8-4953-ba84-1835fb476fac.webp",
+      "alt_text": "Sony WH-1000XM5",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:38:21.000Z"
+    },
+    {
+      "id": 196,
+      "product_id": 74,
+      "image_url": "uploads/products/7cdb1525-522c-48f9-a3f7-7e88cf84246f.webp",
+      "alt_text": "Sony WH-1000XM5",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:38:21.000Z"
+    },
+    {
+      "id": 197,
+      "product_id": 74,
+      "image_url": "uploads/products/4f9c3956-e54e-43b9-a105-2720f08eccd9.webp",
+      "alt_text": "Sony WH-1000XM5",
+      "sort_order": 3,
+      "created_at": "2026-11-30T07:38:21.000Z"
+    },
+    {
+      "id": 198,
+      "product_id": 76,
+      "image_url": "uploads/products/a02e90c4-3723-4b91-ab4e-6a0725280867.webp",
+      "alt_text": "Dell UltraSharp 27 4K",
+      "sort_order": 0,
+      "created_at": "2026-11-30T07:41:27.000Z"
+    },
+    {
+      "id": 199,
+      "product_id": 76,
+      "image_url": "uploads/products/54a2ec81-19b6-4ff3-b6a6-79bb80ffa52e.webp",
+      "alt_text": "Dell UltraSharp 27 4K",
+      "sort_order": 1,
+      "created_at": "2026-11-30T07:41:27.000Z"
+    },
+    {
+      "id": 200,
+      "product_id": 76,
+      "image_url": "uploads/products/52d6a7aa-8ae6-45ca-9327-50e82dfd7ce0.webp",
+      "alt_text": "Dell UltraSharp 27 4K",
+      "sort_order": 2,
+      "created_at": "2026-11-30T07:41:27.000Z"
+    },
+    {
+      "id": 154,
+      "product_id": 77,
+      "image_url": "https://p1-ofp.static.pub/ShareResource/optimized/pdp/yoga/yoga-slim-series/len101y0053/lenovo-yoga-slim-7i-gen-10-aura-edition-14-intel.hero.208e02195d80636b.png",
+      "alt_text": "Lenovo Yoga Slim 7i Aura Edition 14",
+      "sort_order": 0,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    },
+    {
+      "id": 155,
+      "product_id": 92,
+      "image_url": "https://image-us.samsung.com/SamsungUS/home/my-assets/09192024/1_Tab_S10_Plus_Moonstone_Blue_Combo_Gallery-1600x1200.jpg",
+      "alt_text": "Samsung Galaxy Tab S10+ 256GB",
+      "sort_order": 0,
+      "created_at": "2026-11-30T06:12:13.000Z"
+    }
+  ],
+  "verified": [
+    {
+      "id": 5,
+      "slug": "sony-wh-1000xm5-chong-on",
+      "model": "Sony WH-1000XM5 chống ồn",
+      "candidate": "whxm5"
+    },
+    {
+      "id": 7,
+      "slug": "samsung-galaxy-s24-ultra-256gb",
+      "model": "Samsung Galaxy S24 Ultra 256GB",
+      "candidate": "ultra5"
+    },
+    {
+      "id": 12,
+      "slug": "samsung-galaxy-tab-s9-fe-128gb",
+      "model": "Samsung Galaxy Tab S9 FE 128GB",
+      "candidate": "s94"
+    },
+    {
+      "id": 28,
+      "slug": "samsung-galaxy-s24-fe-256gb",
+      "model": "Samsung Galaxy S24 FE 256GB",
+      "candidate": "fe7"
+    },
+    {
+      "id": 41,
+      "slug": "samsung-galaxy-tab-a9-plus-128gb-wifi",
+      "model": "Samsung Galaxy Tab A9+ 128GB Wi-Fi",
+      "candidate": "a91"
+    },
+    {
+      "id": 53,
+      "slug": "samsung-990-evo-nvme-2tb",
+      "model": "Samsung 990 EVO NVMe 2TB",
+      "candidate": "ssd2"
+    },
+    {
+      "id": 74,
+      "slug": "sony-wh-1000xm5",
+      "model": "Sony WH-1000XM5",
+      "candidate": "whxm5"
+    }
+  ]
+}

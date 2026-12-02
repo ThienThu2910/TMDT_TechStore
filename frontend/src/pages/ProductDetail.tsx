@@ -8,7 +8,7 @@ import { useStore } from '../store'
 import { api } from '../api'
 import { flyToCart } from '../hooks'
 import { ProductDrawer } from './AdminSections'
-import ProductImage from '../ProductImage'
+import ProductImage, { productImageSrc, productPhotoCredits } from '../ProductImage'
 
 /**
  * Vỏ ngoài: dùng `key={id}` để mỗi sản phẩm là một thể hiện riêng.
@@ -26,6 +26,7 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
   const scroller = useRef<HTMLDivElement>(null)
   const galleryImages = images.length ? images : ['']
   const n = galleryImages.length
+  const credit = productPhotoCredits[productImageSrc(galleryImages[i])]
   const go = (k: number) => { const el = scroller.current; if (el) el.scrollTo({ left: ((k + n) % n) * el.clientWidth, behavior: 'smooth' }) }
   const onScroll = () => { const el = scroller.current; if (!el) return; const k = Math.round(el.scrollLeft / el.clientWidth); if (k !== i) { setI(k); onIndex(k) } }
   const key = (e: KeyboardEvent) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1) } }
@@ -48,6 +49,12 @@ function Gallery({ images, name, frameRef, onIndex }: { images: string[]; name: 
           </>
         )}
       </div>
+      {credit && (
+        <p className="mt-2 text-xs text-ink-2">
+          Ảnh gốc của <a className="underline" href={credit.source}>{credit.author}</a>
+          {credit.license && <> · <a className="underline" href={credit.license}>CC BY-NC-SA 3.0</a></>}
+        </p>
+      )}
       {n > 1 && (
         <div className="mt-2 flex gap-2 overflow-x-auto pb-1 sm:mt-3">
           {galleryImages.map((s, k) => (

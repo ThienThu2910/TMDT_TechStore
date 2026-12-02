@@ -1,0 +1,97 @@
+1 Laptop chụp từ sau, nắp trơn, không đọc được mã máy.
+2 MacBook viền dày đời cũ với dòng chữ MacBook Pro dưới màn hình, thiếu phần khuyết của các MacBook M3 trong danh mục.
+3 Góc bàn với máy tính ở xa, mặt máy tối và thiếu dấu hiệu nhận dạng.
+4 Hình điện thoại mặt trước với tai thỏ liền viền trên. iPhone 16 và 16 Pro Max dùng Dynamic Island tách khỏi viền.
+5 Màn hình khóa iOS có tai thỏ liền viền. Sai cả iPhone 16 lẫn Galaxy S24 Ultra đang dùng ảnh này.
+6 Tablet chạy giao diện iPadOS, chụp trên bàn. Không đọc được model hoặc kích thước.
+7 Tablet với màn hình chính iPadOS và dock, đặt nằm ngang. Không phù hợp cho Samsung Tab.
+8 Tablet nhìn chéo với hình nền rực màu, không đọc được model.
+9 Ảnh cả bàn làm việc, màn hình phong cảnh và loa hai bên, không thấy mã màn hình.
+10 Góc máy tính chơi game dưới đèn xanh; thiếu nhãn model của màn hình.
+11 Màn hình chụp từ xa trong góc làm việc, không thấy nhãn hay model.
+12 Tai nghe chụp thẳng màu tối, không xác định được model bằng hình dáng này.
+13 Tai nghe chụp tai trên nền vàng. AirPods Pro là tai nghe nhét tai.
+14 Tai nghe chụp tai màu kem, không phù hợp với sản phẩm tai nghe nhét tai AirPods Pro.
+15 Ảnh cắt cận một phần màn hình điện thoại, không nhìn được vỏ, camera hay tên máy.
+16 Laptop sẫm màu màn hình hoa văn, chưa xác minh được model.
+17 Logo Apple sáng trên nắp laptop, khác hãng với ASUS và Dell. Thiết kế logo sáng cũng không thuộc MacBook Air M3.
+18 Mặt sau iPhone có ba camera, góc chụp không phân biệt được dung lượng hoặc thế hệ.
+19 Máy tính nguyên khối Apple, logo quả táo ở cằm máy; sai cả hai ánh xạ màn hình rời Dell và Samsung.
+20-21 Hai góc của laptop vỏ sẫm (toàn cảnh và cụm phím); chưa có chứng cứ xác định M3 và cấu hình.
+22-23 Điện thoại sáng màu, mặt trước có Dynamic Island; ảnh không thể hiện dung lượng.
+24-25 Tablet xanh nhạt, mặt lưng một camera; góc nhìn không phân biệt được chip.
+26-28 Màn hình rời, góc chính diện/lưng/nghiêng; không thấy tem U2723QE.
+29 Ảnh tai nghe màu đen nhìn nghiêng; độ phân giải nhỏ, không thấy mã.
+30-31 Laptop có màn hình họa tiết tối và góc nhìn từ trên, không thể đọc cấu hình.
+32-33 Điện thoại nhiều camera rời ở lưng, có hai màu giữa các góc. Nguồn tệp local chưa có dấu vết tác giả.
+34 Trên ảnh ghi LG UltraGear G5 27, FHD 1920×1080, 200 Hz; sai cấu hình 2K 165 Hz trong dữ liệu.
+35-36 Mặt sau và góc cạnh màn hình rời. Không có tem chứng minh độ phân giải hoặc tần số.
+37-38 Laptop có biểu trưng ROG, không nhìn thấy nhãn model hoặc cấu hình RTX.
+39-40 Laptop mỏng với hai thiết kế/màu, thiếu bằng chứng xác định cùng XPS 9340.
+41 Điện thoại ba camera, màu sẫm, trước và sau trên nền trắng. Không thể đọc dung lượng.
+42 Ảnh quảng cáo Apple Intelligence, bố cục cắt thân điện thoại.
+43 Ảnh ghép các góc của máy tính bảng bạc xanh, một camera sau. Không xác định bộ nhớ.
+44-45 Màn hình chơi game với chân chữ V, thiếu mã phần cứng.
+46 Banner AirPods Pro 2 có khẩu hiệu quảng cáo và phần vỏ tối.
+47-48 Tai nghe nhét tai thân trắng; không thấy cổng USB-C trên hộp để phân biệt phiên bản.
+49,51 Laptop màu sẫm, ảnh bàn phím và mặt trước, kích thước nhỏ; chưa chứng minh đời chip.
+50 Laptop Apple đời dùng logo sáng; không phù hợp MacBook Air M3.
+52,54 Điện thoại dòng Pro; số camera hoặc hình nền không xác định được thế hệ và bộ nhớ.
+53 Lưng Apple màu bạc ba camera; thiếu chứng cứ đời máy hoặc dung lượng.
+55 Tablet nằm cạnh bút, chụp phía trước; không đủ để xác định chip M2.
+56-57 Laptop dùng hình nền tím; ảnh nhỏ, chưa đối chiếu được mã cấu hình Lenovo.
+58-60 Laptop bạc có logo HP ở một góc, không đủ bằng chứng cấu hình Pavilion Plus 14 OLED.
+61 Ảnh vuông có logo người bán, bảng thông số và chữ khuyến mại nổi bật.
+62-63 Màn hình laptop hiển thị dòng chữ Swift Go 14 AI; cần xác nhận chính xác mã SFG14 và CPU.
+64 Laptop vỏ xanh nhìn chếch trên nền trắng; không đọc được mã UX3405.
+65-66 Khung ảnh quảng cáo laptop có logo nhà bán và thông tin tiếp thị.
+67 Laptop nhìn chính diện; ảnh không có nhãn xác định 7440.
+68-69 Điện thoại có cụm ba camera rời hoặc chỉ mặt trước; không tự xác nhận dung lượng.
+70 Hình máy ghi 14T Pro và 512GB trên màn hình, vẫn phải xác minh nguồn trước khi dùng.
+71-73 Điện thoại dạng thanh camera ngang với nhiều màu và nền khác nhau; phiên bản cần được xác minh bằng nguồn.
+74 Có logo cửa hàng, tên Redmi Note 13 Pro+ 5G trên ảnh; loại vì ảnh có dấu người bán.
+75 Điện thoại màu sáng có ba cụm camera rời, không nhìn thấy mã máy.
+76 Điện thoại OPPO trước và sau; cần mã máy để phân biệt Reno12.
+77-78 Điện thoại màu xanh có cụm camera tròn; không xác định bộ nhớ từ ngoại hình.
+79-81 Redmi màu đen hoặc xanh với hai vòng camera lớn; dung lượng không hiện trên thiết bị.
+82 Trên ảnh có chữ Galaxy Tab S12 Ultra; sản phẩm được gán là Galaxy Tab S10+.
+83,135 Tablet màu xám, mặt sau có hai camera và rãnh bút. Chưa có chuỗi bằng chứng cho dung lượng và phiên bản.
+84 Tablet mặt trước ghi Xiaomi Pad 6S Pro 12.4; không xác minh được dung lượng từ ảnh.
+85-86 Tablet có hai vòng camera xếp dọc, khác hình dáng cụm camera trên ảnh chính của cùng ánh xạ; cần xác minh thế hệ.
+87-89 Tablet Lenovo kèm ảnh bút/bàn phím tháo rời; cần kiểm tra SKU và phụ kiện đi kèm.
+90 Ảnh bốn màu máy có tiêu đề 128GB WiFi và tên model chèn trên ảnh.
+91 Tablet kèm bút, màn hình có thông tin PaperMatte; cần đối chiếu năm ra mắt.
+92 Bảng quảng cáo Tab A9+ với chữ và quà tặng.
+93 Ảnh màn hình quá nhỏ giữa nền trắng rộng, không đọc được mã phía sau.
+94 Ảnh UltraFine có logo cửa hàng, biểu tượng bảo hành và khung quảng cáo.
+95 Màn hình chân chữ V có vòng tròn đỏ ở giữa, chưa xác minh được mã AOC.
+96 Ảnh màn hình nhỏ độ phân giải 400×400.
+97 Màn hình BenQ với logo và hình nền màu, chân đứng vuông; chưa chứng minh PD2705U.
+98 Trên ảnh có nội dung tiếp thị dày đặc quanh màn hình Acer.
+99 Màn hình và chân đỡ trên nền trắng; thiết kế không chứng minh mã.
+100 Hộp và card hai quạt MSI; cần đối chiếu hậu tố OC và đúng bản SUPER.
+101-102 Hình có logo nhà bán và bảng giới thiệu sản phẩm, không phù hợp làm ảnh danh mục.
+103 Bao bì Kingston FURY Renegade chiếm phần lớn khung; chưa xác nhận biến thể tản nhiệt.
+104 Nhìn rõ nhãn Samsung 990 EVO 2TB, hình bo mạch M.2 và chân tiếp xúc. Tệp đến từ nguồn bán lẻ, chưa xác định quyền cho tệp này.
+105 Hình ghép bo mạch và khung quảng cáo cửa hàng.
+106 Có hộp MX Master 3S và chuột màu sáng bên cạnh phụ kiện; cần xác minh SKU và quyền sử dụng.
+107,110,111,123 Có logo cửa hàng hoặc khung quảng cáo phủ hình sản phẩm.
+108 Chuột đen ghi DeathAdder V3, có dây chạy khỏi đầu chuột; chưa có quyền dùng tệp nguồn.
+109 Webcam có logo Logi, chèn trên màn hình; ảnh kèm dải Performance Overview.
+112 Củ sạc Anker màu xám, một cổng USB-C; mặt bên ghi Nano II 65W. Cần xác minh kiểu chân cắm và quyền sử dụng tệp Costco.
+113 Đồng hồ Apple dây đen; kích thước vỏ và thế hệ khó phân biệt bằng ảnh.
+114 Hình ổ ngoài SanDisk cùng chữ giới thiệu 1TB trên nền.
+115 Đế sạc trắng trên bàn, hiển thị các thiết bị minh họa; có nhiều kiểu 3-trong-1.
+116 Tai nghe dạng mở và hộp, có chữ ACTIVE NOISE CANCELLATION trên ảnh; cần xác nhận liên kết tới SKU.
+117 Loa hình trụ đen mang logo JBL, góc nhìn không cho biết thế hệ.
+118-120 Tai nghe chụp tai màu đỏ hoặc đen, chưa đủ bằng chứng phân biệt thế hệ QC Ultra.
+121 Hai tai nghe nhét tai và hộp sạc sáng màu, chưa xác nhận SKU và quyền sử dụng tệp.
+122 Loa Marshall vỏ kem, lưới tối. Mặt trước không đủ bằng chứng phân biệt thế hệ.
+124-126 Laptop có logo ROG hoặc nắp chụp từ phía sau, cấu hình cụ thể chưa xác định.
+127-130 Tai nghe chụp tai nhiều màu/kiểu khớp nối, cần đối chiếu mã từng chiếc.
+131 Chính ảnh ghi ViewFinity S7, sai hãng và dòng so với Dell UltraSharp.
+132 Góc cạnh màn hình; không thấy nhãn nhận dạng, chưa chứng minh có quan hệ với ảnh ViewFinity.
+133 Màn hình chân đế bạc, không thể khẳng định model từ hình nền.
+134 Laptop bàn phím hồng, không có mã máy hoặc chuỗi nguồn cho tệp.
+136 Laptop vỏ xám ở bối cảnh ngoài trời, không đủ bằng chứng đúng ASUS.
+137 Máy tính nguyên khối Apple với logo ở cằm. Sai ánh xạ màn hình rời Dell UltraSharp.
