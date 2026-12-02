@@ -95,7 +95,7 @@ export default function Account() {
           <div aria-hidden className="absolute inset-0" style={{ background: 'radial-gradient(70% 55% at 8% 4%, rgba(91,140,255,.5), transparent), radial-gradient(70% 55% at 95% 100%, rgba(255,106,61,.36), transparent), radial-gradient(60% 50% at 90% 15%, rgba(139,92,246,.34), transparent)' }} />
           <div className="relative"><Logo dark /></div>
           <div className="relative"><h2 className="display text-4xl !leading-[1.02]">Technology<br />for <span className="text-grad">Life.</span></h2><p className="mt-4 text-panel-ink/70">Đăng nhập để theo dõi đơn hàng, lưu sản phẩm yêu thích và nhận ưu đãi dành riêng cho bạn.</p></div>
-          <p className="relative text-xs text-panel-ink/55">Demo — quản trị: admin@techstore.vn / Admin123!<br />Khách hàng: khach@techstore.vn / Khach123!</p>
+          {import.meta.env.DEV && <p className="relative text-xs text-panel-ink/55">Demo — quản trị: admin@techstore.vn / Admin123!<br />Khách hàng: khach@techstore.vn / Khach123!</p>}
         </div>
         <div className="min-w-0 p-4 sm:p-7 lg:p-10">
           {sp.get('next') && <p className="mb-4 rounded-xl bg-brand-50 px-4 py-3 text-sm text-brand-600">Vui lòng đăng nhập để tiếp tục.</p>}
@@ -110,7 +110,7 @@ export default function Account() {
               {(fp) => <div className="relative"><input {...fp} type={show ? 'text' : 'password'} className="input pr-11" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /><button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} aria-pressed={show} className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-3 hover:text-ink">{show ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>}
             </Field>
             <button className="btn btn-primary btn-lg w-full" disabled={busy}>{busy ? <LoaderCircle size={18} className="animate-spin" /> : mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}</button>
-            {mode === 'login' && (
+            {import.meta.env.DEV && mode === 'login' && (
               <div className="grid grid-cols-2 gap-2">
                 <button type="button" className="btn btn-secondary btn-sm" onClick={demo('khach@techstore.vn', 'Khach123!')}><Sparkles size={14} />Khách demo</button>
                 <button type="button" className="btn btn-secondary btn-sm" onClick={demo('admin@techstore.vn', 'Admin123!')}><ShieldCheck size={14} />Quản trị demo</button>

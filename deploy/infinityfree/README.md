@@ -2,12 +2,39 @@
 
 Gói này giữ giao diện React/Vite đã build tĩnh và thay backend Express/Node bằng PHP + MySQL. Bản local chạy Node.js không bị thay đổi.
 
+## Đăng nhập lần đầu trên InfinityFree
+
+Nếu giao diện cũ gợi ý `admin@techstore.vn` hoặc `khach@techstore.vn`, đó là tài khoản mẫu của bản local. Gói SQL cho InfinityFree tạo bảng `users` trống. Bạn có thể tạo tài khoản ngay cả khi website vẫn hiển thị các nút demo.
+
+1. Trên website đã triển khai, chọn **Tài khoản → Tạo tài khoản**. Đăng ký bằng email của bạn và mật khẩu riêng từ 8 ký tự. Nếu đã có tài khoản trên website, hãy đăng nhập bằng tài khoản đó.
+2. Nếu cần quyền quản trị, hãy đăng xuất rồi đăng nhập lại để xác nhận bạn dùng được tài khoản vừa chọn. Trong phpMyAdmin, chọn đúng database ghi ở `DB_NAME` trong `htdocs/api/config.php`. Mở tab **SQL**, thay `EMAIL_CUA_BAN` bằng email vừa đăng nhập thành công rồi chạy lệnh sau.
+
+   ```sql
+   UPDATE users SET role = 'admin' WHERE email = 'EMAIL_CUA_BAN' AND role = 'customer';
+   ```
+
+3. Sau khi cấp quyền, đăng xuất rồi đăng nhập lại và mở **Tài khoản → Trang quản trị**.
+
+## Sửa lỗi “Phiên đăng nhập đã hết hạn” ngay sau khi đăng nhập
+
+Nếu `POST /api/auth/login` trả về 200 nhưng `PUT /api/wishlist` hoặc `GET /api/auth/me` trả về 401 với thông báo “Vui lòng đăng nhập.”, hãy cập nhật `.htaccess` ở **thư mục gốc của website**. Giao diện gửi mã phiên trong header `Authorization`. Quy tắc dưới đây chuyển header đó đến PHP khi Apache dùng CGI/FastCGI.
+
+1. Mở File Manager của đúng tên miền và chỉnh sửa `htdocs/.htaccess` (cùng thư mục với `index.html`).
+2. Ngay sau `RewriteBase /` và trước quy tắc chuyển yêu cầu đến `api/index.php`, thêm hai dòng sau rồi lưu. Tệp `.htaccess` trong gói triển khai mới đã có hai dòng này.
+
+   ```apache
+   RewriteCond %{HTTP:Authorization} ^Bearer[[:space:]] [NC]
+   RewriteRule ^api(?:/|$) - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+   ```
+
+3. Đăng nhập lại bằng tài khoản hiện có, mở **Tài khoản** rồi tải lại trang. Tên khách hàng vẫn hiển thị. Với quản trị viên, mở thêm **Trang quản trị** để kiểm tra.
+
 ## Cập nhật giao diện trên website đang chạy
 
 1. Giải nén `techstore-infinityfree-giao-dien.zip` trên máy. Bên trong có thư mục `assets` và tệp `index.html`.
 2. Trong InfinityFree, mở **File Manager** và vào thư mục của tên miền. Với cửa hàng hiện tại, thư mục là `altf4-tech.site.je/htdocs`, nơi đã có `index.html` và `api`.
 3. Mở `htdocs/assets` rồi tải tất cả các tệp trong thư mục `assets` vừa giải nén vào đó. Giữ các tệp cũ để khách đang mở trang vẫn dùng được phiên bản trước.
-4. Quay lên `htdocs`. Tải `index.html` mới vào đây và chọn **Overwrite** khi được hỏi. Mở trang chủ, nhấn **Ctrl + F5** và kiểm tra mục **Mua theo danh mục**. Điện thoại hiển thị hai ô mỗi hàng.
+4. Quay lên `htdocs`. Tải `index.html` mới vào đây và chọn **Overwrite** khi được hỏi. Nhấn **Ctrl + F5** và mở **Tài khoản** để kiểm tra. Trang đăng nhập của bản triển khai chỉ hiển thị biểu mẫu đăng nhập và tab **Tạo tài khoản**.
 
 ## Sửa lỗi dấu hỏi trên website đang chạy
 
@@ -37,13 +64,7 @@ Tệp sửa chuyển các bảng sang `utf8mb4` và đối chiếu từng trư�
 6. Trong File Manager, sao chép `api/config.php.example` thành `api/config.php`. Điền thông tin DB chính xác. Đặt `JWT_SECRET` thành chuỗi bí mật ngẫu nhiên riêng, tối thiểu 32 ký tự. Không chia sẻ hoặc đăng file này.
 7. Mở `https://thutt.id.vn/api/health`. Khi đã cấu hình đúng, phản hồi JSON phải báo `success: true`, `db: connected`.
 8. Mở trang chủ, thử tải danh mục/sản phẩm, đăng ký một tài khoản của bạn, đăng nhập, thêm giỏ hàng và tạo thử đơn COD.
-9. Để tài khoản của bạn thành quản trị viên: đăng ký tài khoản trên website trước; trong phpMyAdmin chạy câu lệnh dưới đây với email vừa đăng ký, rồi đăng xuất/đăng nhập lại:
-
-   ```sql
-   UPDATE users SET role = 'admin' WHERE email = 'EMAIL_CUA_BAN' AND role = 'customer';
-   ```
-
-   Chỉ chạy câu lệnh với email thuộc quyền kiểm soát của bạn. Không có mật khẩu quản trị demo trong gói.
+9. Để cấp quyền quản trị cho tài khoản của bạn, làm theo mục [Đăng nhập lần đầu trên InfinityFree](#đăng-nhập-lần-đầu-trên-infinityfree).
 
 ## Giới hạn cần biết
 

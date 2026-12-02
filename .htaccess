@@ -7,6 +7,10 @@ Options -Indexes
 RewriteEngine On
 RewriteBase /
 
+# Forward the bearer token to PHP when the API runs through CGI/FastCGI.
+RewriteCond %{HTTP:Authorization} ^Bearer[[:space:]] [NC]
+RewriteRule ^api(?:/|$) - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
 # Keep the PHP front controller from being rewritten to itself.
 RewriteRule ^api/index\.php$ - [L]
 
