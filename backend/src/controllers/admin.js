@@ -7,6 +7,7 @@ import { fail, int, ok, slugify, str } from '../utils/http.js'
 import { MAX_PRODUCT_IMAGE_BYTES, localProductImageFilename, validateProductImage } from '../utils/productImages.js'
 import { fetchProduct, fetchProducts } from '../services/products.js'
 import { NEXT_STATUS, cancelOrderTx, serializeOrders, withTransaction } from '../services/orders.js'
+import { isTransfer, readTransfers } from '../services/transfers.js'
 
 const PRODUCT_IMAGE_DIR = fileURLToPath(new URL('../../../uploads/products/', import.meta.url))
 
@@ -71,10 +72,15 @@ export async function updateStatus(req, res) {
       await cancelOrderTx(conn, o, req.user.id, 'Quản trị viên hủy đơn')
       return
     }
+    if (isTransfer(o.payment_method)) {
+      const [payment] = await readTransfers(conn, [id])
+      const requiredStatus = o.payment_method === 'DEMO_QR' ? 'simulated' : 'paid'
+      if (payment?.status !== requiredStatus) throw fail(409, 'Chỉ có thể xử lý đơn sau khi đã xác nhận thanh toán.')
+    }
     await conn.query('UPDATE orders SET status = ? WHERE id = ?', [next, id])
     await conn.query('INSERT INTO order_status_history (order_id, status, note, changed_by) VALUES (?, ?, ?, ?)', [id, next, 'Cập nhật bởi quản trị viên', req.user.id])
     if (next === 'delivered') {
-      await conn.query("UPDATE payments SET status = 'paid', paid_at = NOW() WHERE order_id = ? AND status IN ('pending','simulated')", [id])
+      await conn.query("UPDATE payments SET status = 'paid', paid_at = NOW() WHERE order_id = ? AND method IN ('COD','SIMULATED') AND status IN ('pending','simulated')", [id])
     }
   })
   const [rows] = await pool.query(`${ORDER_SELECT} WHERE o.id = ?`, [id])

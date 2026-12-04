@@ -1,6 +1,7 @@
 import pool from '../config/db.js'
 import { PHONE_RE, fail, int, ok, str } from '../utils/http.js'
 import { cancelOrderTx, evaluateCoupon, serializeOrders, withTransaction } from '../services/orders.js'
+import { addTransfer, transferAvailable } from '../services/transfers.js'
 
 /** Đặt hàng: giá và tồn kho luôn lấy từ database (không tin giá do trình duyệt gửi), toàn bộ nằm trong một transaction. */
 export async function create(req, res) {
@@ -9,7 +10,15 @@ export async function create(req, res) {
   if (!PHONE_RE.test(phone)) throw fail(400, 'Số điện thoại không hợp lệ.')
   const address = str(req.body.address, 'Địa chỉ giao hàng', { min: 8, max: 700 })
   const note = typeof req.body.note === 'string' ? req.body.note.trim().slice(0, 500) : ''
-  const method = req.body.payment === 'SIMULATED' ? 'SIMULATED' : 'COD'
+  const method = req.body.payment ?? 'COD'
+  const checkoutId = req.body.checkoutId ?? null
+  if (checkoutId !== null && (typeof checkoutId !== 'string' || !/^[0-9a-f]{32}$/i.test(checkoutId))) {
+    throw fail(400, 'Mã yêu cầu đặt hàng không hợp lệ.')
+  }
+  if (!['COD', 'VNPAY'].includes(method)) throw fail(400, 'Phương thức thanh toán không hợp lệ.')
+  if (method === 'VNPAY' && !transferAvailable(method)) {
+    throw fail(409, 'Cửa hàng chưa cấu hình phương thức thanh toán này.')
+  }
   const couponCode = typeof req.body.coupon === 'string' ? req.body.coupon.trim() : ''
 
   const items = req.body.items
@@ -23,8 +32,17 @@ export async function create(req, res) {
   const ids = [...qtyBy.keys()].sort((a, b) => a - b) // khóa theo thứ tự cố định để tránh deadlock
 
   const orderId = await withTransaction(async (conn) => {
-    const [active] = await conn.query("SELECT id FROM users WHERE id = ? AND status = 'active'", [req.user.id])
+    const deduplicate = method === 'VNPAY' && checkoutId !== null
+    const [active] = await conn.query("SELECT id FROM users WHERE id = ? AND status = 'active'" + (deduplicate ? ' FOR UPDATE' : ''), [req.user.id])
     if (!active[0]) throw fail(403, 'Tài khoản không hoạt động.')
+    if (deduplicate) {
+      const [[existing]] = await conn.query(`SELECT o.id, o.user_id, o.payment_method FROM order_transfers t
+        JOIN orders o ON o.id = t.order_id WHERE t.checkout_id = ?`, [checkoutId])
+      if (existing) {
+        if (existing.user_id !== req.user.id || existing.payment_method !== method) throw fail(409, 'Mã yêu cầu đặt hàng đã được sử dụng.')
+        return existing.id
+      }
+    }
 
     let subtotal = 0
     const lines = []
@@ -45,6 +63,9 @@ export async function create(req, res) {
       coupon = r.coupon
     }
     const total = subtotal - discount
+    if (method === 'VNPAY' && (!Number.isSafeInteger(total) || total <= 0 || total * 100 > 999999999999)) {
+      throw fail(400, 'Tổng tiền nằm ngoài phạm vi thanh toán VNPAY.')
+    }
 
     const [o] = await conn.query(
       `INSERT INTO orders (user_id, status, subtotal, discount_amount, total_amount, recipient_name, recipient_phone, shipping_address, note, payment_method)
@@ -61,7 +82,8 @@ export async function create(req, res) {
         [p.id, o.insertId, -qty, req.user.id])
     }
     await conn.query('INSERT INTO payments (order_id, method, amount, status) VALUES (?, ?, ?, ?)',
-      [o.insertId, method, total, method === 'COD' ? 'pending' : 'simulated'])
+      [o.insertId, method, total, 'pending'])
+    if (method === 'VNPAY') await addTransfer(conn, o.insertId, method, checkoutId)
     await conn.query("INSERT INTO order_status_history (order_id, status, note, changed_by) VALUES (?, 'pending', 'Đơn hàng được tạo', ?)", [o.insertId, req.user.id])
     if (coupon) {
       await conn.query('INSERT INTO coupon_usages (coupon_id, user_id, order_id, discount_amount) VALUES (?, ?, ?, ?)', [coupon.id, req.user.id, o.insertId, discount])

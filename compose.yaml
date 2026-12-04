@@ -1,0 +1,61 @@
+name: techstore-sandbox
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: techstore_db
+      MYSQL_USER: techstore
+      MYSQL_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env.local}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/techstore.sql:/docker-entrypoint-initdb.d/10-techstore.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'MYSQL_PWD="$$MYSQL_PASSWORD" mysql --protocol=tcp -h 127.0.0.1 -u"$$MYSQL_USER" "$$MYSQL_DATABASE" -Nse "SELECT 1 FROM orders LIMIT 1"']
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 30s
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${TECHSTORE_BIND_ADDRESS:-127.0.0.1}:5080:5000"
+    environment:
+      PORT: "5000"
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5080}
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: techstore_db
+      DB_USER: techstore
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:?Set DOCKER_DB_PASSWORD in .env.local}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env.local}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      VNPAY_TMN_CODE: ${VNPAY_TMN_CODE:-}
+      VNPAY_HASH_SECRET: ${VNPAY_HASH_SECRET:-}
+      VNPAY_PAY_URL: ${VNPAY_PAY_URL:-https://sandbox.vnpaytest.vn/paymentv2/vpcpay.html}
+      VNPAY_RETURN_URL: ${VNPAY_RETURN_URL:-http://localhost:5080/payments/vnpay/return}
+      BANK_NAME: ${BANK_NAME:-}
+      BANK_ACCOUNT_NUMBER: ${BANK_ACCOUNT_NUMBER:-}
+      BANK_ACCOUNT_HOLDER: ${BANK_ACCOUNT_HOLDER:-}
+      MOMO_PARTNER_CODE: ${MOMO_PARTNER_CODE:-}
+      MOMO_ACCESS_KEY: ${MOMO_ACCESS_KEY:-}
+      MOMO_SECRET_KEY: ${MOMO_SECRET_KEY:-}
+      MOMO_IPN_URL: ${MOMO_IPN_URL:-}
+      MOMO_SHOP_URL: ${MOMO_SHOP_URL:-http://localhost:5080}
+      DEMO_QR_ENABLED: "${DEMO_QR_ENABLED:-false}"
+      DEMO_QR_SHOP_URL: ${DEMO_QR_SHOP_URL:-}
+    volumes:
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mysql-data:
+  uploads:

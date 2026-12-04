@@ -15,6 +15,11 @@ JSON dùng camelCase; tiền tệ là số nguyên VND.
 | POST | `/newsletter` | `{ email }` — lưu email nhận ưu đãi |
 | POST | `/auth/register` | `{ name, email, password (≥ 8 ký tự) }` |
 | POST | `/auth/login` | `{ email, password }` |
+| POST | `/payments/momo/ipn` | Nhận thông báo MoMo ký HMAC-SHA256, kiểm tra đơn và số tiền. Trả HTTP 204 khi đã xử lý. |
+| GET | `/payments/vnpay/ipn` | Kiểm tra HMAC-SHA512, merchant, tham chiếu, số tiền, kết quả và trạng thái trước khi cập nhật. Trả JSON `RspCode`, `Message`. |
+| GET | `/payments/vnpay/return` | Đọc kết quả của lượt thanh toán từ các tham số có chữ ký. |
+| GET | `/payments/demo-qr/:id` | Xem mã đơn, số tiền và trạng thái với header `X-Demo-Token`. |
+| POST | `/payments/demo-qr/:id/confirm` | Xác nhận đơn `DEMO_QR` khi token đúng đơn, còn hạn và chế độ demo đang bật. |
 
 ## Cần đăng nhập
 | Method | Đường dẫn | Mô tả |
@@ -24,7 +29,12 @@ JSON dùng camelCase; tiền tệ là số nguyên VND.
 | POST | `/coupons/validate` | `{ code, subtotal }` → `{ code, description, discount }` |
 | GET · PUT | `/wishlist` | Xem danh sách mã sản phẩm · gộp `{ ids: [] }` |
 | PUT · DELETE | `/wishlist/:productId` | Thêm · bỏ |
-| POST | `/orders` | `{ items: [{ productId, qty }], customer, phone, address, note, payment: "COD" \| "SIMULATED", coupon? }` |
+| POST | `/orders` | `{ items: [{ productId, qty }], customer, phone, address, note, payment, coupon?, checkoutId? }`. Đơn mới nhận `COD` hoặc `VNPAY`. Các phương thức dùng `order_transfers` nhận cùng `checkoutId` (32 ký tự hex) khi thử lại cùng yêu cầu. |
+| POST | `/orders/:id/momo` | Mở hoặc tiếp tục phiên thanh toán của đơn, trả `{ payUrl }`. |
+| POST | `/orders/:id/vnpay` | Với đơn `VNPAY`, gửi `bankCode` bằng `VNPAYQR` hoặc `VNBANK`, nhận `payUrl` đã ký. |
+| GET | `/orders/:id/vnpay/history` | Lịch sử của chính chủ đơn, gồm mã lượt, thời điểm, số tiền, phương thức và kết quả IPN. |
+| POST | `/orders/:id/demo-qr` | Với đơn `DEMO_QR`, tạo mã mới và trả URL xác nhận kèm thời điểm hết hạn. |
+| POST | `/orders/:id/momo/status` | Đối chiếu kết quả trực tiếp với MoMo rồi trả đơn đã cập nhật. |
 | GET | `/orders` · `/orders/:id` | Đơn của chính mình |
 | POST | `/orders/:id/cancel` | Hủy đơn đang `pending` / `confirmed` (hoàn kho) |
 
@@ -33,6 +43,7 @@ JSON dùng camelCase; tiền tệ là số nguyên VND.
 |---|---|---|
 | GET | `/admin/dashboard` | KPI, doanh thu 7 ngày / 4 tuần, số đơn theo trạng thái, 5 đơn gần nhất |
 | GET | `/admin/orders` | Tất cả đơn (tối đa 500, mới nhất trước) |
+| POST | `/admin/orders/:id/bank-receipt` | Ghi nhận khoản chuyển sau khi đối chiếu sao kê, nhận `{ reference }` là mã giao dịch ngân hàng. |
 | PATCH | `/admin/orders/:id/status` | `{ status }` theo luồng: pending → confirmed → shipping → delivered; pending / confirmed → cancelled |
 | GET · POST | `/admin/products` | Danh sách (cả bản nháp / ngừng bán) + danh mục + thương hiệu · tạo sản phẩm |
 | PUT · DELETE | `/admin/products/:id` | Sửa · ngừng bán (không xóa cứng) |

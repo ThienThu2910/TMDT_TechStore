@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS orders (
   recipient_phone  VARCHAR(30) NOT NULL,
   shipping_address VARCHAR(700) NOT NULL,
   note             TEXT,
-  payment_method   ENUM('COD','SIMULATED') NOT NULL DEFAULT 'COD',
+  payment_method   ENUM('COD','SIMULATED','BANK_TRANSFER','MOMO','VNPAY','DEMO_QR') NOT NULL DEFAULT 'COD',
   cancelled_at     DATETIME,
   created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -176,7 +176,7 @@ CREATE TABLE IF NOT EXISTS order_items (
 CREATE TABLE IF NOT EXISTS payments (
   id              BIGINT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
   order_id        BIGINT UNSIGNED NOT NULL,
-  method          ENUM('COD','SIMULATED') NOT NULL,
+  method          ENUM('COD','SIMULATED','BANK_TRANSFER','MOMO','VNPAY','DEMO_QR') NOT NULL,
   amount          DECIMAL(14,2) NOT NULL,
   status          ENUM('pending','simulated','paid','failed','cancelled','refunded') NOT NULL DEFAULT 'pending',
   transaction_ref VARCHAR(190),
@@ -185,6 +185,47 @@ CREATE TABLE IF NOT EXISTS payments (
   updated_at      TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   INDEX idx_payments_order (order_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS order_transfers (
+  order_id BIGINT UNSIGNED PRIMARY KEY,
+  checkout_id CHAR(32) UNIQUE,
+  bank_name VARCHAR(160),
+  bank_account VARCHAR(64),
+  bank_holder VARCHAR(160),
+  bank_receipt VARCHAR(120) UNIQUE,
+  momo_id VARCHAR(50) UNIQUE,
+  pay_url TEXT,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS vnpay_attempts (
+  txn_ref VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+  order_id BIGINT UNSIGNED NOT NULL,
+  bank_code VARCHAR(12) NOT NULL,
+  status ENUM('pending','paid','failed') NOT NULL DEFAULT 'pending',
+  provider_txn VARCHAR(15) UNIQUE,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  INDEX idx_vnpay_order (order_id, status)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS vnpay_attempt_events (
+  txn_ref VARCHAR(100) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  event_type ENUM('created','paid','failed') NOT NULL,
+  amount DECIMAL(15,2) NOT NULL,
+  occurred_at TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  response_code CHAR(2),
+  transaction_status CHAR(2),
+  transaction_no VARCHAR(15),
+  PRIMARY KEY (txn_ref, event_type),
+  FOREIGN KEY (txn_ref) REFERENCES vnpay_attempts(txn_ref) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS demo_qr_tokens (
+  order_id BIGINT UNSIGNED PRIMARY KEY,
+  token_hash BINARY(32) NOT NULL,
+  expires_at_ms BIGINT UNSIGNED NOT NULL,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS reviews (

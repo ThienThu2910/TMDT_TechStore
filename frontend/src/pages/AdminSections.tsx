@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Archive, Download, ImagePlus, LoaderCircle, Lock, LockOpen, Plus, RotateCcw, Search, SquarePen, X } from 'lucide-react'
+import { Archive, Box, Coins, FileText, Eye, Download, ImagePlus, LoaderCircle, Lock, LockOpen, Plus, RotateCcw, Search, SquarePen, X } from 'lucide-react'
 import { fold, vnd, type Product } from '../data'
 import { Field, Modal, Overlay } from '../components'
 import { useStore } from '../store'
@@ -87,7 +87,7 @@ export function ProductsTab() {
               <tbody className="divide-y divide-line">
                 {rows.map((p) => (
                   <tr key={p.id} className="hover:bg-subtle">
-                    <td className="px-5 py-3"><div className="flex items-center gap-3"><ProductImage src={p.images[0]} alt="" className="h-11 w-11 shrink-0 rounded-lg object-cover" /><div className="min-w-0"><div className="line-clamp-1 max-w-[320px] font-semibold">{p.name}</div><div className="text-xs text-ink-3">{p.brand}</div></div></div></td>
+                    <td className="px-5 py-3"><div className="flex items-center gap-3"><ProductImage src={p.images[0]} alt="" className="h-11 w-11 shrink-0 rounded-lg" /><div className="min-w-0"><div className="line-clamp-1 max-w-[320px] font-semibold">{p.name}</div><div className="text-xs text-ink-3">{p.brand}</div></div></div></td>
                     <td className="num px-5 py-3 font-medium">{vnd(p.price)}</td>
                     <td className="px-5 py-3"><span className={`num font-semibold ${p.stock === 0 ? 'text-danger' : p.stock <= 5 ? 'text-warn' : ''}`}>{p.stock}</span></td>
                     <td className="num px-5 py-3 text-ink-2">{p.sold}</td>
@@ -123,6 +123,7 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
   const [apiErr, setApiErr] = useState('')
   const [busy, setBusy] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const formRef = useRef<HTMLFormElement>(null)
   const imageInput = useRef<HTMLInputElement>(null)
   const imageUrls = f.images.split('\n').map((url) => url.trim()).filter(Boolean)
   // sửa ô nào thì xóa lỗi của ô đó ngay, không đợi tới lần bấm lưu kế tiếp
@@ -183,26 +184,31 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
     if (!(inp.price >= 1000)) er.price = 'Giá bán tối thiểu 1.000₫.'
     if (inp.originalPrice !== null && inp.originalPrice < inp.price) er.originalPrice = 'Giá niêm yết phải lớn hơn hoặc bằng giá bán.'
     setErrs(er)
-    if (Object.keys(er).length) return
+    if (Object.keys(er).length) {
+      requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
+      return
+    }
     setBusy(true)
     try { onSaved(product ? await api.admin.updateProduct(product.id, inp) : await api.admin.createProduct(inp), !product) } catch (x) { setApiErr((x as Error).message); setBusy(false) }
   }
 
   return (
-    <Overlay variant="right" label={product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'} onClose={close} className="flex h-full w-full max-w-2xl flex-col overflow-hidden border-l border-line bg-surface shadow-2xl">
-      <header className="flex shrink-0 items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-7">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Danh mục sản phẩm</p>
-          <h2 className="mt-1 text-xl font-bold">{product ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}</h2>
-          <p className="mt-1 text-sm text-ink-3">Điền thông tin và hình ảnh để hiển thị sản phẩm trong cửa hàng.</p>
+    <Overlay variant="right" label={product ? 'Sửa sản phẩm' : 'Thêm sản phẩm'} onClose={close} className="product-editor flex h-full w-full flex-col overflow-hidden border-l border-line bg-surface shadow-2xl">
+      <header className="flex shrink-0 items-center gap-3 border-b border-line px-4 py-4 sm:px-6">
+        <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-white">
+          {imageUrls[0] ? <ProductImage src={imageUrls[0]} alt="" className="size-full p-1" /> : <Box size={22} className="text-brand-600" />}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-bold tracking-tight">{product ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới'}</h2>
+          {f.name && <p className="truncate text-sm text-ink-2">{f.name}</p>}
         </div>
         <button onClick={close} disabled={busy || uploading} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line text-ink-2 transition hover:bg-subtle hover:text-ink disabled:cursor-not-allowed disabled:opacity-40" aria-label="Đóng"><X size={18} /></button>
       </header>
-      <form onSubmit={submit} noValidate aria-busy={busy || uploading} className="flex min-h-0 flex-1 flex-col">
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-6">
+      <form ref={formRef} onSubmit={submit} noValidate aria-busy={busy || uploading} className="flex min-h-0 flex-1 flex-col">
+        <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-subtle p-3 sm:p-5">
           {apiErr && <p className="rounded-xl border border-danger/20 bg-danger/10 p-3 text-sm text-danger" role="alert">{apiErr}</p>}
-          <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-basic-heading">
-            <div><h3 id="product-basic-heading" className="font-bold">Thông tin cơ bản</h3><p className="mt-1 text-xs text-ink-3">Tên sản phẩm, thương hiệu và danh mục.</p></div>
+          <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="product-basic-heading">
+            <div><h3 id="product-basic-heading" className="flex items-center gap-2 font-bold"><Box size={18} aria-hidden className="text-brand-600" />Thông tin cơ bản</h3></div>
             <Field label="Tên sản phẩm" error={errs.name}><input className="input" value={f.name} onChange={(e) => set('name', e.target.value)} placeholder="Ví dụ: iPhone 16 128GB" /></Field>
             <div className="grid min-w-0 gap-4 sm:grid-cols-2">
               <Field label="Thương hiệu" error={errs.brand}><input className="input min-w-0" list="brand-list" value={f.brand} onChange={(e) => set('brand', e.target.value)} placeholder="Chọn hoặc nhập thương hiệu" /></Field>
@@ -211,8 +217,8 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
             <datalist id="brand-list">{brands.map((b) => <option key={b} value={b} />)}</datalist>
           </section>
 
-          <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-pricing-heading">
-            <div><h3 id="product-pricing-heading" className="font-bold">Giá và tồn kho</h3><p className="mt-1 text-xs text-ink-3">Giá niêm yết có thể để trống nếu không áp dụng giảm giá.</p></div>
+          <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="product-pricing-heading">
+            <div><h3 id="product-pricing-heading" className="flex items-center gap-2 font-bold"><Coins size={18} aria-hidden className="text-brand-600" />Giá và tồn kho</h3><p className="mt-1 text-xs text-ink-3">Giá niêm yết có thể để trống nếu không áp dụng giảm giá.</p></div>
             <div className="grid min-w-0 gap-4 sm:grid-cols-3">
               <Field label="Giá bán (₫)" error={errs.price}><input className="input min-w-0" inputMode="numeric" value={f.price} onChange={(e) => set('price', digits(e.target.value))} placeholder="0" /></Field>
               <Field label="Giá niêm yết (₫)" error={errs.originalPrice}><input className="input min-w-0" inputMode="numeric" value={f.originalPrice} onChange={(e) => set('originalPrice', digits(e.target.value))} placeholder="Không bắt buộc" /></Field>
@@ -220,31 +226,31 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
             </div>
           </section>
 
-          <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-images-heading">
-            <div className="flex items-start justify-between gap-3"><div><h3 id="product-images-heading" className="font-bold">Hình ảnh sản phẩm</h3><p className="mt-1 text-xs text-ink-3">Tối đa 10 ảnh · JPG, JPEG, PNG hoặc WEBP · 5 MB/ảnh. Có thể chọn nhiều ảnh; ảnh mới sẽ được thêm vào cuối bộ ảnh hiện tại.</p></div><span className="shrink-0 rounded-full bg-subtle px-2.5 py-1 text-xs font-semibold text-ink-2">{imageUrls.length}/10</span></div>
+          <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="product-images-heading">
+            <div className="flex items-start justify-between gap-3"><div><h3 id="product-images-heading" className="flex items-center gap-2 font-bold"><ImagePlus size={18} aria-hidden className="text-brand-600" />Hình ảnh sản phẩm</h3><p className="mt-1 text-xs text-ink-3">Chọn tối đa 10 ảnh JPG, PNG hoặc WEBP, mỗi ảnh tối đa 5 MB.</p></div><span className="shrink-0 rounded-full bg-subtle px-2.5 py-1 text-xs font-semibold text-ink-2">{imageUrls.length}/10</span></div>
             <Field label="Ảnh sản phẩm" error={errs.images}>{({ id, 'aria-describedby': describedBy, 'aria-invalid': invalid }) => <div className="space-y-3">
               <input ref={imageInput} id={id} aria-describedby={describedBy} aria-invalid={invalid} type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple className="hidden" onChange={onChooseImages} />
-              <button type="button" aria-describedby={describedBy} aria-invalid={invalid} className="btn btn-secondary btn-sm" disabled={uploading || busy} onClick={() => imageInput.current?.click()}>
+              <button type="button" aria-describedby={describedBy} aria-invalid={invalid} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-brand-600/50 bg-brand-50 px-3 text-sm font-semibold text-ink hover:border-brand-600 disabled:opacity-50" disabled={uploading || busy} onClick={() => imageInput.current?.click()}>
                 {uploading ? <LoaderCircle size={15} className="animate-spin" /> : <ImagePlus size={16} />}
                 {uploading ? 'Đang tải ảnh...' : 'Thêm ảnh từ máy'}
               </button>
               {imageUrls.length > 0 ? <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">{imageUrls.map((url, index) => (
                 <div key={`${url}-${index}`} className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-subtle">
-                  <ProductImage src={url} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full w-full object-cover" />
+                  <ProductImage src={url} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full w-full" />
                   <button type="button" disabled={uploading || busy} onClick={() => set('images', imageUrls.filter((_, i) => i !== index).join('\n'))} className="absolute right-1 top-1 grid h-8 w-8 place-items-center rounded-full bg-page/90 text-ink shadow transition hover:bg-danger hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100" aria-label={`Xóa ảnh ${index + 1}`}><X size={14} /></button>
                 </div>
               ))}</div> : <div className="rounded-xl border border-dashed border-line bg-surface/70 px-4 py-6 text-center"><ImagePlus size={22} className="mx-auto text-ink-3" /><p className="mt-2 text-sm font-medium">Chưa có hình ảnh</p><p className="mt-1 text-xs text-ink-3">Tải ảnh sản phẩm từ máy tính của bạn.</p></div>}
             </div>}</Field>
           </section>
 
-          <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-details-heading">
-            <div><h3 id="product-details-heading" className="font-bold">Mô tả và thông số</h3><p className="mt-1 text-xs text-ink-3">Thông tin giúp khách hàng hiểu rõ sản phẩm.</p></div>
+          <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="product-details-heading">
+            <div><h3 id="product-details-heading" className="flex items-center gap-2 font-bold"><FileText size={18} aria-hidden className="text-brand-600" />Mô tả và thông số</h3></div>
             <Field label="Thông số kỹ thuật (mỗi dòng dạng “Tên: Giá trị”)"><textarea className="input min-h-[112px]" value={f.specs} onChange={(e) => set('specs', e.target.value)} placeholder={'Chip: Apple M3\nRAM: 8GB'} /></Field>
             <Field label="Mô tả"><textarea className="input min-h-[120px]" value={f.description} onChange={(e) => set('description', e.target.value)} placeholder="Mô tả tính năng, thiết kế hoặc chính sách đi kèm..." /></Field>
           </section>
 
-          <section className="space-y-4 rounded-2xl border border-line bg-subtle/20 p-4 sm:p-5" aria-labelledby="product-display-heading">
-            <div><h3 id="product-display-heading" className="font-bold">Hiển thị trên cửa hàng</h3><p className="mt-1 text-xs text-ink-3">Chọn nhãn và trạng thái bán của sản phẩm.</p></div>
+          <section className="space-y-4 rounded-2xl border border-line bg-surface p-4 sm:p-5" aria-labelledby="product-display-heading">
+            <div><h3 id="product-display-heading" className="flex items-center gap-2 font-bold"><Eye size={18} aria-hidden className="text-brand-600" />Hiển thị trên cửa hàng</h3></div>
             <div className="flex flex-wrap gap-3">
               <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand-600" checked={f.isNew} onChange={(e) => set('isNew', e.target.checked)} />Nhãn “Mới”</label>
               <label className="flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm"><input type="checkbox" className="h-4 w-4 accent-brand-600" checked={f.isFeatured} onChange={(e) => set('isFeatured', e.target.checked)} />Nổi bật trên trang chủ</label>
@@ -253,7 +259,7 @@ export function ProductDrawer({ product, cats, brands, onClose, onSaved }: { pro
           </section>
         </div>
         <footer className="flex shrink-0 items-center justify-between gap-3 border-t border-line bg-surface/95 px-4 py-4 backdrop-blur sm:px-6">
-          <span className="hidden text-xs text-ink-3 sm:block">{uploading ? 'Đang tải hình ảnh lên cửa hàng...' : 'Thông tin này sẽ hiển thị trên trang sản phẩm.'}</span>
+          {Number(f.price) > 0 && <span className="hidden text-sm text-ink-2 sm:block">Giá bán <b className="num ml-1 text-ink">{vnd(Number(f.price))}</b></span>}
           <div className="ml-auto flex gap-2"><button type="button" className="btn btn-secondary" onClick={close} disabled={uploading || busy}>Hủy</button><button className="btn btn-primary min-w-36 justify-center" disabled={busy || uploading}>{busy || uploading ? <><LoaderCircle size={16} className="animate-spin" />{uploading ? 'Đang tải ảnh...' : 'Đang lưu...'}</> : product ? 'Lưu thay đổi' : 'Thêm sản phẩm'}</button></div>
         </footer>
       </form>

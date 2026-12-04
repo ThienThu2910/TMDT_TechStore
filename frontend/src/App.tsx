@@ -10,6 +10,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import OrderDetail from './pages/OrderDetail'
 import Account from './pages/Account'
+import { DemoQrConfirm, VnpayReturn } from './pages/PaymentResults'
 import { ContactPage, MapPage, OrderFormPage, PaymentPage } from './pages/StorePages'
 import { Compass } from 'lucide-react'
 import { resolveNav, useRipple } from './hooks'
@@ -62,9 +63,11 @@ function Frame() {
 export default function App() {
   return (
     <BrowserRouter>
-      <StoreProvider>
-        <Frame />
-      </StoreProvider>
+      <Routes>
+        <Route path="/demo/qr/:id" element={<DemoQrConfirm />} />
+        <Route path="/payments/vnpay/return" element={<VnpayReturn />} />
+        <Route path="*" element={<StoreProvider><Frame /></StoreProvider>} />
+      </Routes>
     </BrowserRouter>
   )
 }

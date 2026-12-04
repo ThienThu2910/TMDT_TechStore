@@ -50,8 +50,26 @@ export const nextStatuses: Record<OrderStatus, OrderStatus[]> = {
   pending: ['confirmed', 'cancelled'], confirmed: ['shipping', 'cancelled'], shipping: ['delivered'], delivered: [], cancelled: [],
 }
 
-export type PaymentMethod = 'COD' | 'SIMULATED'
-export const paymentLabel: Record<PaymentMethod, string> = { COD: 'Thanh toán khi nhận hàng (COD)', SIMULATED: 'Chuyển khoản ngân hàng (mô phỏng)' }
+export type PaymentMethod = 'COD' | 'SIMULATED' | 'MOMO' | 'BANK_TRANSFER' | 'VNPAY' | 'DEMO_QR'
+export const paymentLabel: Record<PaymentMethod, string> = {
+  COD: 'Thanh toán khi nhận hàng (COD)', SIMULATED: 'Chuyển khoản ngân hàng (mô phỏng)',
+  BANK_TRANSFER: 'Chuyển khoản ngân hàng', MOMO: 'MoMo Sandbox',
+  VNPAY: 'Thanh toán VNPAY (Sandbox)', DEMO_QR: 'Quét QR mô phỏng',
+}
+export const transferStatusLabel = {
+  pending: 'Chờ thanh toán', failed: 'Thanh toán thất bại', paid: 'Đã thanh toán',
+  cancelled: 'Đã hủy thanh toán', refunded: 'Đã hoàn tiền',
+  simulated: 'Đã thanh toán (mô phỏng)',
+}
+export type Transfer = {
+  status: keyof typeof transferStatusLabel
+  reference: string | null
+  started: boolean
+  canCancel: boolean
+  bankCode?: 'VNPAYQR' | 'VNBANK'
+  bank?: { name: string; account: string; holder: string }
+}
+export type TransferOptions = { bank: boolean; momo: boolean; vnpay?: boolean; demoQr?: boolean }
 
 export type OrderItem = { id: number; productId: number | null; name: string; price: number; qty: number; image: string }
 export type Order = {
@@ -64,6 +82,7 @@ export type Order = {
   address: string
   note?: string
   payment: PaymentMethod
+  transfer?: Transfer
   subtotal: number
   discount: number
   total: number

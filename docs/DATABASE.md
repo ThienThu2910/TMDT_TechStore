@@ -8,9 +8,13 @@ Tạo bằng `database/techstore.sql`. Tất cả bảng dùng khóa chính `BIG
 | `categories`, `brands` | Danh mục (có `slug`, `sort_order`) và thương hiệu |
 | `products` | Tên, `slug`, giá bán, `original_price`, `stock`, `is_new`, `is_featured`, `sales_count`, `status` (active / draft / archived) |
 | `product_images`, `product_specs` | Ảnh và thông số kỹ thuật của từng sản phẩm (có `sort_order`) |
-| `orders` | Đơn hàng: tạm tính, giảm giá, tổng tiền, người nhận, địa chỉ, `payment_method` (COD / SIMULATED), `status` |
+| `orders` | Tổng tiền, người nhận, địa chỉ, trạng thái và phương thức `COD`, `SIMULATED`, `BANK_TRANSFER`, `MOMO`, `VNPAY` hoặc `DEMO_QR` |
 | `order_items` | Dòng hàng — **lưu tên và đơn giá tại thời điểm mua** nên lịch sử không đổi khi sản phẩm đổi giá |
 | `payments` | Trạng thái thanh toán của đơn (COD: pending → paid khi giao) |
+| `order_transfers` | Dữ liệu thanh toán theo đơn của chuyển khoản, MoMo, VNPAY và QR mô phỏng. |
+| `vnpay_attempts` | Mỗi lượt qua VNPAY có tham chiếu riêng, phương thức, kết quả IPN và mã giao dịch thành công. |
+| `vnpay_attempt_events` | Nhật ký mở phiên và kết quả IPN, gồm thời điểm, số tiền, mã phản hồi, trạng thái và mã giao dịch từ VNPAY. |
+| `demo_qr_tokens` | Mỗi đơn QR mô phỏng có một bản băm token và thời điểm hết hạn. Lượt xác nhận hợp lệ ghi `payments.status = simulated`. |
 | `order_status_history` | Nhật ký chuyển trạng thái của đơn |
 | `inventory_transactions` | Nhật ký kho: bán, hoàn, nhập, điều chỉnh (`quantity_change` âm / dương) |
 | `coupons`, `coupon_usages` | Mã giảm giá (% hoặc cố định, tối thiểu, giảm tối đa, lượt dùng, hiệu lực) và lịch sử dùng |

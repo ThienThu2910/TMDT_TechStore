@@ -1,5 +1,6 @@
 import pool from '../config/db.js'
 import { fail, orderCode } from '../utils/http.js'
+import { canCancelTransfer, isTransfer, readTransfers, transferInfo } from './transfers.js'
 
 /** Luồng trạng thái hợp lệ do quản trị viên điều khiển. */
 export const NEXT_STATUS = {
@@ -17,6 +18,8 @@ const norm = (s) => (s === 'completed' ? 'delivered' : s)
 export async function serializeOrders(rows) {
   if (!rows.length) return []
   const ids = rows.map((r) => r.id)
+  const transfers = await readTransfers(pool, rows.filter(o => isTransfer(o.payment_method)).map(o => o.id))
+  const transferById = new Map(transfers.map(p => [p.order_id, transferInfo(p)]))
   const [items] = await pool.query(
     `SELECT oi.id, oi.order_id, oi.product_id, oi.product_name, oi.quantity, oi.unit_price,
             (SELECT pi.image_url FROM product_images pi WHERE pi.product_id = oi.product_id ORDER BY pi.sort_order, pi.id LIMIT 1) AS image
@@ -36,6 +39,7 @@ export async function serializeOrders(rows) {
     address: o.shipping_address,
     note: o.note ?? undefined,
     payment: o.payment_method,
+    transfer: transferById.get(o.id),
     subtotal: o.subtotal,
     discount: o.discount_amount,
     total: o.total_amount,
@@ -74,6 +78,10 @@ export async function evaluateCoupon(conn, code, subtotal, userId, { lock = fals
  * Người gọi phải đã khóa dòng orders (SELECT ... FOR UPDATE) và kiểm tra trạng thái được phép hủy.
  */
 export async function cancelOrderTx(conn, order, actorId, note) {
+  if (isTransfer(order.payment_method)) {
+    const [payment] = await readTransfers(conn, [order.id])
+    if (!canCancelTransfer(payment)) throw fail(409, 'Đơn đã ghi nhận thanh toán hoặc đang chờ kết quả từ cổng thanh toán.')
+  }
   const [items] = await conn.query('SELECT product_id, quantity FROM order_items WHERE order_id = ? AND product_id IS NOT NULL', [order.id])
   for (const i of items) {
     await conn.query('UPDATE products SET stock = stock + ?, sales_count = GREATEST(sales_count - ?, 0) WHERE id = ?', [i.quantity, i.quantity, i.product_id])

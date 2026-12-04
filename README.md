@@ -92,4 +92,5 @@ Tài liệu: [API](docs/API.md) · [Database](docs/DATABASE.md) · [Hướng d�
 - Giá, tồn kho, coupon và trạng thái đơn được xác thực ở backend; tạo và hủy đơn cập nhật dữ liệu trong transaction.
 - Đơn hàng yêu cầu khách đăng nhập. Giỏ của khách chưa đăng nhập được lưu trên trình duyệt.
 - Sản phẩm ngừng bán được lưu lại để giữ lịch sử đơn hàng và nhật ký kho.
-- Phương thức thanh toán mô phỏng không kết nối cổng thanh toán thật.
+- Checkout hỗ trợ COD, mô phỏng cục bộ, chuyển khoản ngân hàng có đối soát và thanh toán QR qua MoMo Sandbox. [Cấu hình chuyển khoản và chạy demo MoMo](docs/THANH_TOAN_MOMO.md).
+- Đồ án có thêm VNPAY Sandbox (QR hoặc thẻ NCB) và QR xác nhận bằng camera điện thoại. [Cấu hình và kịch bản demo hai thiết bị](docs/VNPAY_QR_DEMO.md).

@@ -1,11 +1,11 @@
 # Đặt hàng qua Google Forms và Google Sheets
 
-Trang `/dat-hang` nhúng Google Form để khách gửi đơn và có nút mở biểu mẫu riêng. Phản hồi được lưu vào Google Sheet do chủ sở hữu biểu mẫu liên kết; website không cần quyền truy cập vào bảng tính riêng tư.
+Mặc định, mục **Đặt hàng** (`/dat-hang`) mở trang thanh toán của cửa hàng. Chỉ cấu hình Google Form khi nhóm đã công bố biểu mẫu và muốn nhận đơn qua biểu mẫu đó.
 
 ## Cấu hình
 
 1. Tạo Google Form với các trường tối thiểu: họ tên, số điện thoại, địa chỉ, sản phẩm, số lượng, phương thức thanh toán và ghi chú.
-2. Trong tab **Câu trả lời / Responses** của Google Form, chọn biểu tượng Google Sheets để tạo hoặc liên kết bảng tính. Giữ bảng tính ở chế độ riêng tư cho nhóm quản lý.
+2. Nếu nhóm muốn lưu phản hồi vào Google Sheets, mở tab **Câu trả lời** của biểu mẫu và chọn bảng tính để liên kết. Giữ bảng tính ở chế độ riêng tư cho nhóm quản lý.
 3. Công bố biểu mẫu cho người trả lời và sao chép URL công khai kết thúc bằng `/viewform`. Không dùng URL chỉnh sửa của chủ sở hữu.
 4. Sao chép `frontend/.env.example` thành `frontend/.env`, rồi gán URL công khai:
 
@@ -15,9 +15,7 @@ Trang `/dat-hang` nhúng Google Form để khách gửi đơn và có nút mở 
 
 5. Khởi động lại Vite. Khi phát hành website, cấu hình cùng biến `VITE_GOOGLE_ORDER_FORM_URL` trong môi trường build của máy chủ.
 
-Trang đặt hàng nhúng form và vẫn hiển thị nút mở form ở tab mới. Khi chưa cấu hình URL, trang báo rõ cần thiết lập form và đưa khách về giỏ hàng / checkout nội bộ.
-
-URL chỉ được chấp nhận khi là liên kết HTTPS của Google Forms dạng `https://docs.google.com/forms/.../viewform`. Không dùng URL chỉnh sửa của chủ sở hữu.
+Với URL HTTPS dạng `https://docs.google.com/forms/.../viewform`, trang đặt hàng hiển thị biểu mẫu và nút mở biểu mẫu trong tab mới. Khi URL trống hoặc sai định dạng, khách tiếp tục đặt hàng trực tiếp trên cửa hàng.
 
 ## Thông tin cửa hàng và liên kết tùy chọn
 

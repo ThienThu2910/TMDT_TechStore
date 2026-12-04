@@ -81,10 +81,10 @@ function Hero({ slides, total, rating }: { slides: Product[]; total: number; rat
         ))}
         <div ref={stage} className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-card transition-transform duration-200 sm:rounded-3xl">
           <Link to={`/product/${cur.id}`} className="group block" aria-label={`${cur.name}, xem chi tiết`}>
-            <div className="relative aspect-[2/1] overflow-hidden bg-surface-2 md:aspect-[4/3]">
+            <div className="relative aspect-[3/2] overflow-hidden bg-white md:aspect-[4/3]">
               {SLIDES.map((p, n) => (
                 <div key={p.id} className="hero-slide absolute inset-0" data-on={n === i} aria-hidden={n !== i}>
-                  <ProductImage src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={600} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full object-cover" />
+                  <ProductImage src={p.images[n === 0 ? 1 : 0] ?? p.images[0]} alt={n === i ? p.name : ''} width={800} height={600} fetchPriority={n === 0 ? 'high' : 'low'} className="h-full w-full p-[clamp(0.75rem,2vw,1.75rem)]" />
                 </div>
               ))}
               {(d > 0 || cur.isNew) && <span className="absolute left-3 top-3 rounded-full bg-lime px-2.5 py-1 text-xs font-bold text-black">{d > 0 ? `−${d}%` : 'MỚI'}</span>}
@@ -154,7 +154,7 @@ function Bento() {
           return (
             <Reveal key={slug} delay={i * 80} className={`min-w-0 ${bentoLayout[i] ?? ''}`}>
               <Link to={`/products?cat=${slug}`} onMouseMove={onSpot} className="spot group relative flex h-full flex-col justify-end overflow-hidden rounded-2xl sm:rounded-3xl border border-line bg-surface-2">
-                <ProductImage src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-700 group-hover:scale-[1.06]" />
+                <ProductImage src={cover} alt="" loading="lazy" className="absolute inset-0 h-full w-full opacity-80 transition-opacity duration-700 group-hover:opacity-100" />
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/25 to-transparent" />
                 <span className="absolute right-4 top-4 grid h-10 w-10 -translate-x-2 translate-y-2 place-items-center rounded-full bg-white/90 text-black opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={18} /></span>
                 <div className="relative z-[3] p-3 text-white sm:p-4 lg:p-5">
@@ -206,34 +206,71 @@ function Brands() {
   )
 }
 
-function Compare({ a, b }: { a: Product; b: Product }) {
-  const { user } = useStore()
+function Compare() {
+  const { user, products } = useStore()
+  const [leftId, setLeftId] = useState<number>()
+  const [rightId, setRightId] = useState<number>()
   const [pos, setPos] = useState(50)
   const [editingProduct, setEditingProduct] = useState<Product | null>(null)
   const box = useRef<HTMLDivElement>(null)
   const drag = useRef(false)
   const set = (x: number) => { const r = box.current!.getBoundingClientRect(); setPos(Math.max(0, Math.min(100, ((x - r.left) / r.width) * 100))) }
-  // Chỉ so sánh những thông số mà cả hai sản phẩm cùng có
+  const a = products.find(p => p.id === leftId) ?? products[0]
+  const others = products.filter(p => p.id !== a.id)
+  const b = others.find(p => p.id === rightId) ?? others.find(p => p.category === a.category) ?? others[0]
   const spec = (p: Product, k: string) => p.specs.find((s) => s[0] === k)?.[1] ?? '—'
-  const keys = a.specs.map((s) => s[0]).filter((k) => b.specs.some((s) => s[0] === k)).slice(0, 3)
+  const keys = [...new Set([...a.specs, ...b.specs].map(([key]) => key))]
   const rows = [...keys.map((k) => [k, spec(a, k), spec(b, k)]), ['Giá', vnd(a.price), vnd(b.price)]]
   return (
     <>
       <section className="container-x section-gap">
         <Reveal><h2 className="h-section max-w-2xl">So sánh <span className="text-outline">nhanh</span></h2></Reveal>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          {[a, b].map((product, side) => (
+            <label key={side} className="grid min-w-0 gap-1.5 text-sm font-semibold">
+              {side === 0 ? 'Sản phẩm bên trái' : 'Sản phẩm bên phải'}
+              <select className="input" value={product.id} onChange={event => {
+                const id = Number(event.target.value)
+                if (id === (side === 0 ? b.id : a.id)) {
+                  setLeftId(b.id)
+                  setRightId(a.id)
+                } else {
+                  setLeftId(side === 0 ? id : a.id)
+                  setRightId(side === 1 ? id : b.id)
+                }
+                setPos(50)
+              }}>
+                {products.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </label>
+          ))}
+        </div>
         <div className="mt-5 grid items-center gap-5 md:grid-cols-[1.1fr_1fr] lg:mt-8">
-        <div ref={box} className="relative aspect-[4/3] cursor-ew-resize touch-pan-y select-none overflow-hidden rounded-[28px] border border-line"
-          onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); set(e.clientX) }} onPointerMove={(e) => drag.current && set(e.clientX)} onPointerUp={() => (drag.current = false)}>
-          <ProductImage src={b.images[0]} alt={b.name} className="absolute inset-0 h-full w-full object-cover" draggable={false} />
-          <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}><ProductImage src={a.images[0]} alt={a.name} className="h-full w-full object-cover" draggable={false} /></div>
-          <div className="absolute inset-y-0 w-0.5 bg-white" style={{ left: `${pos}%` }}><span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-black shadow-lg"><GripVertical size={18} /></span></div>
-          <span className="glass absolute left-4 top-4 flex items-center gap-2 !rounded-full px-3 py-1 text-xs text-white">{shortName(a.name)}{user?.role === 'admin' && <button type="button" aria-label={`Sửa ${a.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); setEditingProduct(a) }} className="grid h-6 w-6 place-items-center rounded-full bg-white/15 hover:bg-white/30"><SquarePen size={13} /></button>}</span>
-          <span className="glass absolute right-4 top-4 flex items-center gap-2 !rounded-full px-3 py-1 text-xs text-white">{shortName(b.name)}{user?.role === 'admin' && <button type="button" aria-label={`Sửa ${b.name}`} onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); setEditingProduct(b) }} className="grid h-6 w-6 place-items-center rounded-full bg-white/15 hover:bg-white/30"><SquarePen size={13} /></button>}</span>
-          <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Kéo để so sánh ảnh hai sản phẩm" className="sr-only" />
+        <div className="card overflow-hidden">
+          <div ref={box} className="compare-stage"
+            onPointerDown={(e) => { drag.current = true; e.currentTarget.setPointerCapture(e.pointerId); set(e.clientX) }}
+            onPointerMove={(e) => drag.current && set(e.clientX)}
+            onLostPointerCapture={() => { drag.current = false }}>
+            {[a, b].map((product, i) => (
+              <div key={product.id} className="compare-photo" style={{ width: `${i === 0 ? pos : 100 - pos}%` }}>
+                <ProductImage src={product.images[0]} alt={product.name} draggable={false} />
+              </div>
+            ))}
+            <div className="compare-divider" style={{ left: `${pos}%` }}><span><GripVertical size={18} /></span></div>
+            <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(+e.target.value)} aria-label="Kéo để so sánh ảnh hai sản phẩm" className="sr-only" />
+          </div>
+          <div className="grid grid-cols-2 divide-x divide-line border-t border-line">
+            {[a, b].map(product => (
+              <div key={product.id} className="flex min-w-0 items-center justify-between gap-2 p-3 sm:p-4">
+                <div><p className="text-xs font-semibold text-ink-3">{product.brand}</p><p className="mt-1 text-sm font-bold">{product.name}</p></div>
+                {user?.role === 'admin' && <button type="button" aria-label={`Sửa ${product.name}`} onClick={() => setEditingProduct(product)} className="grid size-8 shrink-0 place-items-center rounded-full bg-subtle hover:text-brand-600"><SquarePen size={14} /></button>}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="card overflow-hidden">
           <table className="compare-table w-full table-fixed text-sm">
-            <thead><tr className="border-b border-line text-left text-ink-3"><th className="p-4 font-medium" /><th className="p-4 font-semibold text-ink">{shortName(a.name)}</th><th className="p-4 font-semibold text-ink">{shortName(b.name)}</th></tr></thead>
+            <thead><tr className="border-b border-line text-left text-ink-3"><th className="p-4 font-medium">Thông số</th><th className="p-4 font-semibold text-ink">{a.name}</th><th className="p-4 font-semibold text-ink">{b.name}</th></tr></thead>
             <tbody className="divide-y divide-line">
               {rows.map(([k, x, y]) => <tr key={k}><td className="p-4 text-ink-3">{k}</td><td className="num p-4">{x}</td><td className="num p-4">{y}</td></tr>)}
             </tbody>
@@ -307,8 +344,6 @@ export default function Home() {
   }
   const rated = products.filter((p) => p.reviews > 0)
   const rating = rated.length ? rated.reduce((s, p) => s + p.rating * p.reviews, 0) / rated.reduce((s, p) => s + p.reviews, 0) : 0
-  const a = products[0]
-  const b = products.find((x) => x.id !== a.id && x.category === a.category) ?? products[1]
   const more = products.slice(4, 8)
   return (
     <div data-ready={ready}>
@@ -317,7 +352,7 @@ export default function Home() {
       <Bento />
       <Featured />
       <Brands />
-      {b && <Compare a={a} b={b} />}
+      {products.length >= 2 && <Compare />}
       <section className="container-x section-gap">
         <Reveal><h2 className="h-section">Mới &amp; được <span className="text-outline">yêu thích</span></h2></Reveal>
         <div className="mt-5 grid grid-cols-2 gap-2.5 sm:gap-4 lg:mt-8 lg:grid-cols-4">

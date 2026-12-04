@@ -40,6 +40,15 @@ try {
     console.log(`Đã xóa database ${DB}.`)
   }
   await conn.query(fs.readFileSync(sqlFile, 'utf8'))
+  const [[method]] = await conn.query("SHOW COLUMNS FROM payments LIKE 'method'")
+  const [[orderMethod]] = await conn.query("SHOW COLUMNS FROM orders LIKE 'payment_method'")
+  if (![method, orderMethod].every(column => column.Type.includes("'MOMO'") && column.Type.includes("'BANK_TRANSFER'"))) {
+    const migration = path.join(path.dirname(sqlFile), 'migrations/001-transfer-payments.sql')
+    await conn.query(fs.readFileSync(migration, 'utf8'))
+  }
+  if (![method, orderMethod].every(column => column.Type.includes("'VNPAY'") && column.Type.includes("'DEMO_QR'"))) {
+    await conn.query(fs.readFileSync(path.join(path.dirname(sqlFile), 'migrations/002-vnpay-demo-qr.sql'), 'utf8'))
+  }
   const [[c]] = await conn.query(
     `SELECT (SELECT COUNT(*) FROM \`${DB}\`.products) AS products, (SELECT COUNT(*) FROM \`${DB}\`.users) AS users,
             (SELECT COUNT(*) FROM \`${DB}\`.orders) AS orders`)

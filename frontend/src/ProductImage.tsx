@@ -1,4 +1,5 @@
 import { forwardRef, type ImgHTMLAttributes } from 'react'
+import { hostingOrigin } from './hosting'
 
 export const PRODUCT_IMAGE_PLACEHOLDER = '/product-placeholder.svg'
 
@@ -31,7 +32,7 @@ type Props = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { src?: string |
 
 const ProductImage = forwardRef<HTMLImageElement, Props>(function ProductImage({ src, onError, style, ...props }, ref) {
   const url = productImageSrc(src)
-  return <img {...props} ref={ref} src={url} style={productPhotoCredits[url] ? { ...style, objectFit: 'contain' } : style} onError={(event) => {
+  return <img {...props} ref={ref} src={url.startsWith('/uploads/') ? hostingOrigin + url : url} style={{ ...style, objectFit: 'contain', objectPosition: 'center' }} onError={(event) => {
     if (!event.currentTarget.src.endsWith(PRODUCT_IMAGE_PLACEHOLDER)) {
       event.currentTarget.src = PRODUCT_IMAGE_PLACEHOLDER
     }

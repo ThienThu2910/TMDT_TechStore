@@ -1,7 +1,9 @@
 /* Lớp gọi API duy nhất của giao diện. Mọi dữ liệu cửa hàng đều đi qua đây tới backend Express + MySQL (XAMPP). */
-import type { Category, LatestReview, Order, OrderStatus, PaymentMethod, Product, Review } from './data'
+import type { Category, LatestReview, Order, OrderStatus, PaymentMethod, Product, Review, TransferOptions } from './data'
 
-const BASE = ((import.meta.env.VITE_API_URL as string | undefined) ?? '/api').replace(/\/$/, '')
+import { hostingOrigin } from './hosting'
+
+const BASE = (hostingOrigin ? hostingOrigin + '/api' : ((import.meta.env.VITE_API_URL as string | undefined) ?? '/api')).replace(/\/$/, '')
 const NETWORK_ERROR = import.meta.env.DEV
   ? 'Không kết nối được máy chủ API. Hãy chắc chắn backend đang chạy (npm run dev).'
   : 'Không kết nối được máy chủ. Hãy thử lại sau hoặc liên hệ quản trị viên.'
@@ -52,13 +54,24 @@ const get = <T>(path: string) => request<T>(path)
 const call = <T>(method: string, path: string, body?: unknown) => request<T>(path, { method, body })
 
 export type ApiUser = { id: number; name: string; email: string; phone?: string; role: 'customer' | 'admin' }
-export type Catalog = { categories: Omit<Category, 'icon'>[]; products: Product[]; latestReviews: LatestReview[] }
+export type Catalog = { categories: Omit<Category, 'icon'>[]; products: Product[]; latestReviews: LatestReview[]; transfers?: TransferOptions }
 export type ProductDetailData = Product & { reviewList: Review[] }
 export type OrderInput = {
+  checkoutId?: string
   items: { productId: number; qty: number }[]
   customer: string; phone: string; address: string; note: string; payment: PaymentMethod; coupon?: string
 }
 export type CouponCheck = { code: string; description: string; discount: number }
+export type DemoQrResult = { code: string; amount: number; status: 'pending' | 'simulated' }
+export type VnpayResult = {
+  id: string; code: string; amount: number; status: 'pending' | 'paid' | 'failed'
+  txnRef: string; transactionNo: string | null
+  gateway: 'paid' | 'failed' | 'pending'; cancelled: boolean
+}
+export type VnpayEvent = {
+  txnRef: string; bankCode: 'VNPAYQR' | 'VNBANK'; amount: number; event: 'created' | 'pending' | 'paid' | 'failed'
+  occurredAt: string | null; responseCode: string | null; transactionNo: string | null
+}
 
 export type Dashboard = {
   kpis: { revenue: number; orders: number; customers: number; products: number; pending: number }
@@ -95,11 +108,21 @@ export const api = {
   removeWish: (id: number) => call<number[]>('DELETE', `/wishlist/${id}`),
 
   myOrders: () => get<Order[]>('/orders'),
+  order: (id: string) => get<Order>(`/orders/${id}`),
+  startVnpay: (id: string, bankCode: 'VNPAYQR' | 'VNBANK') => call<{ payUrl: string }>('POST', `/orders/${id}/vnpay`, { bankCode }),
+  vnpayReturn: (search: string) => get<VnpayResult>('/payments/vnpay/return' + search),
+  vnpayHistory: (id: string) => get<VnpayEvent[]>(`/orders/${id}/vnpay/history`),
+  issueDemoQr: (id: string) => call<{ url: string; expiresAt: number }>('POST', `/orders/${id}/demo-qr`),
+  previewDemoQr: (id: string, token: string) => request<DemoQrResult>(`/payments/demo-qr/${id}`, { headers: { 'X-Demo-Token': token } }),
+  confirmDemoQr: (id: string, token: string) => request<DemoQrResult>(`/payments/demo-qr/${id}/confirm`, { method: 'POST', headers: { 'X-Demo-Token': token } }),
   createOrder: (o: OrderInput) => call<Order>('POST', '/orders', o),
+  startMomo: (id: string) => call<{ payUrl: string }>('POST', `/orders/${id}/momo`),
+  checkMomo: (id: string) => call<Order>('POST', `/orders/${id}/momo/status`),
   cancelOrder: (id: string) => call<Order>('POST', `/orders/${id}/cancel`),
   checkCoupon: (code: string, subtotal: number) => call<CouponCheck>('POST', '/coupons/validate', { code, subtotal }),
 
   admin: {
+    confirmBank: (id: string, reference: string) => call<Order>('POST', `/admin/orders/${id}/bank-receipt`, { reference }),
     dashboard: () => get<Dashboard>('/admin/dashboard'),
     orders: (all = false) => get<Order[]>(`/admin/orders${all ? '?all=1' : ''}`),
     setOrderStatus: (id: string, status: OrderStatus) => call<Order>('PATCH', `/admin/orders/${id}/status`, { status }),

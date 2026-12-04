@@ -2,6 +2,7 @@ import pool from '../config/db.js'
 import { EMAIL_RE, fail, ok, int, str } from '../utils/http.js'
 import { fetchProduct, fetchProducts } from '../services/products.js'
 import { evaluateCoupon } from '../services/orders.js'
+import { vnpayReady } from '../services/vnpay.js'
 
 /** Toàn bộ dữ liệu cửa hàng trong một lần gọi: danh mục + sản phẩm + đánh giá mới nhất. */
 export async function catalog(req, res) {
@@ -14,6 +15,7 @@ export async function catalog(req, res) {
       WHERE r.status = 'visible' AND r.comment IS NOT NULL AND r.comment <> '' AND p.status = 'active'
       ORDER BY r.created_at DESC LIMIT 6`)
   return ok(res, {
+    transfers: { bank: false, momo: false, demoQr: false, vnpay: vnpayReady() },
     categories,
     products,
     latestReviews: latestReviews.map((r) => ({

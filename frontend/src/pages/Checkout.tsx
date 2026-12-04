@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Check, LoaderCircle, CircleAlert, TicketPercent, X, LogIn, Landmark, Banknote } from 'lucide-react'
-import { FREE_SHIP, vnd, type PaymentMethod } from '../data'
+import { Check, LoaderCircle, CircleAlert, TicketPercent, X, LogIn, Banknote, Wallet } from 'lucide-react'
+import { FREE_SHIP, vnd } from '../data'
 import { Breadcrumb, EmptyState, Field } from '../components'
 import { Link, useGo } from '../nav'
 import { useStore } from '../store'
@@ -36,18 +36,18 @@ const fmtPhone = (v: string) => {
   return [d.slice(0, 4), d.slice(4, 7), d.slice(7)].filter(Boolean).join(' ')
 }
 
-const methods: { id: PaymentMethod; title: string; hint: string; icon: typeof Banknote }[] = [
+const methods: { id: 'COD' | 'VNPAY'; title: string; hint: string; icon: typeof Banknote }[] = [
   { id: 'COD', title: 'Thanh toán khi nhận hàng (COD)', hint: 'Thanh toán bằng tiền mặt khi nhận hàng.', icon: Banknote },
-  { id: 'SIMULATED', title: 'Chuyển khoản ngân hàng (mô phỏng)', hint: 'Chỉ để minh họa luồng thanh toán, không phát sinh giao dịch thật.', icon: Landmark },
+  { id: 'VNPAY', title: 'Thanh toán VNPAY (Sandbox)', hint: 'Chọn VNPAY-QR hoặc thẻ nội địa thử nghiệm sau khi tạo đơn.', icon: Wallet },
 ]
 
 export default function Checkout() {
-  const { cart, user, placeOrder, products } = useStore()
+  const { cart, selectedLines: lines, user, placeOrder, transfers } = useStore()
   const go = useGo()
   const formRef = useRef<HTMLFormElement>(null)
   const [f, setF] = useState<Form>({ customer: user?.name ?? '', phone: user?.phone ? fmtPhone(user.phone) : '', address: '', note: '' })
   const [agree, setAgree] = useState(false)
-  const [pay, setPay] = useState<PaymentMethod>('COD')
+  const [pay, setPay] = useState<'COD' | 'VNPAY'>('COD')
   const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [tried, setTried] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -57,12 +57,12 @@ export default function Checkout() {
   const [couponErr, setCouponErr] = useState('')
   const [couponBusy, setCouponBusy] = useState(false)
 
-  const lines = cart.map((c) => ({ ...c, p: products.find((x) => x.id === c.id)! })).filter((l) => l.p)
   const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0)
   const saved = lines.reduce((s, l) => s + ((l.p.originalPrice ?? l.p.price) - l.p.price) * l.qty, 0)
   const discount = coupon ? Math.min(coupon.discount, subtotal) : 0
   const total = subtotal - discount
 
+  if (!lines.length && cart.length) return <div className="container-x py-12"><EmptyState icon={<Check size={30} />} title="Chọn sản phẩm để thanh toán" action={<Link to="/cart" className="btn btn-primary">Quay lại giỏ hàng</Link>} /></div>
   if (!lines.length) return <div className="container-x py-12"><EmptyState icon={<Check size={30} />} title="Giỏ hàng của bạn đang trống." action={<Link to="/products" className="btn btn-primary">Khám phá sản phẩm</Link>} /></div>
 
   // Đơn hàng được lưu theo tài khoản (để theo dõi, hủy, đánh giá) nên cần đăng nhập trước khi đặt.
@@ -99,7 +99,7 @@ export default function Checkout() {
     setBusy(true)
     try {
       const o = await placeOrder({ ...f, phone: f.phone.replace(/\s/g, ''), payment: pay, coupon: coupon?.code })
-      go(`/orders/${o.id}?success=1`)
+      go(o.transfer ? `/orders/${o.id}` : `/orders/${o.id}?success=1`)
     } catch (x) {
       setApiErr((x as Error).message || 'Chưa thể đặt hàng. Vui lòng thử lại.'); setBusy(false)
     }
@@ -123,12 +123,15 @@ export default function Checkout() {
           <fieldset>
             <legend className="label">Phương thức thanh toán</legend>
             <div className="grid gap-3 sm:grid-cols-2">
-              {methods.map((m) => (
-                <label key={m.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${pay === m.id ? 'border-brand-600 bg-brand-50' : 'border-line hover:border-brand-600/50'}`}>
-                  <input type="radio" name="pay" checked={pay === m.id} onChange={() => setPay(m.id)} className="mt-1 accent-brand-600" />
-                  <span className="min-w-0"><b className="flex items-center gap-1.5 text-sm"><m.icon size={15} className="shrink-0 text-brand-600" />{m.title}</b><span className="mt-1 block text-xs text-ink-2">{m.hint}</span></span>
-                </label>
-              ))}
+              {methods.map(m => {
+                const disabled = m.id === 'VNPAY' && !transfers?.vnpay
+                return (
+                  <label key={m.id} className={`flex items-start gap-3 rounded-xl border p-4 transition-colors ${disabled ? 'border-line opacity-60' : pay === m.id ? 'cursor-pointer border-brand-600 bg-brand-50' : 'cursor-pointer border-line hover:border-brand-600/50'}`}>
+                    <input type="radio" name="pay" disabled={disabled} checked={pay === m.id} onChange={() => setPay(m.id)} className="mt-1 accent-brand-600" />
+                    <span className="min-w-0"><b className="flex items-center gap-1.5 text-sm"><m.icon size={15} className="shrink-0 text-brand-600" />{m.title}</b><span className="mt-1 block text-xs text-ink-2">{disabled ? 'Cửa hàng chưa cấu hình phương thức này.' : m.hint}</span></span>
+                  </label>
+                )
+              })}
             </div>
           </fieldset>
           <div>
@@ -140,7 +143,7 @@ export default function Checkout() {
           <h2 className="text-lg font-bold">Đơn hàng của bạn</h2>
           <ul className="mt-4 divide-y divide-line">
             {lines.map(({ p, qty }) => (
-              <li key={p.id} className="flex gap-3 py-3"><ProductImage src={p.images[0]} alt="" className="h-14 w-14 rounded-xl object-cover" /><div className="min-w-0 flex-1"><div className="line-clamp-2 text-sm font-medium">{p.name}</div><div className="text-xs text-ink-2">SL: {qty}</div></div><div className="num text-sm font-semibold">{vnd(p.price * qty)}</div></li>
+              <li key={p.id} className="flex gap-3 py-3"><ProductImage src={p.images[0]} alt="" className="h-14 w-14 rounded-xl" /><div className="min-w-0 flex-1"><div className="line-clamp-2 text-sm font-medium">{p.name}</div><div className="text-xs text-ink-2">SL: {qty}</div></div><div className="num text-sm font-semibold">{vnd(p.price * qty)}</div></li>
             ))}
           </ul>
 

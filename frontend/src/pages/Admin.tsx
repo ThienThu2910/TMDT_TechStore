@@ -3,7 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { Bar, Doughnut } from 'react-chartjs-2'
 import { ArcElement, BarElement, CategoryScale, Chart as ChartJS, Legend, LinearScale, Tooltip } from 'chart.js'
 import { ArrowUpRight, ChartNoAxesCombined, ClipboardList, CreditCard, DollarSign, Download, LayoutDashboard, LoaderCircle, LogOut, Mail, MapPin, Moon, Package, Phone, Plus, Printer, Search, ShoppingBag, Store, Sun, Tag, UserRound, Users, X, Clock3 } from 'lucide-react'
-import { fold, nextStatuses, paymentLabel, statusLabel, statusStyle, vnd, type Order, type OrderStatus } from '../data'
+import { fold, nextStatuses, paymentLabel, statusLabel, statusStyle, transferStatusLabel, vnd, type Order, type OrderStatus } from '../data'
 import { Logo, Modal, Overlay } from '../components'
 import { Link, useGo } from '../nav'
 import { useStore } from '../store'
@@ -225,12 +225,24 @@ function OrdersTable({ rows, onView }: { rows: Order[]; onView: (o: Order) => vo
 /* ---------- chi tiết đơn + cập nhật trạng thái ---------- */
 function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () => void; onChanged: (o: Order) => void }) {
   const { toast } = useStore()
-  const options = nextStatuses[order.status]
+  const transfer = order.transfer
+  const settled = transfer?.status === 'paid' || (order.payment === 'DEMO_QR' && transfer?.status === 'simulated')
+  const options = nextStatuses[order.status].filter(status => !transfer || (status === 'cancelled' ? transfer.canCancel : settled))
+  const [receipt, setReceipt] = useState('')
   const [next, setNext] = useState<OrderStatus>(options[0] ?? 'confirmed')
   const [confirm, setConfirm] = useState(false)
   const [busy, setBusy] = useState(false)
   const [updateError, setUpdateError] = useState('')
-  useEffect(() => { setNext(nextStatuses[order.status][0] ?? 'confirmed') }, [order.status])
+  const firstOption = options[0]
+  useEffect(() => { setNext(firstOption ?? 'confirmed') }, [order.id, firstOption])
+  const confirmReceipt = async () => {
+    setBusy(true)
+    try {
+      onChanged(await api.admin.confirmBank(order.id, receipt.trim()))
+      toast('Đã ghi nhận chuyển khoản.')
+    } catch (error) { toast((error as Error).message, 'err') }
+    finally { setBusy(false) }
+  }
 
   const apply = async () => {
     if (busy) return
@@ -272,11 +284,21 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
           <div className="flex items-start gap-3 rounded-2xl border border-line p-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-subtle text-ink-2"><CreditCard size={17} /></span><div className="min-w-0"><p className="text-xs text-ink-3">Phương thức</p><p className="mt-0.5 text-sm font-semibold">{paymentLabel[order.payment]}</p></div></div>
         </section>
 
+        {transfer && <section className="space-y-2 rounded-xl bg-subtle p-4 text-sm">
+          <p className="font-semibold">{transferStatusLabel[transfer.status]}</p>
+          {transfer.reference && <p>Mã giao dịch {transfer.reference}</p>}
+          {order.payment === 'BANK_TRANSFER' && transfer.status === 'pending' && order.status === 'pending' && <>
+            <p>Đối chiếu khoản ghi có {vnd(order.total)} với nội dung <b>{order.code}</b> trên sao kê.</p>
+            <label className="label">Mã giao dịch trên sao kê<input className="input" value={receipt} maxLength={120} onChange={e => setReceipt(e.target.value)} /></label>
+            <button className="btn btn-secondary" disabled={busy || !receipt.trim()} onClick={confirmReceipt}>Xác nhận đã nhận tiền</button>
+          </>}
+        </section>}
+
         <section aria-labelledby="order-items-heading">
           <div className="mb-3 flex items-center justify-between gap-3"><h3 id="order-items-heading" className="text-sm font-bold">Sản phẩm</h3><span className="rounded-full bg-subtle px-2.5 py-1 text-xs font-medium text-ink-2">{order.items.reduce((sum, item) => sum + item.qty, 0)} sản phẩm</span></div>
           <ul className="divide-y divide-line overflow-hidden rounded-2xl border border-line">
             {order.items.map((item) => <li key={item.id} className="flex items-center gap-3 p-3.5 sm:p-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-subtle"><ProductImage src={item.image} alt="" className="h-full w-full object-cover" /></div>
+              <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-subtle"><ProductImage src={item.image} alt="" className="h-full w-full" /></div>
               <div className="min-w-0 flex-1"><p className="line-clamp-2 text-sm font-semibold leading-5">{item.name}</p><p className="mt-1 text-xs text-ink-3">{vnd(item.price)} × {item.qty}</p></div>
               <b className="num shrink-0 text-right text-sm">{vnd(item.price * item.qty)}</b>
             </li>)}
@@ -297,7 +319,7 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
           <label className="label" htmlFor="next-status">Cập nhật trạng thái</label>
           {updateError && <p className="mb-2 rounded-xl bg-danger/15 p-3 text-sm text-danger" role="alert">{updateError}</p>}
           <div className="flex gap-2"><select id="next-status" className="input min-w-0 flex-1" value={next} onChange={(e) => { setNext(e.target.value as OrderStatus); setUpdateError('') }}>{options.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}</select><button className="btn btn-primary shrink-0" onClick={() => { setUpdateError(''); setConfirm(true) }}>Cập nhật</button></div>
-        </> : <p className="rounded-xl bg-subtle px-4 py-3 text-sm text-ink-2">Đơn hàng đã ở trạng thái cuối.</p>}
+        </> : <p className="rounded-xl bg-subtle px-4 py-3 text-sm text-ink-2">{order.status === 'pending' && transfer?.status === 'pending' ? 'Đang chờ kết quả thanh toán.' : 'Đơn hàng đã ở trạng thái cuối.'}</p>}
       </footer>
     </Overlay>
   )

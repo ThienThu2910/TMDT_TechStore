@@ -1,0 +1,14 @@
+ALTER TABLE orders MODIFY payment_method ENUM('COD','SIMULATED','BANK_TRANSFER','MOMO') NOT NULL DEFAULT 'COD';
+ALTER TABLE payments MODIFY method ENUM('COD','SIMULATED','BANK_TRANSFER','MOMO') NOT NULL;
+
+CREATE TABLE IF NOT EXISTS order_transfers (
+  order_id BIGINT UNSIGNED PRIMARY KEY,
+  checkout_id CHAR(32) UNIQUE,
+  bank_name VARCHAR(160),
+  bank_account VARCHAR(64),
+  bank_holder VARCHAR(160),
+  bank_receipt VARCHAR(120) UNIQUE,
+  momo_id VARCHAR(50) UNIQUE,
+  pay_url TEXT,
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

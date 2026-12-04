@@ -1,10 +1,11 @@
 import { useState, type CSSProperties } from 'react'
 import { Navigate, useParams, useSearchParams } from 'react-router-dom'
-import { Check, PackageX } from 'lucide-react'
+import { Check, Package, PackageX, Truck } from 'lucide-react'
 import { paymentLabel, statusLabel, statusStyle, vnd, type OrderStatus } from '../data'
 import { Breadcrumb, EmptyState, Modal } from '../components'
 import { Link } from '../nav'
 import { Steps } from './Checkout'
+import TransferPayment from './TransferPayment'
 import { useStore } from '../store'
 import ProductImage from '../ProductImage'
 
@@ -43,7 +44,7 @@ export default function OrderDetail() {
   const idx = flow.indexOf(o.status)
   return (
     <div className="container-x pb-8">
-      {sp.get('success') ? (
+      {sp.get('success') && !o.transfer ? (
         <div className="mx-auto mt-8 max-w-xl text-center">
           <Steps step={2} />
           <SuccessMark />
@@ -52,9 +53,10 @@ export default function OrderDetail() {
           <div className="mt-6 flex justify-center gap-3"><a href="#detail" className="btn btn-primary">Xem đơn hàng</a><Link to="/products" className="btn btn-secondary">Tiếp tục mua sắm</Link></div>
         </div>
       ) : <Breadcrumb items={[{ label: 'Tài khoản', to: '/account' }, { label: `Đơn ${o.code}` }]} />}
-      <div id="detail" className="mt-10 scroll-mt-40">
+      
+      <div id="detail" className="mx-auto mt-5 max-w-6xl scroll-mt-40">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="text-2xl font-bold">Đơn hàng {o.code}</h2><p className="text-ink-2">Đặt ngày {new Date(o.createdAt).toLocaleDateString('vi-VN')}</p></div>
+          <div><h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Đơn hàng {o.code}</h2><p className="text-ink-2">Đặt ngày {new Date(o.createdAt).toLocaleDateString('vi-VN')}</p></div>
           <span className={`rounded-full px-3 py-1.5 text-sm font-semibold ${statusStyle[o.status]}`}>{statusLabel[o.status]}</span>
         </div>
         {o.status !== 'cancelled' ? (
@@ -73,21 +75,25 @@ export default function OrderDetail() {
           </div>
         ) : <p className="mt-6 rounded-xl bg-danger/15 p-4 text-danger">Đơn hàng này đã bị hủy.</p>}
         <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-6">
-          <div className="card divide-y divide-line">
+          <div className="min-w-0 space-y-4">
+            {o.transfer && <TransferPayment key={o.id} order={o} transfer={o.transfer} />}
+            <div className="card divide-y divide-line overflow-hidden">
+            <h3 className="flex items-center gap-2 p-4 font-bold"><Package size={18} className="text-brand-600" />Sản phẩm đã đặt</h3>
             {o.items.map((i) => (
-              <div key={i.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-3 p-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:p-4"><ProductImage src={i.image} alt="" className="row-span-2 aspect-square w-full rounded-lg object-cover sm:row-span-1" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
+              <div key={i.id} className="grid grid-cols-[3rem_minmax(0,1fr)] items-center gap-x-3 p-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto] sm:p-4"><ProductImage src={i.image} alt="" className="row-span-2 aspect-square w-full rounded-lg sm:row-span-1" /><div className="flex-1"><div className="font-medium">{i.name}</div><div className="text-xs text-ink-2">{vnd(i.price)} × {i.qty}</div></div><b>{vnd(i.price * i.qty)}</b></div>
             ))}
             {o.discount > 0 && <div className="flex justify-between p-4 text-sm"><span className="text-ink-2">Đã giảm bằng mã giảm giá</span><span className="num font-semibold text-ok">-{vnd(o.discount)}</span></div>}
-            <div className="flex justify-between p-4 text-base font-bold"><span>Tổng tiền</span><span className="num text-brand-600">{vnd(o.total)}</span></div>
+            <div className="flex items-center justify-between bg-subtle p-4 text-lg font-bold"><span>Tổng tiền</span><span className="num text-brand-600">{vnd(o.total)}</span></div>
           </div>
-          <div className="card h-fit space-y-3 p-5 text-sm">
-            <h3 className="text-base font-bold">Thông tin giao hàng</h3>
+          </div>
+          <div className="order-shipping card h-fit space-y-3 p-5 text-sm">
+            <h3 className="flex items-center gap-2 border-b border-line pb-3 text-base font-bold"><Truck size={19} className="text-brand-600" />Thông tin giao hàng</h3>
             <div><span className="text-ink-2">Người nhận: </span>{o.customer}</div>
             <div><span className="text-ink-2">Điện thoại: </span>{o.phone}</div>
             <div><span className="text-ink-2">Địa chỉ: </span>{o.address}</div>
             <div><span className="text-ink-2">Thanh toán: </span>{paymentLabel[o.payment]}</div>
             {o.note && <div><span className="text-ink-2">Ghi chú: </span>{o.note}</div>}
-            {(o.status === 'pending' || o.status === 'confirmed') && <button className="btn btn-danger w-full" onClick={() => setConfirm(true)}>Hủy đơn</button>}
+            {(o.status === 'pending' || o.status === 'confirmed') && (!o.transfer || o.transfer.canCancel) && <button className="btn btn-danger w-full" onClick={() => setConfirm(true)}>Hủy đơn</button>}
             {o.status === 'delivered' && <p className="rounded-xl bg-subtle p-3 text-xs text-ink-2">Đơn đã giao. Bạn có thể vào trang sản phẩm để viết đánh giá.</p>}
           </div>
         </div>

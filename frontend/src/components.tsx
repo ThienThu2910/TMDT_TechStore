@@ -180,24 +180,49 @@ export function FreeShipBar({ subtotal }: { subtotal: number }) {
 }
 
 /* ---------- Giỏ hàng mini (drawer bên phải) ---------- */
+export function CartSelectAll() {
+  const { cartLines, selectedLines, setSelected } = useStore()
+  const count = selectedLines.length
+  return <label className="flex cursor-pointer items-center gap-3 py-2 text-sm font-semibold">
+    <input type="checkbox" className="size-5 accent-brand-600"
+      ref={el => { if (el) el.indeterminate = count > 0 && count < cartLines.length }}
+      checked={count > 0 && count === cartLines.length}
+      onChange={e => setSelected(cartLines.map(line => line.id), e.target.checked)} />
+    Chọn tất cả <span className="ml-auto text-xs font-normal text-ink-2">Đã chọn {count}/{cartLines.length}</span>
+  </label>
+}
+
+export function CartItemCheck({ line, name }: { line: CartLine; name: string }) {
+  const { setSelected } = useStore()
+  return <input type="checkbox" className="size-5 shrink-0 self-center accent-brand-600"
+    aria-label={`Chọn ${name}`} checked={line.selected !== false}
+    onChange={e => setSelected([line.id], e.target.checked)} />
+}
+
+export function CartCheckoutLink({ className, onClick }: { className: string; onClick?: () => void }) {
+  const { selectedLines } = useStore()
+  const qty = selectedLines.reduce((sum, line) => sum + line.qty, 0)
+  return qty ? <Link to="/checkout" onClick={onClick} className={className}>Thanh toán ({qty})</Link>
+    : <button disabled className={className}>Thanh toán (0)</button>
+}
+
 function MiniCart({ onClose }: { onClose: () => void }) {
-  const { cart, setQty, removeFromCart, restoreToCart, cartCount, products } = useStore()
+  const { cartLines: lines, selectedLines, setQty, removeFromCart, restoreToCart, cartCount } = useStore()
   const [undo, setUndo] = useState<{ line: CartLine; name: string } | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
-  const lines = cart.map((c) => ({ ...c, p: products.find((x) => x.id === c.id)! })).filter((l) => l.p)
-  const subtotal = lines.reduce((s, l) => s + l.p.price * l.qty, 0)
+  const subtotal = selectedLines.reduce((s, l) => s + l.p.price * l.qty, 0)
   const remove = (l: CartLine, name: string) => {
-    removeFromCart(l.id); setUndo({ line: { id: l.id, qty: l.qty }, name })
+    removeFromCart(l.id); setUndo({ line: l, name })
     clearTimeout(timer.current); timer.current = setTimeout(() => setUndo(null), 6000)
   }
   return (
-    <Overlay variant="right" label="Giỏ hàng" onClose={onClose} className="flex h-full w-full max-w-[420px] flex-col border-l border-line bg-surface shadow-2xl">
+    <Overlay variant="right" label="Giỏ hàng" onClose={onClose} className="mini-cart flex h-full w-full flex-col border-l border-line bg-surface shadow-2xl">
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
-        <h2 className="text-xl font-bold">Giỏ hàng {cartCount > 0 && <span className="num text-sm font-normal text-ink-3">({cartCount})</span>}</h2>
+        <h2 className="flex items-center gap-3 text-xl font-bold"><span className="grid size-10 place-items-center rounded-xl bg-brand-50 text-brand-600"><ShoppingBag size={20} /></span>Giỏ hàng {cartCount > 0 && <span className="num rounded-full bg-subtle px-2.5 py-1 text-xs font-bold text-ink-2">{cartCount}</span>}</h2>
         <button onClick={onClose} aria-label="Đóng giỏ hàng" className="grid h-10 w-10 place-items-center rounded-full hover:bg-subtle"><X size={18} /></button>
       </div>
-      {lines.length > 0 && <div className="border-b border-line px-5 py-4"><FreeShipBar subtotal={subtotal} /></div>}
+      {lines.length > 0 && <div className="mx-4 mt-4 rounded-2xl bg-subtle p-4"><FreeShipBar subtotal={subtotal} /><div className="mt-3 border-t border-line pt-1"><CartSelectAll /></div></div>}
       <div className="flex-1 overflow-y-auto px-5">
         {lines.length === 0 ? (
           <div className="grid h-full place-items-center py-16 text-center">
@@ -207,19 +232,20 @@ function MiniCart({ onClose }: { onClose: () => void }) {
           </div>
         ) : (
           <ul className="divide-y divide-line">
-            {lines.map(({ p, qty }) => (
+            {lines.map(({ p, qty, selected }) => (
               <li key={p.id} className="flex gap-3 py-4">
-                <Link to={`/product/${p.id}`} onClick={onClose} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt="" className="h-full w-full object-cover" /></Link>
+                <CartItemCheck line={{ id: p.id, qty, selected }} name={p.name} />
+                <Link to={`/product/${p.id}`} onClick={onClose} className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-subtle"><ProductImage src={p.images[0]} alt="" className="h-full w-full" /></Link>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <Link to={`/product/${p.id}`} onClick={onClose} className="line-clamp-2 text-sm font-semibold leading-snug hover:text-brand-600">{p.name}</Link>
-                  <div className="num mt-0.5 text-sm text-ink-2">{vnd(p.price)}</div>
+                  <div className="num mt-1 text-sm font-semibold text-brand-600">{vnd(p.price)}</div>
                   <div className="mt-auto flex items-center justify-between pt-2">
                     <div className="flex items-center rounded-full border border-line" role="group" aria-label={`Số lượng ${p.name}`}>
                       <button className="grid h-8 w-8 place-items-center disabled:opacity-40" disabled={qty <= 1} onClick={() => setQty(p.id, qty - 1)} aria-label="Giảm"><Minus size={13} /></button>
                       <span className="num w-6 text-center text-sm font-semibold" aria-live="polite">{qty}</span>
                       <button className="grid h-8 w-8 place-items-center" onClick={() => setQty(p.id, qty + 1)} aria-label="Tăng"><Plus size={13} /></button>
                     </div>
-                    <button onClick={() => remove({ id: p.id, qty }, p.name)} className="grid h-8 w-8 place-items-center rounded-full text-ink-3 hover:bg-subtle hover:text-danger" aria-label={`Xóa ${p.name}`}><Trash2 size={16} /></button>
+                    <button onClick={() => remove({ id: p.id, qty, selected }, p.name)} className="grid h-8 w-8 place-items-center rounded-full text-ink-3 hover:bg-subtle hover:text-danger" aria-label={`Xóa ${p.name}`}><Trash2 size={16} /></button>
                   </div>
                 </div>
               </li>
@@ -238,7 +264,7 @@ function MiniCart({ onClose }: { onClose: () => void }) {
           <div className="flex items-baseline justify-between"><span className="text-ink-2">Tạm tính</span><span className="num text-xl font-bold">{vnd(subtotal)}</span></div>
           <div className="grid grid-cols-2 gap-3">
             <Link to="/cart" onClick={onClose} className="btn btn-secondary btn-lg">Xem giỏ hàng</Link>
-            <Link to="/checkout" onClick={onClose} className="btn btn-primary btn-lg">Thanh toán</Link>
+            <CartCheckoutLink className="btn btn-primary btn-lg" onClick={onClose} />
           </div>
         </div>
       )}
@@ -326,7 +352,7 @@ export function Header() {
           <nav className="hidden shrink-0 items-center gap-0.5 xl:flex" aria-label="Điều hướng chính">
             <Link to="/" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Trang chủ</Link>
             <Link to="/products" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isProductsPage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Sản phẩm</Link>
-            <Link to="/dat-hang" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/dat-hang' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Đặt hàng</Link>
+            <Link to="/cart" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/cart' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Đặt hàng</Link>
             <Link to="/ban-do" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${loc.pathname === '/ban-do' ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Bản đồ</Link>
             <Link to="/products?sale=1" className={`whitespace-nowrap rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors hover:bg-subtle ${isSalePage ? 'bg-brand-50 text-ink' : 'text-ink-2'}`}>Ưu đãi</Link>
           </nav>
@@ -383,7 +409,7 @@ export function Header() {
             <li><Link onClick={() => setOpen(false)} to="/" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Trang chủ<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/products" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Tất cả sản phẩm<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/products?sale=1" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Ưu đãi<ChevronRight size={16} className="text-ink-3" /></Link></li>
-            <li><Link onClick={() => setOpen(false)} to="/dat-hang" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Đặt hàng<ChevronRight size={16} className="text-ink-3" /></Link></li>
+            <li><Link onClick={() => setOpen(false)} to="/cart" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Đặt hàng<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/ban-do" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Bản đồ<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/thanh-toan" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Thanh toán<ChevronRight size={16} className="text-ink-3" /></Link></li>
             <li><Link onClick={() => setOpen(false)} to="/lien-he" className="flex items-center justify-between rounded-xl px-3 py-3 font-medium hover:bg-subtle">Liên hệ<ChevronRight size={16} className="text-ink-3" /></Link></li>
@@ -510,12 +536,12 @@ export function ProductCard({ p }: { p: Product }) {
 
   return (
     <article className="pcard flex h-full min-w-0 flex-col rounded-2xl border border-line bg-surface transition-[border-color,box-shadow] duration-300 hover:border-brand-600/50 hover:shadow-card-hover sm:rounded-[28px]">
-      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-1.5 aspect-[5/4] sm:m-2 overflow-hidden rounded-xl sm:aspect-square sm:rounded-[22px]" style={{ background: 'radial-gradient(80% 80% at 50% 30%, color-mix(in srgb, var(--accent) 22%, transparent), var(--bg-2))' }}>
+      <div ref={stage} onMouseMove={scrub} onMouseLeave={() => setV(0)} className="relative m-1.5 aspect-[4/3] overflow-hidden rounded-xl bg-white sm:m-2 sm:rounded-[22px]">
         <Link ref={imgLink} to={to} onClick={open} aria-label={p.name} className="absolute inset-0 block">
-          <div className="float-img absolute inset-0" style={{ animationDelay: `${(p.id % 4) * -1.2}s` }}>
+          <div className="absolute inset-0">
             {visibleImages.map((src, i) => (
               <ProductImage key={src} src={src} alt={i === 0 ? p.name : ''} loading="lazy" decoding="async" width={600} height={600}
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${i === v ? 'opacity-100' : 'opacity-0'} ${p.stock === 0 ? 'opacity-50 grayscale' : ''}`} />
+                className={`absolute inset-0 h-full w-full transition-opacity duration-500 ${i === v ? 'opacity-100' : 'opacity-0'} ${p.stock === 0 ? 'opacity-50 grayscale' : ''}`} />
             ))}
           </div>
         </Link>
@@ -548,7 +574,7 @@ export function ProductCard({ p }: { p: Product }) {
 }
 
 export function ProductCardSkeleton() {
-  return <div className="rounded-2xl border border-line bg-surface p-2 sm:rounded-[28px]"><div className="skeleton aspect-[5/4] !rounded-xl sm:aspect-square sm:!rounded-[22px]" /><div className="space-y-3 p-3 sm:p-4"><div className="skeleton h-3 w-1/2" /><div className="skeleton h-4" /><div className="skeleton h-4 w-2/3" /></div></div>
+  return <div className="rounded-2xl border border-line bg-surface p-2 sm:rounded-[28px]"><div className="skeleton aspect-[4/3] !rounded-xl sm:!rounded-[22px]" /><div className="space-y-3 p-3 sm:p-4"><div className="skeleton h-3 w-1/2" /><div className="skeleton h-4" /><div className="skeleton h-4 w-2/3" /></div></div>
 }
 
 export function EmptyState({ icon, title, action }: { icon: ReactNode; title: string; action?: ReactNode }) {

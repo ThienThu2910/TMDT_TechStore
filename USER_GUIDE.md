@@ -6,9 +6,11 @@
 2. Chọn **Thêm vào giỏ**, mở giỏ và điều chỉnh số lượng.
 3. Tiến hành thanh toán. Đăng ký/đăng nhập trước khi đặt hàng.
 4. Nhập người nhận, số điện thoại, địa chỉ và ghi chú. Có thể kiểm tra coupon ở phần tóm tắt; server sẽ xác thực lại giá, kho và mã khi tạo đơn.
-5. Chọn COD hoặc **Thanh toán mô phỏng**. Mô phỏng không chuyển tiền và không kết nối MoMo/VNPay.
+5. Chọn phương thức thanh toán. Với **Chuyển khoản ngân hàng**, mở chi tiết đơn để lấy số tài khoản và nội dung chuyển. Với **MoMo Sandbox**, bấm **Mở MoMo Sandbox** rồi quét QR bằng ví Test. COD và mô phỏng cục bộ cũng có sẵn. [Hướng dẫn cấu hình và chạy demo](docs/THANH_TOAN_MOMO.md)
 6. Sau khi tạo đơn, trang chi tiết cho biết trạng thái, sản phẩm, tổng tiền và lịch sử. Khách có thể hủy khi đơn còn chờ xác nhận/đã xác nhận; hủy sẽ hoàn kho và lượt coupon.
 7. Mở **Tài khoản** để xem đơn trước đây và đăng xuất.
+
+Để trình diễn trên hai thiết bị, chọn **Quét QR mô phỏng**. Để thử trên cổng VNPAY, chọn **Thanh toán VNPAY (Sandbox)**. [Kịch bản cho máy tính và điện thoại](docs/VNPAY_QR_DEMO.md)
 
 Các tài khoản seed dùng cho demo:
 
