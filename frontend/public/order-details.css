@@ -1,0 +1,99 @@
+/* Administrator's order drawer. Keep the underlying orders list visible on desktop. */
+dialog.ov--center[aria-label="Xác nhận cập nhật"] > .ov-panel {
+  width: min(100%, 28rem);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+dialog[aria-label="Xác nhận cập nhật"] .ov-panel > h3 {
+  margin-bottom: .5rem;
+  padding-right: 2.5rem;
+}
+dialog[aria-label="Xác nhận cập nhật"] .ov-panel > p {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+dialog[aria-label="Xác nhận cập nhật"] .ov-panel > div:last-child {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+@media (max-width: 30rem) {
+  dialog[aria-label="Xác nhận cập nhật"] .ov-panel .btn { flex: 1 1 auto; }
+}
+
+.ov-panel:has(> div #order-customer-heading) {
+  width: min(100%, 52rem);
+  max-width: 100%;
+  container-type: inline-size;
+}
+
+.ov-panel:has(#order-customer-heading) > header {
+  align-items: center;
+  padding: 1rem clamp(1rem, 4%, 2rem);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--accent) 9%, var(--bg-1)), var(--bg-1) 72%);
+}
+.ov-panel:has(#order-customer-heading) > header h2 {
+  font-size: clamp(1.35rem, 4cqi, 1.9rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.ov-panel:has(#order-customer-heading) > div:has(#order-items-heading) {
+  display: grid;
+  align-content: start;
+  align-items: start;
+  gap: 1.25rem;
+  padding: 1.25rem clamp(1rem, 4%, 2rem);
+  scrollbar-width: thin;
+}
+.ov-panel:has(#order-customer-heading) section {
+  min-width: 0;
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+.ov-panel:has(#order-customer-heading) section h3 {
+  font-size: 1rem;
+}
+[aria-labelledby="order-customer-heading"] > div,
+[aria-labelledby="order-payment-heading"] > div,
+[aria-labelledby="order-items-heading"] > ul {
+  background: var(--bg-2);
+  border-radius: 1rem;
+}
+[aria-labelledby="order-customer-heading"] > div {
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+[aria-labelledby="order-customer-heading"] > div > div {
+  grid-column: auto;
+}
+.ov-panel:has(#order-customer-heading) section[aria-label="Tổng kết đơn hàng"] {
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-1));
+}
+.ov-panel:has(#order-customer-heading) footer {
+  padding: .9rem clamp(1rem, 4%, 2rem) max(.9rem, env(safe-area-inset-bottom));
+}
+.ov-panel:has(#order-customer-heading) footer .label { margin-bottom: .4rem; }
+@container (min-width: 35rem) {
+  [aria-labelledby="order-customer-heading"] > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ov-panel:has(#order-customer-heading) footer > div:has(#next-status) {
+    max-width: 26rem;
+  }
+}
+@container (min-width: 44rem) {
+  .ov-panel:has(#order-customer-heading) > div:has(#order-items-heading) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .ov-panel:has(#order-customer-heading) section { grid-column: 1 / -1; }
+  .ov-panel:has(#order-customer-heading) section[aria-labelledby="order-customer-heading"] { grid-column: 1; }
+  .ov-panel:has(#order-customer-heading) section[aria-labelledby="order-payment-heading"] { grid-column: 2; }
+}

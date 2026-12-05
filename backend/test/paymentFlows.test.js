@@ -159,9 +159,11 @@ test('checkout, IPN VNPAY và QR mô phỏng trên MariaDB', { skip: process.env
     const results = await Promise.all([confirm(), confirm()])
     assert.ok(results.every(r => r.status === 'simulated'))
     assert.equal((await read(headers)).status, 'simulated')
-    for (const status of ['confirmed','shipping','delivered']) {
-      await request('/admin/orders/' + order.id + '/status', { actor: 1, method: 'PATCH', body: { status } })
-    }
+    const changeStatus = status => request('/admin/orders/' + order.id + '/status', { actor: 1, method: 'PATCH', body: { status } })
+    assert.equal((await changeStatus('confirmed')).status, 'shipping')
+    const [history] = await shop.pool.query('SELECT status FROM order_status_history WHERE order_id = ? ORDER BY id', [order.id])
+    assert.deepEqual(history.slice(-2).map(row => row.status), ['confirmed', 'shipping'])
+    await changeStatus('delivered')
     assert.equal((await detail(order.id)).transfer.status, 'simulated')
   })
   await t.test('checkout nhận COD và từ chối các phương thức đã bỏ', async () => {

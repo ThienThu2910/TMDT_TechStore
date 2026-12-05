@@ -252,7 +252,7 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
   }
   if (confirm) return (
     <Modal title="Xác nhận cập nhật" onClose={() => { if (!busy) { setConfirm(false); setUpdateError('') } }}>
-      <p className="text-ink-2">Chuyển đơn {order.code} sang trạng thái “{statusLabel[next]}”?{next === 'cancelled' && ' Hàng sẽ được hoàn lại kho.'}</p>
+      <p className="text-ink-2">{next === 'confirmed' ? <>Xác nhận đơn {order.code} và chuyển ngay sang đang giao?</> : <>Chuyển đơn {order.code} sang trạng thái “{statusLabel[next]}”?</>}{next === 'cancelled' && ' Hàng sẽ được hoàn lại kho.'}</p>
       {updateError && <p className="mt-4 rounded-xl bg-danger/15 p-3 text-sm text-danger" role="alert">{updateError}</p>}
       <div className="mt-5 flex justify-end gap-2"><button className="btn btn-secondary" disabled={busy} onClick={() => { setConfirm(false); setUpdateError('') }}>Quay lại</button><button className="btn btn-primary" disabled={busy} aria-busy={busy} onClick={apply}>{busy ? <><LoaderCircle size={16} className="animate-spin" />Đang cập nhật...</> : 'Xác nhận'}</button></div>
     </Modal>
@@ -318,7 +318,7 @@ function OrderDrawer({ order, onClose, onChanged }: { order: Order; onClose: () 
         {options.length > 0 ? <>
           <label className="label" htmlFor="next-status">Cập nhật trạng thái</label>
           {updateError && <p className="mb-2 rounded-xl bg-danger/15 p-3 text-sm text-danger" role="alert">{updateError}</p>}
-          <div className="flex gap-2"><select id="next-status" className="input min-w-0 flex-1" value={next} onChange={(e) => { setNext(e.target.value as OrderStatus); setUpdateError('') }}>{options.map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}</select><button className="btn btn-primary shrink-0" onClick={() => { setUpdateError(''); setConfirm(true) }}>Cập nhật</button></div>
+          <div className="flex gap-2"><select id="next-status" className="input min-w-0 flex-1" value={next} onChange={(e) => { setNext(e.target.value as OrderStatus); setUpdateError('') }}>{options.map((s) => <option key={s} value={s}>{s === 'confirmed' ? 'Xác nhận và chuyển sang đang giao' : statusLabel[s]}</option>)}</select><button className="btn btn-primary shrink-0" onClick={() => { setUpdateError(''); setConfirm(true) }}>Cập nhật</button></div>
         </> : <p className="rounded-xl bg-subtle px-4 py-3 text-sm text-ink-2">{order.status === 'pending' && transfer?.status === 'pending' ? 'Đang chờ kết quả thanh toán.' : 'Đơn hàng đã ở trạng thái cuối.'}</p>}
       </footer>
     </Overlay>

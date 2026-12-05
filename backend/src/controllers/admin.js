@@ -77,8 +77,13 @@ export async function updateStatus(req, res) {
       const requiredStatus = o.payment_method === 'DEMO_QR' ? 'simulated' : 'paid'
       if (payment?.status !== requiredStatus) throw fail(409, 'Chỉ có thể xử lý đơn sau khi đã xác nhận thanh toán.')
     }
-    await conn.query('UPDATE orders SET status = ? WHERE id = ?', [next, id])
+    const finalStatus = next === 'confirmed' ? 'shipping' : next
+    await conn.query('UPDATE orders SET status = ? WHERE id = ?', [finalStatus, id])
     await conn.query('INSERT INTO order_status_history (order_id, status, note, changed_by) VALUES (?, ?, ?, ?)', [id, next, 'Cập nhật bởi quản trị viên', req.user.id])
+    if (next === 'confirmed') {
+      await conn.query('INSERT INTO order_status_history (order_id, status, note, changed_by) VALUES (?, ?, ?, ?)',
+        [id, 'shipping', 'Tự động chuyển sang đang giao sau xác nhận', req.user.id])
+    }
     if (next === 'delivered') {
       await conn.query("UPDATE payments SET status = 'paid', paid_at = NOW() WHERE order_id = ? AND method IN ('COD','SIMULATED') AND status IN ('pending','simulated')", [id])
     }
